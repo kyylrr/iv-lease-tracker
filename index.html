@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IV Lease Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{paper:'#FAF9F6',ink:'#141414',line:'#E5E5E0',coast:'#1B4332'},fontFamily:{mono:['"IBM Plex Mono"','ui-monospace','Menlo','monospace']}}}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#FAF9F6;color:#141414;font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+input,select,textarea,button{font:inherit;color:#141414}
+th{font-weight:500}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const { useState, useEffect } = React;
+const html = htm.bind(React.createElement);
+function usePersist(key, init) {
+  const [v, setV] = useState(() => { try { const s = localStorage.getItem(key); return s !== null ? JSON.parse(s) : init; } catch (e) { return init; } });
+  useEffect(() => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }, [key, v]);
+  return [v, setV];
+}
+const $ = n => '$' + Math.round(n).toLocaleString('en-US');
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const YEARS = [2022, 2023, 2024, 2025, 2026];
+const inp = 'w-full rounded-sm border border-line bg-white px-2 py-1.5 text-sm';
+const btn = 'rounded-sm px-3 py-1.5 text-sm font-medium border border-ink bg-paper';
+const on = '!bg-coast !border-coast !text-white';
+const th = 'py-2 pr-4 text-left text-xs uppercase tracking-wider text-ink/60';
+const td = 'py-2 pr-4 font-mono text-sm';
+
+// Illustrative market data. Verify every number with the listing company.
+const SEED = [
+ {id:1, co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
+  app:'rolling', appLabel:'Rolling (open now)', leaseM:7, leaseLabel:'July 1', hist:[2650,2750,2850,2925,3000], note:'Large 1BR; up to 3 occupants lets you split about $1,000 per person.'},
+ {id:2, co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
+  app:'fixed', appLabel:'Fixed Open Market', open:{m:12,d:15}, leaseM:9, leaseLabel:'September', hist:[3200,3400,3550,3700,3800], note:'Mid-December drop; units go within days.'},
+ {id:3, co:'Meridian Group', addr:'6643 Abrego Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:true,
+  app:'fixed', appLabel:'Fixed Open Market', open:{m:1,d:5}, leaseM:9, leaseLabel:'Summer / Sept', hist:[3300,3450,3600,3700,3800], note:'Utilities included; compare against cheaper units plus bills.'},
+ {id:4, co:'The Wave', addr:'6679 Abrego Rd', unit:'4BR (per-bed)', type:'bed', price:1200, beds:4, sqft:null, occ:4, util:false,
+  app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[1000,1060,1120,1170,1200], note:'Individual per-bed leases; roommates may be assigned.'},
+ {id:5, co:'Breakpointe / Coronado', addr:'Coronado / Breakpointe', unit:'4BR (per-bed)', type:'bed', price:1175, beds:4, sqft:null, occ:4, util:false,
+  app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[960,1020,1090,1140,1175], note:'Per-bed pricing; confirm fees and utilities.'},
+ {id:6, co:'Embarcadero Co.', addr:'Madrid Rd', unit:'2BR/2BA', type:'unit', price:4000, beds:2, sqft:null, occ:4, util:false,
+  app:'rolling', appLabel:'Rolling / Waitlist', leaseM:9, leaseLabel:'Sept', hist:[3400,3600,3800,3900,4000], note:'Placeholder entry; replaced by live units when embarcadero_units.json loads.', placeholder:true},
+];
+
+function mapUnit(u, i) {
+  if (!u || typeof u !== 'object') return null;
+  const price = Number(u.price), occ = Number(u.max_occupancy);
+  if (!(price > 0) || !(occ > 0)) return null;
+  const m = String(u.category || '').match(/(\d)\s*(?:br|bed)/i);
+  const st = String(u.status || 'Available');
+  return {id:'emb-' + i, co:u.company || 'Embarcadero Co.', addr:u.address || 'Embarcadero unit', unit:u.category || ((m ? m[1] : occ) + 'BR'),
+    type:u.is_per_bed ? 'bed' : 'unit', price, beds:m ? Number(m[1]) : occ, sqft:null, occ, util:false, app:'rolling',
+    appLabel:/wait/i.test(st) ? 'Waitlist' : 'Rolling', status:st, leaseM:9, leaseLabel:'Sept', hist:[price],
+    note:'Live unit from embarcadero_units.json. Status: ' + st + '.'};
+}
+
+function nextOcc(m, d, now, grace) {
+  const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let dt = new Date(t.getFullYear(), m - 1, d);
+  if (dt < new Date(t.getTime() - grace * 864e5)) dt = new Date(t.getFullYear() + 1, m - 1, d);
+  return dt;
+}
+const daysTo = (dt, now) => Math.round((dt - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+const fmtD = dt => MONTHS[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
+const perBedOf = p => p.type === 'bed' ? p.price : p.price / p.occ;
+const perUnitOf = p => p.type === 'bed' ? p.price * p.beds : p.price;
+
+function advise(p, now) {
+  const lease = nextOcc(p.leaseM, 1, now, 0);
+  const trap = p.type === 'bed'
+    ? 'Per-bed trap: ' + $(p.price) + ' per bed x ' + p.beds + ' = ' + $(p.price * p.beds) + ' for the whole unit, and you may be matched with strangers. Confirm which bills, fees and parking are extra.'
+    : 'Per-unit trap: ' + $(p.price) + ' is for the whole unit (' + $(p.price / p.occ) + ' per person at the max occupancy of ' + p.occ + '). Leases are usually joint and several, so if one roommate leaves you can owe their share.' + (p.util ? ' Utilities are included, so compare against cheaper units plus bills.' : '');
+  if (p.app !== 'fixed') return {label:'Apply now', title:'Tour and apply immediately', body:'Applications are rolling (' + p.appLabel + '). Do not wait for a drop date: tour this week, have IDs and income proof ready, and submit once your roommate group is locked. Lease start: ' + p.leaseLabel + ' (' + fmtD(lease) + ').', trap};
+  const dt = nextOcc(p.open.m, p.open.d, now, 21), d = daysTo(dt, now);
+  if (d < 0) return {label:'Move now', title:'The drop was ' + (-d) + ' day(s) ago', body:'Open Market started around ' + fmtD(dt) + '. Check remaining availability today and submit everything at once.', trap};
+  if (d === 0) return {label:'Move now', title:'Drop day is today', body:'Be online at release time with every roommate application and guarantor document completed.', trap};
+  if (d <= 60) return {label:'Prepare', title:'Prepare guarantor packets now (' + d + ' days to drop)', body:'Open Market drops around ' + fmtD(dt) + '. Before then: line up guarantors, collect their income and credit documents, pre-sign a roommate agreement, shortlist floor plans, and tour model or occupied units. Lease start: ' + p.leaseLabel + '.', trap};
+  return {label:'Plan ahead', title:'Drop in ' + d + ' days', body:'Open Market drops around ' + fmtD(dt) + '. Start talking to guarantors and finalize your group before then.', trap};
+}
+
+function Spark({ data }) {
+  const w = 280, h = 80, mn = Math.min(...data) * 0.97, mx = Math.max(...data);
+  const pts = data.map((v, i) => [14 + i * (w - 28) / Math.max(1, data.length - 1), h - 14 - (v - mn) / (mx - mn || 1) * (h - 34) + 10]);
+  return html`<svg viewBox="0 0 ${w} ${h + 22}" className="w-full max-w-sm font-mono">
+    <line x1="0" x2=${w} y1=${h} y2=${h} stroke="#E5E5E0" />
+    ${data.length > 1 ? html`<polyline fill="none" stroke="#1B4332" strokeWidth="2" points=${pts.map(p => p.join(',')).join(' ')} />` : ''}
+    ${pts.map((p, i) => html`<g key=${i}><rect x=${p[0] - 3} y=${p[1] - 3} width="6" height="6" fill="#1B4332" />
+      <text x=${p[0]} y=${p[1] - 9} textAnchor="middle" fontSize="9" fill="#141414">${$(data[i])}</text>
+      <text x=${p[0]} y=${h + 14} textAnchor="middle" fontSize="9" fill="#141414" opacity="0.6">${YEARS[YEARS.length - data.length + i]}</text></g>`)}
+  </svg>`;
+}
+
+function Banner({ p, now }) {
+  const a = advise(p, now);
+  return html`<section className="border-l-4 border-coast bg-white border-y border-r border-line px-4 py-3">
+    <div className="font-mono text-xs uppercase tracking-wider text-coast">${a.label} / ${p.co}</div>
+    <div className="text-lg font-semibold mt-1">${a.title}</div>
+    <p className="text-sm mt-1">${a.body}</p>
+    <p className="text-sm mt-2 border-t border-line pt-2"><span className="font-semibold">Watch out.</span> ${a.trap}</p>
+  </section>`;
+}
+
+function Detail({ p, now }) {
+  const first = p.hist[0], last = p.hist[p.hist.length - 1];
+  const pct = p.hist.length > 1 ? ((last - first) / first * 100).toFixed(1) : null;
+  const drop = p.app === 'fixed' ? nextOcc(p.open.m, p.open.d, now, 21) : null;
+  const row = (k, v) => html`<div className="flex justify-between gap-4 py-1.5 border-b border-line text-sm"><span className="text-ink/60">${k}</span><span className="font-mono text-right">${v}</span></div>`;
+  return html`<section className="grid md:grid-cols-2 gap-8 border-t border-ink pt-4">
+    <div>
+      <h2 className="text-sm font-semibold uppercase tracking-wider mb-2">Timeline / ${p.addr}</h2>
+      ${row('Application', p.appLabel)}
+      ${p.status ? row('Status', p.status) : ''}
+      ${row(drop ? 'Open Market date' : 'Applications', drop ? fmtD(drop) + ' (' + daysTo(drop, now) + ' days)' : 'Open now')}
+      ${row('Lease start window', p.leaseLabel + ' / ' + fmtD(nextOcc(p.leaseM, 1, now, 0)))}
+      ${row('Pricing', $(p.price) + (p.type === 'bed' ? ' per bed' : ' per unit') + ' /mo')}
+      ${row('Per person at max occupancy', $(p.type === 'bed' ? p.price : p.price / p.occ))}
+      ${row('Max occupancy', p.occ + ' people (' + p.unit + ')')}
+      ${row('Utilities', p.util ? 'Included' : 'Not included')}
+      ${p.sqft ? row('Size / per sq ft', p.sqft.toLocaleString() + ' sf / $' + (p.price / p.sqft).toFixed(2)) : ''}
+      <p className="text-sm mt-3 text-ink/80">${p.note}</p>
+    </div>
+    <div>
+      <h2 className="text-sm font-semibold uppercase tracking-wider mb-2">Price history ${pct !== null ? html`<span className="font-mono font-normal normal-case tracking-normal text-ink/60">(${pct > 0 ? '+' : ''}${pct}% since ${YEARS[YEARS.length - p.hist.length]})</span>` : ''}</h2>
+      ${p.hist.length > 1 ? html`<${Spark} data=${p.hist} />` : html`<p className="text-sm text-ink/60">No history yet for this listing.</p>`}
+      <p className="text-xs text-ink/60 mt-1">Illustrative estimates. Confirm current pricing with the company.</p>
+    </div>
+  </section>`;
+}
+
+function Calc({ props, selId, setSelId }) {
+  const p = props.find(x => x.id === selId) || props[0];
+  const [n, setN] = usePersist('ivlt:n', 4);
+  const [mode, setMode] = usePersist('ivlt:mode', 'equal');
+  const [prem, setPrem] = usePersist('ivlt:prem', 15);
+  const [rooms, setRooms] = usePersist('ivlt:rooms', ['Single', 'Single', 'Double', 'Double']);
+  const [util, setUtil] = usePersist('ivlt:util', 180);
+  const [park, setPark] = usePersist('ivlt:park', 0);
+  const people = rooms.slice(0, n);
+  const perBed = p.type === 'bed';
+  const base = perBed ? p.price * n : p.price;
+  const w = people.map(r => mode === 'weighted' && r === 'Single' ? 1 + prem / 100 : 1);
+  const sw = w.reduce((a, b) => a + b, 0);
+  const utilTotal = p.util ? 0 : Number(util) || 0;
+  const rows = people.map((r, i) => {
+    const rent = perBed ? p.price : base * w[i] / sw;
+    const extra = (utilTotal + (Number(park) || 0)) / n;
+    return {r, rent, extra, mo: rent + extra, yr: (rent + extra) * 12};
+  });
+  const tot = rows.reduce((a, r) => a + r.mo, 0);
+  const seg = (opts, val, set) => html`<div className="flex mt-1">${opts.map(([k, l], i) => html`<button key=${k} className=${btn + ' flex-1 ' + (i ? '-ml-px ' : '') + (val === k ? on : '')} onClick=${() => set(k)}>${l}</button>`)}</div>`;
+  return html`<section className="border-t border-ink pt-4 space-y-5">
+    <h2 className="text-sm font-semibold uppercase tracking-wider">Normalizer & roommate split</h2>
+    <div className="overflow-x-auto"><table className="w-full min-w-[560px]">
+      <thead><tr className="border-b border-ink"><th className=${th}>Property</th><th className=${th}>Listed</th><th className=${th}>Per bed (per person)</th><th className=${th}>Per unit</th><th className=${th}>Status</th></tr></thead>
+      <tbody>${props.map(x => html`<tr key=${x.id} className=${'border-b border-line ' + (x.id === p.id ? 'bg-white' : '')}>
+        <td className="py-2 pr-4 text-sm">${x.co}<span className="text-ink/60"> / ${x.addr}</span></td>
+        <td className=${td}>${$(x.price)}/${x.type === 'bed' ? 'bed' : 'unit'}</td><td className=${td}>${$(perBedOf(x))}</td><td className=${td}>${$(perUnitOf(x))}</td>
+        <td className="py-2 pr-4 text-sm">${x.status || x.appLabel}</td></tr>`)}</tbody>
+    </table></div>
+    <p className="text-xs text-ink/60 -mt-3">Per-unit prices are divided by max occupancy, not bedroom count.</p>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <label className="text-sm">Property<select className=${inp} value=${String(p.id)} onChange=${e => { const f = props.find(x => String(x.id) === e.target.value); if (f) setSelId(f.id); }}>${props.map(x => html`<option key=${x.id} value=${String(x.id)}>${x.co} / ${x.addr}</option>`)}</select></label>
+      <div className="text-sm">Roommates${seg([[3, '3'], [4, '4']], n, setN)}</div>
+      <div className="text-sm">Split mode${seg([['equal', 'Equal'], ['weighted', 'Room-type']], mode, setMode)}</div>
+      <label className="text-sm">Single-room premium: <span className="font-mono">${prem}%</span><input type="range" min="0" max="40" value=${prem} disabled=${mode !== 'weighted'} onChange=${e => setPrem(Number(e.target.value))} className="w-full mt-2 accent-[#1B4332]" /></label>
+      <label className="text-sm">Utilities /mo (total)<input type="number" className=${inp + ' font-mono'} value=${p.util ? 0 : util} disabled=${p.util} onChange=${e => setUtil(e.target.value)} /></label>
+      <label className="text-sm">Parking /mo (total)<input type="number" className=${inp + ' font-mono'} value=${park} onChange=${e => setPark(e.target.value)} /></label>
+    </div>
+    ${n > p.occ ? html`<p className="text-sm border-l-4 border-ink bg-white px-3 py-2">${p.addr} allows a maximum of ${p.occ} occupants. ${n} roommates exceeds it.</p>` : ''}
+    ${perBed ? html`<p className="text-sm text-ink/70">Per-bed leases: each person pays the bed price. Room-type weighting does not apply.</p>` : ''}
+    <div className="overflow-x-auto"><table className="w-full min-w-[520px]">
+      <thead><tr className="border-b border-ink"><th className=${th}>Person</th><th className=${th}>Room</th><th className=${th}>Rent</th><th className=${th}>Utils + parking</th><th className=${th}>Monthly</th><th className=${th}>12-month</th></tr></thead>
+      <tbody>${rows.map((r, i) => html`<tr key=${i} className="border-b border-line">
+        <td className="py-2 pr-4 text-sm">Person ${i + 1}</td>
+        <td className="py-2 pr-4"><select className=${inp + ' !w-24'} value=${r.r} disabled=${mode !== 'weighted'} onChange=${e => setRooms(rooms.map((x, j) => j === i ? e.target.value : x))}><option>Single</option><option>Double</option></select></td>
+        <td className=${td}>${$(r.rent)}</td><td className=${td}>${$(r.extra)}</td><td className=${td + ' font-semibold'}>${$(r.mo)}</td><td className=${td + ' font-semibold'}>${$(r.yr)}</td></tr>`)}
+        <tr className="border-t border-ink"><td className="py-2 pr-4 text-sm font-semibold" colSpan="4">Group total</td><td className=${td + ' font-semibold'}>${$(tot)}</td><td className=${td + ' font-semibold'}>${$(tot * 12)}</td></tr></tbody>
+    </table></div>
+    ${mode === 'weighted' ? html`<p className="text-xs text-ink/60">Weighted: Single-room tenants pay ${prem}% more than Double sharers; the unit total is unchanged.</p>` : ''}
+  </section>`;
+}
+
+function AddForm({ onAdd, onClose, companies }) {
+  const [f, setF] = useState({co:'', addr:'', paste:'', price:'', beds:2, type:'unit', app:'rolling', date:'', occ:4});
+  const set = (k, v) => setF(s => ({...s, [k]: v}));
+  const parse = t => {
+    const pr = t.match(/\$\s?([\d,]+)/), bd = t.match(/(\d)\s*(?:bed|br|bd)/i);
+    setF(s => ({...s, paste: t, price: pr ? pr[1].replace(/,/g, '') : s.price, beds: bd ? Number(bd[1]) : s.beds, occ: bd ? Number(bd[1]) : s.occ,
+      type: /(per|\/)\s*bed/i.test(t) ? 'bed' : /per\s*unit|\/\s*unit/i.test(t) ? 'unit' : s.type}));
+  };
+  const ok = f.co && Number(f.price) > 0 && Number(f.beds) > 0;
+  const submit = () => {
+    const d = f.date ? f.date.split('-').map(Number) : null, fixed = f.app === 'fixed' && d;
+    onAdd({id: Date.now(), co: f.co, addr: f.addr || 'New listing', unit: f.beds + 'BR' + (f.type === 'bed' ? ' (per-bed)' : ''), type: f.type, price: Number(f.price),
+      beds: Number(f.beds), sqft: null, occ: Number(f.occ) || Number(f.beds), util: false,
+      app: fixed ? 'fixed' : 'rolling', appLabel: fixed ? 'Fixed Open Market' : 'Rolling', open: fixed ? {m: d[1], d: d[2]} : null,
+      leaseM: 9, leaseLabel: 'Sept', hist: [Number(f.price)], note: 'Added by you.'});
+  };
+  return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-3" onClick=${onClose}>
+    <div className="bg-paper border border-ink rounded-sm w-full max-w-lg p-5 space-y-3 max-h-[90vh] overflow-y-auto" onClick=${e => e.stopPropagation()}>
+      <div className="flex justify-between items-center border-b border-ink pb-2"><h2 className="text-sm font-semibold uppercase tracking-wider">Quick-add unit</h2><button className="text-sm underline" onClick=${onClose}>Close</button></div>
+      <label className="text-sm block">Paste listing text (optional)<textarea className=${inp} rows="2" placeholder="3BR/2BA Abrego Rd $1,150 per bed" value=${f.paste} onChange=${e => parse(e.target.value)}></textarea></label>
+      <div className="grid grid-cols-2 gap-3">
+        <label className="text-sm col-span-2">Company<input list="cos" className=${inp} value=${f.co} onChange=${e => set('co', e.target.value)} /><datalist id="cos">${companies.map(c => html`<option key=${c} value=${c} />`)}</datalist></label>
+        <label className="text-sm col-span-2">Address / label<input className=${inp} value=${f.addr} onChange=${e => set('addr', e.target.value)} /></label>
+        <label className="text-sm">Price ($/mo)<input type="number" className=${inp + ' font-mono'} value=${f.price} onChange=${e => set('price', e.target.value)} /></label>
+        <label className="text-sm">Pricing type<select className=${inp} value=${f.type} onChange=${e => set('type', e.target.value)}><option value="unit">Per unit</option><option value="bed">Per bed</option></select></label>
+        <label className="text-sm">Beds<input type="number" min="1" className=${inp + ' font-mono'} value=${f.beds} onChange=${e => set('beds', e.target.value)} /></label>
+        <label className="text-sm">Max occupancy<input type="number" min="1" className=${inp + ' font-mono'} value=${f.occ} onChange=${e => set('occ', e.target.value)} /></label>
+        <label className="text-sm">Application type<select className=${inp} value=${f.app} onChange=${e => set('app', e.target.value)}><option value="rolling">Rolling</option><option value="fixed">Fixed Open Market</option></select></label>
+        <label className="text-sm">Open Market date<input type="date" className=${inp + ' font-mono'} disabled=${f.app !== 'fixed'} value=${f.date} onChange=${e => set('date', e.target.value)} /></label>
+      </div>
+      <div className="flex justify-end gap-2 pt-1"><button className=${btn} onClick=${onClose}>Cancel</button>
+        <button className=${btn + ' ' + on + (ok ? '' : ' opacity-40')} disabled=${!ok} onClick=${submit}>Add to tracker</button></div>
+    </div></div>`;
+}
+
+function App() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const t = setInterval(() => setNow(new Date()), 30000); return () => clearInterval(t); }, []);
+  const [custom, setCustom] = usePersist('ivlt:custom', []);
+  const [selId, setSelId] = usePersist('ivlt:sel', null);
+  const [open, setOpen] = useState(false);
+  const [live, setLive] = useState(null);
+  const [src, setSrc] = useState('loading');
+
+  useEffect(() => {
+    let dead = false;
+    (async () => {
+      try {
+        const res = await fetch('./embarcadero_units.json', {cache: 'no-store'});
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const units = (Array.isArray(data) ? data : []).map(mapUnit).filter(Boolean);
+        if (!units.length) throw new Error('no valid units');
+        if (!dead) { setLive(units); setSrc('live'); }
+      } catch (e) { if (!dead) setSrc('default'); }
+    })();
+    return () => { dead = true; };
+  }, []);
+
+  const props = SEED.flatMap(p => p.placeholder && live ? live : [p]).concat(custom);
+  const sel = props.find(p => p.id === selId);
+  const add = p => { setCustom([...custom, p]); setSelId(p.id); setOpen(false); };
+  const time = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+  return html`<div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
+      <div><h1 className="text-2xl font-semibold tracking-tight">IV Lease Tracker</h1>
+        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / Embarcadero: ${src === 'live' ? live.length + ' live units' : src === 'loading' ? 'loading' : 'default data'}</p></div>
+      <button className=${btn + ' ' + on} onClick=${() => setOpen(true)}>Quick-add unit</button>
+    </header>
+    ${sel ? html`<${Banner} p=${sel} now=${now} />` : html`<p className="border-l-4 border-line bg-white px-4 py-3 text-sm text-ink/70">Select a property below to see your suggested action.</p>`}
+    <section><div className="overflow-x-auto"><table className="w-full min-w-[640px]">
+      <thead><tr className="border-b border-ink"><th className=${th}>Company / address</th><th className=${th}>Price</th><th className=${th}>Pricing</th><th className=${th}>Application</th><th className=${th}>Max occ.</th></tr></thead>
+      <tbody>${props.map(p => html`<tr key=${p.id} tabIndex="0" onClick=${() => setSelId(p.id)} onKeyDown=${e => { if (e.key === 'Enter') setSelId(p.id); }}
+        className=${'border-b border-line cursor-pointer hover:bg-white ' + (p.id === selId ? 'bg-white shadow-[inset_3px_0_0_#1B4332]' : '')}>
+        <td className="py-2.5 pl-3 pr-4 text-sm"><span className="font-semibold">${p.co}</span><br /><span className="text-ink/60">${p.addr} / ${p.unit}</span></td>
+        <td className=${td}>${$(p.price)}<span className="text-ink/60">/${p.type === 'bed' ? 'bed' : 'mo'}</span></td>
+        <td className="py-2 pr-4 text-sm">${p.type === 'bed' ? 'Per-bed' : 'Per-unit'}${p.util ? ', utilities incl.' : ''}</td>
+        <td className="py-2 pr-4 text-sm">${p.status || p.appLabel}</td>
+        <td className=${td}>${p.occ}</td></tr>`)}</tbody>
+    </table></div></section>
+    ${sel ? html`<${Detail} p=${sel} now=${now} />` : ''}
+    <${Calc} props=${props} selId=${selId} setSelId=${setSelId} />
+    <p className="text-xs text-ink/60 border-t border-line pt-3">Prices, dates and histories are illustrative estimates for planning. Verify with each company before applying.</p>
+    ${open ? html`<${AddForm} onAdd=${add} onClose=${() => setOpen(false)} companies=${[...new Set(props.map(p => p.co))]} />` : ''}
+  </div>`;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
+</script>
+</body>
+</html>
