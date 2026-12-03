@@ -1,0 +1,74 @@
+[
+  {
+    "company": "Embarcadero Co.",
+    "category": "ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX",
+    "address": "6596 El Greco, Units 1, 2, 3, 4, 5, 6, 7, 8, 9",
+    "price": 1950.0,
+    "is_per_bed": false,
+    "max_occupancy": 2,
+    "status": "Rented"
+  },
+  {
+    "company": "Embarcadero Co.",
+    "category": "ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX",
+    "address": "6509 Madrid, Units A, B, C, D, E, F, G, H, I, J",
+    "price": 2050.0,
+    "is_per_bed": false,
+    "max_occupancy": 2,
+    "status": "Rented"
+  },
+  {
+    "company": "Embarcadero Co.",
+    "category": "TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX",
+    "address": "6504 Madrid, Units A, B, C, D, E, F, G, H",
+    "price": 3500.0,
+    "is_per_bed": false,
+    "max_occupancy": 4,
+    "status": "Rented"
+  },
+  {
+    "company": "Embarcadero Co.",
+    "category": "TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX",
+    "address": "6518 Madrid, Units 1, 2, 3, 4, 5, 6, 7, 8",
+    "price": 3700.0,
+    "is_per_bed": false,
+    "max_occupancy": 4,
+    "status": "Rented"
+  },
+  {
+    "company": "Embarcadero Co.",
+    "category": "TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX",
+    "address": "6504 Pardall, Units 1, 2,  3, 4, 5, 6, 7, 8",
+    "price": 3900.0,
+    "is_per_bed": false,
+    "max_occupancy": 4,
+    "status": "Rented"
+  },
+  {
+    "company": "Embarcadero Co.",
+    "category": "TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX",
+    "address": "6604 Sabado Tarde, Units A & B (2 Baths)",
+    "price": 4300.0,
+    "is_per_bed": false,
+    "max_occupancy": 4,
+    "status": "Rented"
+  },
+  {
+    "company": "Embarcadero Co.",
+    "category": "FOUR-BEDROOM (UNFURNISHED APTS.) - SIX TENANTS MAX",
+    "address": "6621 Sueno, Units A & B (2 Baths)",
+    "price": 6150.0,
+    "is_per_bed": false,
+    "max_occupancy": 6,
+    "status": "Rented"
+  },
+  {
+    "company": "Embarcadero Co.",
+    "category": "SEVEN-BEDROOM HOUSE (UNFURNISHED) - SEVEN TENANTS MAX",
+    "address": "6669 Trigo (2-1/2 Baths)",
+    "price": 8225.0,
+    "is_per_bed": false,
+    "max_occupancy": 7,
+    "status": "Rented"
+  }
+]
