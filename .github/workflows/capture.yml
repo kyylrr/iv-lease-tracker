@@ -31,6 +31,8 @@ jobs:
             get wave_rentcafe.html https://www.rentcafe.com/apartments/ca/goleta/the-wave-0/default.aspx
           } | tee tests/fixtures/raw/_capture_log.txt
           pdftotext -layout tests/fixtures/raw/wolfe_portfolio_2027-28.pdf tests/fixtures/raw/wolfe_portfolio_2027-28.txt || true
+      - name: Strip embedded map tokens
+        run: sed -i -E 's/\b(pk|sk|tk)\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}/MAPBOX_TOKEN_REMOVED/g' tests/fixtures/raw/*.html
       - name: Commit captures
         run: |
           git config user.name "github-actions[bot]"
