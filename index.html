@@ -38,18 +38,19 @@ const td = 'py-2 pr-4 font-mono text-sm';
 const isTaken = p => /\b(rented|leased|taken|unavailable|not available)\b/i.test(p.status || '');
 
 // Illustrative market data. Verify every number with the listing company.
-// sample:true rows are hand-typed guesses with no scraper yet. live:'x' rows are replaced
-// by units from x_units.json; Meridian's sample row also takes its real Open Market date from it.
+// sample:true rows are hand-typed guesses. live:'x' rows are replaced by units from x_units.json
+// when it loads; Meridian's sample row stays but takes its real Open Market date from it.
+// The Wave has no scraper: its only listing (RentCafe) blocks automated requests.
 const SEED = [
- {id:1, sample:true, co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
+ {id:1, sample:true, placeholder:true, live:'koto', co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
   app:'rolling', appLabel:'Rolling (open now)', leaseM:7, leaseLabel:'July 1', hist:[], note:'Large 1BR; up to 3 occupants lets you split about $1,000 per person.'},
- {id:2, sample:true, co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
+ {id:2, sample:true, placeholder:true, live:'wolfe', co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
   app:'fixed', appLabel:'Fixed Open Market', open:{m:12,d:15}, leaseM:9, leaseLabel:'September', hist:[], note:'Mid-December drop; units go within days.'},
  {id:3, sample:true, live:'meridian', co:'Meridian Group', addr:'6643 Abrego Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
   app:'fixed', appLabel:'Fixed Open Market', open:{m:1,d:5}, leaseM:9, leaseLabel:'Summer / Sept', hist:[], note:'Sample estimate. The real rent list includes water and trash (some units also cable and internet), not all utilities.'},
  {id:4, sample:true, co:'The Wave', addr:'6679 Abrego Rd', unit:'4BR (per-bed)', type:'bed', price:1200, beds:4, sqft:null, occ:4, util:false,
   app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[], note:'Individual per-bed leases; roommates may be assigned.'},
- {id:5, sample:true, co:'Breakpointe / Coronado', addr:'Coronado / Breakpointe', unit:'4BR (per-bed)', type:'bed', price:1175, beds:4, sqft:null, occ:4, util:false,
+ {id:5, sample:true, placeholder:true, live:'breakpointe', co:'Breakpointe / Coronado', addr:'Coronado / Breakpointe', unit:'4BR (per-bed)', type:'bed', price:1175, beds:4, sqft:null, occ:4, util:false,
   app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[], note:'Per-bed pricing; confirm fees and utilities.'},
  {id:6, co:'Embarcadero Co.', addr:'Madrid Rd', unit:'2BR/2BA', type:'unit', price:4000, beds:2, sqft:null, occ:4, util:false,
   app:'rolling', appLabel:'Rolling / Waitlist', leaseM:9, leaseLabel:'Sept', hist:[], note:'Placeholder entry; replaced by live units when embarcadero_units.json loads.', placeholder:true, live:'embarcadero'},
@@ -87,6 +88,38 @@ function mapMeridian(u, i, om) {
       + (u.occupancy_guessed ? ' Max occupancy ' + occ + ' is a guess (2 per bedroom); the listing does not say.' : '')
       + (u.description ? ' Listing: ' + String(u.description).slice(0, 240) : '')};
 }
+// Wolfe, Koto, Breakpointe: generic mapper for the shared units JSON shape.
+// Per-bed listings price one person, so beds = max occupancy (people sharing the unit).
+function mapScraped(u, i, d, prefix, extra) {
+  if (!u || typeof u !== 'object') return null;
+  const price = Number(u.price), occ = Number(u.max_occupancy);
+  if (!(price > 0) || !(occ > 0)) return null;
+  const vac = String(u.vacate_date || ''), iso = /^\d{4}-\d{2}-\d{2}$/.test(vac) ? vac : null;
+  const util = Array.isArray(u.utilities_included) ? u.utilities_included : [];
+  const bed = !!u.is_per_bed;
+  return {id:prefix + '-' + i, co:u.company || d.company, addr:u.address, unit:u.category || (u.beds + 'BR'),
+    type:bed ? 'bed' : 'unit', price, beds:bed ? occ : (Number(u.beds) || 1), sqft:u.sqft || null, occ, util:false,
+    app:'rolling', appLabel:extra.appLabel || 'Rolling', status:extra.status || u.status || 'Available',
+    leaseM:iso ? Number(iso.slice(5, 7)) : 9, leaseLabel:u.lease_term || (iso ? 'Available ' + iso : 'Sept'), hist:[],
+    key:(u.address || '') + ' | ' + (u.category || ''), url:u.detail_url || d.source_url,
+    note:'Live data from ' + prefix + '_units.json.' + (extra.note ? ' ' + extra.note : '')
+      + (util.length ? ' Included: ' + util.join(', ') + '.' : '')
+      + (u.occupancy_guessed ? ' Max occupancy ' + occ + ' is a guess (2 per bedroom); the listing does not say.' : '')
+      + (u.description ? ' ' + String(u.description).slice(0, 240) : '')};
+}
+// Wolfe's rates PDF lists every unit (300+), so show one row per building and floor plan at its lowest rent.
+function groupWolfe(units) {
+  const g = new Map();
+  for (const u of units) {
+    const k = String(u.address || '').split(' #')[0] + ' | ' + u.category;
+    const cur = g.get(k);
+    if (!cur) g.set(k, {...u, address: String(u.address || '').split(' #')[0], _n: 1, _max: u.price, _units: [String(u.address).split(' #')[1]]});
+    else { cur._n++; cur._max = Math.max(cur._max, u.price); cur._units.push(String(u.address).split(' #')[1]);
+      if (u.price < cur.price) Object.assign(cur, {price: u.price, max_occupancy: u.max_occupancy}); }
+  }
+  return [...g.values()];
+}
+
 const parseISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? {iso: m[0], y: +m[1], m: +m[2], d: +m[3]} : null; };
 
 function nextOcc(m, d, now, grace) {
@@ -263,6 +296,7 @@ function App() {
   const [selId, setSelId] = usePersist('ivlt:sel', null);
   const [open, setOpen] = useState(false);
   const [feeds, setFeeds] = useState({});
+  const [coF, setCoF] = usePersist('ivlt:co', 'All');
 
   useEffect(() => {
     let dead = false;
@@ -282,6 +316,18 @@ function App() {
       const om = parseISO(d && d.open_market_date);
       return {om, units: (d && Array.isArray(d.units) ? d.units : []).map((u, i) => mapMeridian(u, i, om)).filter(Boolean)};
     });
+    const arr = d => d && Array.isArray(d.units) ? d.units : [];
+    load('wolfe', './wolfe_units.json', d => ({units: groupWolfe(arr(d)).map((u, i) => mapScraped(u, i, d, 'wolfe', {
+      appLabel: (d.season || '') + ' rates posted, no Open Market date published', status: 'Rates posted (' + u._n + (u._n > 1 ? ' units' : ' unit') + ')',
+      note: (d.season || '') + ' new-resident rates from Wolfe\'s portfolio PDF. Units ' + u._units.join(', ')
+        + (u._max > u.price ? ', $' + u.price.toLocaleString() + ' to $' + u._max.toLocaleString() : '')
+        + '. The PDF does not show availability, and Wolfe publishes no Open Market date.'
+        + (u.parking_text ? ' Parking: ' + u.parking_text + '/mo.' : '')})).filter(Boolean)}));
+    load('koto', './koto_units.json', d => ({units: arr(d).map((u, i) => mapScraped(u, i, d, 'koto', {
+      appLabel: 'listed now'})).filter(Boolean)}));
+    load('breakpointe', './breakpointe_units.json', d => ({units: arr(d).map((u, i) => mapScraped(u, i, d, 'breakpointe', {
+      appLabel: (u.lease_term || 'next year') + ' leases listed now',
+      note: u.private_room_price ? 'Shared-room price per person; a private room is $' + Number(u.private_room_price).toLocaleString() + '.' : ''})).filter(Boolean)}));
     return () => { dead = true; };
   }, []);
 
@@ -297,19 +343,23 @@ function App() {
     // Taken listings sink to the bottom (stable sort keeps the original order otherwise).
     .sort((a, b) => isTaken(a) - isTaken(b));
   const feedLabel = (name, key) => { const f = feeds[key]; return name + ': ' + (!f ? 'loading' : f.state === 'live' ? f.units.length + ' live (' + f.units.filter(u => !isTaken(u)).length + ' available)' : 'default data'); };
+  const cos = [...new Set(props.map(p => p.co))];
+  const shown = coF === 'All' || !cos.includes(coF) ? props : props.filter(p => p.co === coF);
   const sel = props.find(p => p.id === selId);
   const add = p => { setCustom([...custom, p]); setSelId(p.id); setOpen(false); };
   const time = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
   return html`<div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
       <div><h1 className="text-2xl font-semibold tracking-tight">IV Lease Tracker</h1>
-        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / ${feedLabel('Embarcadero', 'embarcadero')} / ${feedLabel('Meridian', 'meridian')}</p></div>
+        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / ${[['Embarcadero', 'embarcadero'], ['Meridian', 'meridian'], ['Wolfe', 'wolfe'], ['Koto', 'koto'], ['Breakpointe', 'breakpointe']].map(([n, k]) => feedLabel(n, k)).join(' / ')}</p></div>
       <button className=${btn + ' ' + on} onClick=${() => setOpen(true)}>Quick-add unit</button>
     </header>
     ${sel ? html`<${Banner} p=${sel} now=${now} />` : html`<p className="border-l-4 border-line bg-white px-4 py-3 text-sm text-ink/70">Select a property below to see your suggested action.</p>`}
-    <section><div className="overflow-x-auto"><table className="w-full min-w-[640px]">
+    <section><label className="text-sm inline-flex items-center gap-2 mb-2">Company<select className=${inp + ' w-auto'} value=${coF} onChange=${e => setCoF(e.target.value)}>
+      <option value="All">All companies (${props.length})</option>${cos.map(c => html`<option key=${c} value=${c}>${c} (${props.filter(p => p.co === c).length})</option>`)}</select></label>
+      <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
       <thead><tr className="border-b border-ink"><th className=${th}>Company / address</th><th className=${th}>Price</th><th className=${th}>Pricing</th><th className=${th}>Application</th><th className=${th}>Max occ.</th></tr></thead>
-      <tbody>${props.map(p => html`<tr key=${p.id} tabIndex="0" onClick=${() => setSelId(p.id)} onKeyDown=${e => { if (e.key === 'Enter') setSelId(p.id); }}
+      <tbody>${shown.map(p => html`<tr key=${p.id} tabIndex="0" onClick=${() => setSelId(p.id)} onKeyDown=${e => { if (e.key === 'Enter') setSelId(p.id); }}
         className=${'border-b border-line cursor-pointer hover:bg-white ' + (isTaken(p) ? 'text-ink/45 ' : '') + (p.id === selId ? 'bg-white shadow-[inset_3px_0_0_#1B4332]' : '')}>
         <td className="py-2.5 pl-3 pr-4 text-sm"><span className="font-semibold">${p.co}</span>${p.sample ? html` <span className="font-mono text-[10px] uppercase tracking-wider border border-line px-1 text-ink/60">sample</span>` : ''}<br /><span className="text-ink/60">${p.addr} / ${p.unit}</span></td>
         <td className=${td}>${$(p.price)}<span className="text-ink/60">/${p.type === 'bed' ? 'bed' : 'mo'}</span></td>
@@ -318,8 +368,8 @@ function App() {
         <td className=${td}>${p.occ}</td></tr>`)}</tbody>
     </table></div></section>
     ${sel ? html`<${Detail} p=${sel} now=${now} />` : ''}
-    <${Calc} props=${props} selId=${selId} setSelId=${setSelId} />
-    <p className="text-xs text-ink/60 border-t border-line pt-3">Rows marked sample are illustrative estimates; Embarcadero and Meridian rows come from the daily scrape, and price histories are recorded from it. Verify with each company before applying.</p>
+    <${Calc} props=${shown.length ? shown : props} selId=${selId} setSelId=${setSelId} />
+    <p className="text-xs text-ink/60 border-t border-line pt-3">Rows marked sample are illustrative estimates (The Wave has no scrapable source). Everything else comes from the daily scrape, and price histories are recorded from it. Verify with each company before applying.</p>
     ${open ? html`<${AddForm} onAdd=${add} onClose=${() => setOpen(false)} companies=${[...new Set(props.map(p => p.co))]} />` : ''}
   </div>`;
 }
