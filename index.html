@@ -80,7 +80,7 @@ function mapMeridian(u, i, om) {
   const util = Array.isArray(u.utilities_included) ? u.utilities_included : [];
   const vm = iso ? Number(iso.slice(5, 7)) : 9;
   return {id:'mer-' + i, co:u.company || 'Meridian Group', addr:u.address || 'Meridian unit', unit:u.category || (u.beds + 'BR'),
-    type:u.is_per_bed ? 'bed' : 'unit', price, beds:Number(u.beds) || 1, sqft:null, occ, util:false,
+    type:u.is_per_bed ? 'bed' : 'unit', price, beds:Number(u.beds) || 1, sqft:null, occ, occGuess:!!u.occupancy_guessed, util:false,
     app:drop ? 'fixed' : 'rolling', open:drop ? {m: om.m, d: om.d} : undefined,
     appLabel:drop ? 'Fixed Open Market' : 'Available now', status:st === 'Available' ? (drop ? 'Open Market' : 'Available now') : st,
     leaseM:vm, leaseLabel:iso ? 'Available ' + iso : 'Now', hist:[],
@@ -98,7 +98,7 @@ function mapScraped(u, i, d, prefix, extra) {
   const util = Array.isArray(u.utilities_included) ? u.utilities_included : [];
   const bed = !!u.is_per_bed;
   return {id:prefix + '-' + i, co:u.company || d.company, addr:u.address, unit:u.category || (u.beds + 'BR'),
-    type:bed ? 'bed' : 'unit', price, beds:bed ? occ : (Number(u.beds) || 1), sqft:u.sqft || null, occ, util:false,
+    type:bed ? 'bed' : 'unit', price, beds:bed ? occ : (Number(u.beds) || 1), sqft:u.sqft || null, occ, occGuess:!!u.occupancy_guessed, util:false,
     app:'rolling', appLabel:extra.appLabel || 'Rolling', status:extra.status || u.status || 'Available',
     leaseM:iso ? Number(iso.slice(5, 7)) : 9, leaseLabel:u.lease_term || (iso ? 'Available ' + iso : 'Sept'), hist:[],
     key:(u.address || '') + ' | ' + (u.category || ''), url:u.detail_url || d.source_url,
@@ -209,19 +209,21 @@ function Calc({ props, selId, setSelId }) {
   const [rooms, setRooms] = usePersist('ivlt:rooms', ['Single', 'Single', 'Double', 'Double']);
   const [util, setUtil] = usePersist('ivlt:util', 180);
   const [park, setPark] = usePersist('ivlt:park', 0);
-  const people = rooms.slice(0, n);
+  // Never split among more people than the unit allows (e.g. 3 people in a 1BR capped at 2).
+  const nEff = Math.max(1, Math.min(n, p.occ || n));
+  const people = rooms.slice(0, nEff);
   const perBed = p.type === 'bed';
-  const base = perBed ? p.price * n : p.price;
+  const base = perBed ? p.price * nEff : p.price;
   const w = people.map(r => mode === 'weighted' && r === 'Single' ? 1 + prem / 100 : 1);
   const sw = w.reduce((a, b) => a + b, 0);
   const utilTotal = p.util ? 0 : Number(util) || 0;
   const rows = people.map((r, i) => {
     const rent = perBed ? p.price : base * w[i] / sw;
-    const extra = (utilTotal + (Number(park) || 0)) / n;
+    const extra = (utilTotal + (Number(park) || 0)) / nEff;
     return {r, rent, extra, mo: rent + extra, yr: (rent + extra) * 12};
   });
   const tot = rows.reduce((a, r) => a + r.mo, 0);
-  const seg = (opts, val, set) => html`<div className="flex mt-1">${opts.map(([k, l], i) => html`<button key=${k} className=${btn + ' flex-1 ' + (i ? '-ml-px ' : '') + (val === k ? on : '')} onClick=${() => set(k)}>${l}</button>`)}</div>`;
+  const seg = (opts, val, set, off = () => false) => html`<div className="flex mt-1">${opts.map(([k, l], i) => html`<button key=${k} disabled=${off(k)} title=${off(k) ? 'Over max occupancy (' + p.occ + ')' : ''} className=${btn + ' flex-1 ' + (i ? '-ml-px ' : '') + (val === k ? on : '') + (off(k) ? ' opacity-40 line-through cursor-not-allowed' : '')} onClick=${() => set(k)}>${l}</button>`)}</div>`;
   return html`<section className="border-t border-ink pt-4 space-y-5">
     <h2 className="text-sm font-semibold uppercase tracking-wider">Normalizer & roommate split</h2>
     <div className="overflow-x-auto"><table className="w-full min-w-[560px]">
@@ -234,13 +236,13 @@ function Calc({ props, selId, setSelId }) {
     <p className="text-xs text-ink/60 -mt-3">Per-unit prices are divided by max occupancy, not bedroom count.</p>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
       <label className="text-sm">Property<select className=${inp} value=${String(p.id)} onChange=${e => { const f = props.find(x => String(x.id) === e.target.value); if (f) setSelId(f.id); }}>${props.map(x => html`<option key=${x.id} value=${String(x.id)}>${x.co} / ${x.addr}</option>`)}</select></label>
-      <div className="text-sm">Roommates${seg([[3, '3'], [4, '4']], n, setN)}</div>
+      <div className="text-sm">Roommates${seg([[2, '2'], [3, '3'], [4, '4']], nEff, setN, k => k > p.occ)}<span className="block text-xs text-ink/60 mt-1">Max ${p.occ} for this ${p.unit}${p.occGuess ? ' (guessed: 2 per bedroom)' : ''}</span></div>
       <div className="text-sm">Split mode${seg([['equal', 'Equal'], ['weighted', 'Room-type']], mode, setMode)}</div>
       <label className="text-sm">Single-room premium: <span className="font-mono">${prem}%</span><input type="range" min="0" max="40" value=${prem} disabled=${mode !== 'weighted'} onChange=${e => setPrem(Number(e.target.value))} className="w-full mt-2 accent-[#1B4332]" /></label>
       <label className="text-sm">Utilities /mo (total)<input type="number" className=${inp + ' font-mono'} value=${p.util ? 0 : util} disabled=${p.util} onChange=${e => setUtil(e.target.value)} /></label>
       <label className="text-sm">Parking /mo (total)<input type="number" className=${inp + ' font-mono'} value=${park} onChange=${e => setPark(e.target.value)} /></label>
     </div>
-    ${n > p.occ ? html`<p className="text-sm border-l-4 border-ink bg-white px-3 py-2">${p.addr} allows a maximum of ${p.occ} occupants. ${n} roommates exceeds it.</p>` : ''}
+    ${n > p.occ ? html`<p className="text-sm border-l-4 border-ink bg-white px-3 py-2">${p.addr} (${p.unit}) allows at most ${p.occ} ${p.occ === 1 ? 'person' : 'people'}, so ${n} roommates won't fit. The split below is for ${nEff}.${p.occGuess ? ' That limit is a guess (2 per bedroom) because the listing does not say; confirm with ' + p.co + '.' : ''}</p>` : ''}
     ${perBed ? html`<p className="text-sm text-ink/70">Per-bed leases: each person pays the bed price. Room-type weighting does not apply.</p>` : ''}
     <div className="overflow-x-auto"><table className="w-full min-w-[520px]">
       <thead><tr className="border-b border-ink"><th className=${th}>Person</th><th className=${th}>Room</th><th className=${th}>Rent</th><th className=${th}>Utils + parking</th><th className=${th}>Monthly</th><th className=${th}>12-month</th></tr></thead>
