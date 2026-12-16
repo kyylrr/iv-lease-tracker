@@ -1,55 +1,335 @@
 {
   "units": {
-    "6504 Madrid, Units A, B, C, D, E, F, G, H | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+    "6504 Madrid, Unit A | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 3500.0,
         "status": "Rented"
       }
     ],
-    "6504 Pardall, Units 1, 2,  3, 4, 5, 6, 7, 8 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+    "6504 Madrid, Unit B | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3500.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Madrid, Unit C | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3500.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Madrid, Unit D | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3500.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Madrid, Unit E | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3500.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Madrid, Unit F | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3500.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Madrid, Unit G | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3500.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Madrid, Unit H | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3500.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Pardall, Unit 1 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 3900.0,
         "status": "Rented"
       }
     ],
-    "6509 Madrid, Units A, B, C, D, E, F, G, H, I, J | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+    "6504 Pardall, Unit 2 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3900.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Pardall, Unit 3 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3900.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Pardall, Unit 4 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3900.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Pardall, Unit 5 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3900.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Pardall, Unit 6 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3900.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Pardall, Unit 7 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3900.0,
+        "status": "Rented"
+      }
+    ],
+    "6504 Pardall, Unit 8 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3900.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit A | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 2050.0,
         "status": "Rented"
       }
     ],
-    "6518 Madrid, Units 1, 2, 3, 4, 5, 6, 7, 8 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+    "6509 Madrid, Unit B | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit C | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit D | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit E | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit F | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit G | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit H | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit I | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6509 Madrid, Unit J | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 2050.0,
+        "status": "Rented"
+      }
+    ],
+    "6518 Madrid, Unit 1 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 3700.0,
         "status": "Rented"
       }
     ],
-    "6596 El Greco, Units 1, 2, 3, 4, 5, 6, 7, 8, 9 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+    "6518 Madrid, Unit 2 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3700.0,
+        "status": "Rented"
+      }
+    ],
+    "6518 Madrid, Unit 3 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3700.0,
+        "status": "Rented"
+      }
+    ],
+    "6518 Madrid, Unit 4 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3700.0,
+        "status": "Rented"
+      }
+    ],
+    "6518 Madrid, Unit 5 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3700.0,
+        "status": "Rented"
+      }
+    ],
+    "6518 Madrid, Unit 6 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3700.0,
+        "status": "Rented"
+      }
+    ],
+    "6518 Madrid, Unit 7 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3700.0,
+        "status": "Rented"
+      }
+    ],
+    "6518 Madrid, Unit 8 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 3700.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 1 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 1950.0,
         "status": "Rented"
       }
     ],
-    "6604 Sabado Tarde, Units A & B (2 Baths) | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+    "6596 El Greco, Unit 2 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 3 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 4 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 5 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 6 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 7 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 8 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6596 El Greco, Unit 9 | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 1950.0,
+        "status": "Rented"
+      }
+    ],
+    "6604 Sabado Tarde, Unit A | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 4300.0,
         "status": "Rented"
       }
     ],
-    "6621 Sueno, Units A & B (2 Baths) | FOUR-BEDROOM (UNFURNISHED APTS.) - SIX TENANTS MAX": [
+    "6604 Sabado Tarde, Unit B | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 4300.0,
+        "status": "Rented"
+      }
+    ],
+    "6621 Sueno, Unit A | FOUR-BEDROOM (UNFURNISHED APTS.) - SIX TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 6150.0,
         "status": "Rented"
       }
     ],
-    "6669 Trigo (2-1/2 Baths) | SEVEN-BEDROOM HOUSE (UNFURNISHED) - SEVEN TENANTS MAX": [
+    "6621 Sueno, Unit B | FOUR-BEDROOM (UNFURNISHED APTS.) - SIX TENANTS MAX": [
+      {
+        "date": "2026-12-03",
+        "price": 6150.0,
+        "status": "Rented"
+      }
+    ],
+    "6669 Trigo | SEVEN-BEDROOM HOUSE (UNFURNISHED) - SEVEN TENANTS MAX": [
       {
         "date": "2026-12-03",
         "price": 8225.0,
