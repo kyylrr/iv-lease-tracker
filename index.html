@@ -39,19 +39,21 @@ const td = 'py-2 pr-4 font-mono text-sm';
 const isTaken = p => /\b(rented|leased|taken|unavailable|not available)\b/i.test(p.status || '');
 
 // Illustrative market data. Verify every number with the listing company.
+// sample:true rows are hand-typed guesses with no scraper yet. live:'x' rows are replaced
+// by units from x_units.json; Meridian's sample row also takes its real Open Market date from it.
 const SEED = [
- {id:1, co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
+ {id:1, sample:true, co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
   app:'rolling', appLabel:'Rolling (open now)', leaseM:7, leaseLabel:'July 1', hist:[2650,2750,2850,2925,3000], note:'Large 1BR; up to 3 occupants lets you split about $1,000 per person.'},
- {id:2, co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
+ {id:2, sample:true, co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
   app:'fixed', appLabel:'Fixed Open Market', open:{m:12,d:15}, leaseM:9, leaseLabel:'September', hist:[3200,3400,3550,3700,3800], note:'Mid-December drop; units go within days.'},
- {id:3, co:'Meridian Group', addr:'6643 Abrego Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:true,
-  app:'fixed', appLabel:'Fixed Open Market', open:{m:1,d:5}, leaseM:9, leaseLabel:'Summer / Sept', hist:[3300,3450,3600,3700,3800], note:'Utilities included; compare against cheaper units plus bills.'},
- {id:4, co:'The Wave', addr:'6679 Abrego Rd', unit:'4BR (per-bed)', type:'bed', price:1200, beds:4, sqft:null, occ:4, util:false,
+ {id:3, sample:true, live:'meridian', co:'Meridian Group', addr:'6643 Abrego Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
+  app:'fixed', appLabel:'Fixed Open Market', open:{m:1,d:5}, leaseM:9, leaseLabel:'Summer / Sept', hist:[3300,3450,3600,3700,3800], note:'Sample estimate. The real rent list includes water and trash (some units also cable and internet), not all utilities.'},
+ {id:4, sample:true, co:'The Wave', addr:'6679 Abrego Rd', unit:'4BR (per-bed)', type:'bed', price:1200, beds:4, sqft:null, occ:4, util:false,
   app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[1000,1060,1120,1170,1200], note:'Individual per-bed leases; roommates may be assigned.'},
- {id:5, co:'Breakpointe / Coronado', addr:'Coronado / Breakpointe', unit:'4BR (per-bed)', type:'bed', price:1175, beds:4, sqft:null, occ:4, util:false,
+ {id:5, sample:true, co:'Breakpointe / Coronado', addr:'Coronado / Breakpointe', unit:'4BR (per-bed)', type:'bed', price:1175, beds:4, sqft:null, occ:4, util:false,
   app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[960,1020,1090,1140,1175], note:'Per-bed pricing; confirm fees and utilities.'},
  {id:6, co:'Embarcadero Co.', addr:'Madrid Rd', unit:'2BR/2BA', type:'unit', price:4000, beds:2, sqft:null, occ:4, util:false,
-  app:'rolling', appLabel:'Rolling / Waitlist', leaseM:9, leaseLabel:'Sept', hist:[3400,3600,3800,3900,4000], note:'Placeholder entry; replaced by live units when embarcadero_units.json loads.', placeholder:true},
+  app:'rolling', appLabel:'Rolling / Waitlist', leaseM:9, leaseLabel:'Sept', hist:[3400,3600,3800,3900,4000], note:'Placeholder entry; replaced by live units when embarcadero_units.json loads.', placeholder:true, live:'embarcadero'},
 ];
 
 function mapUnit(u, i) {
@@ -65,6 +67,28 @@ function mapUnit(u, i) {
     appLabel:/wait/i.test(st) ? 'Waitlist' : 'Rolling', status:st, leaseM:9, leaseLabel:'Sept', hist:[price],
     note:'Live unit from embarcadero_units.json. Status: ' + st + '.' + (u.notes ? ' ' + u.notes + '.' : '')};
 }
+
+// Meridian: units on the rent list now are leftovers you can apply for today; anything
+// vacating on or after the Open Market date is part of the fixed drop.
+function mapMeridian(u, i, om) {
+  if (!u || typeof u !== 'object') return null;
+  const price = Number(u.price), occ = Number(u.max_occupancy);
+  if (!(price > 0) || !(occ > 0)) return null;
+  const st = String(u.status || 'Available'), vac = String(u.vacate_date || '');
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(vac) ? vac : null;
+  const drop = om && iso && iso >= om.iso;
+  const util = Array.isArray(u.utilities_included) ? u.utilities_included : [];
+  const vm = iso ? Number(iso.slice(5, 7)) : 9;
+  return {id:'mer-' + i, co:u.company || 'Meridian Group', addr:u.address || 'Meridian unit', unit:u.category || (u.beds + 'BR'),
+    type:u.is_per_bed ? 'bed' : 'unit', price, beds:Number(u.beds) || 1, sqft:null, occ, util:false,
+    app:drop ? 'fixed' : 'rolling', open:drop ? {m: om.m, d: om.d} : undefined,
+    appLabel:drop ? 'Fixed Open Market' : 'Available now', status:st === 'Available' ? (drop ? 'Open Market' : 'Available now') : st,
+    leaseM:vm, leaseLabel:iso ? 'Available ' + iso : 'Now', hist:[price],
+    note:'Live unit from meridian_units.json.' + (util.length ? ' Included: ' + util.join(', ') + '.' : '')
+      + (u.occupancy_guessed ? ' Max occupancy ' + occ + ' is a guess (2 per bedroom); the listing does not say.' : '')
+      + (u.description ? ' Listing: ' + String(u.description).slice(0, 240) : '')};
+}
+const parseISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? {iso: m[0], y: +m[1], m: +m[2], d: +m[3]} : null; };
 
 function nextOcc(m, d, now, grace) {
   const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -235,24 +259,37 @@ function App() {
   const [custom, setCustom] = usePersist('ivlt:custom', []);
   const [selId, setSelId] = usePersist('ivlt:sel', null);
   const [open, setOpen] = useState(false);
-  const [live, setLive] = useState(null);
-  const [src, setSrc] = useState('loading');
+  const [feeds, setFeeds] = useState({});
 
   useEffect(() => {
     let dead = false;
-    (async () => {
+    const load = async (key, file, toUnits) => {
       try {
-        const res = await fetch('./embarcadero_units.json', {cache: 'no-store'});
+        const res = await fetch(file, {cache: 'no-store'});
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        const units = (Array.isArray(data) ? data : []).map(mapUnit).filter(Boolean);
-        if (!units.length) throw new Error('no valid units');
-        if (!dead) { setLive(units); setSrc('live'); }
-      } catch (e) { if (!dead) setSrc('default'); }
-    })();
+        const r = toUnits(await res.json());
+        if (!r.units.length) throw new Error('no valid units');
+        if (!dead) setFeeds(f => ({...f, [key]: {state: 'live', ...r}}));
+      } catch (e) { if (!dead) setFeeds(f => ({...f, [key]: {state: 'default'}})); }
+    };
+    load('embarcadero', './embarcadero_units.json', d => ({units: (Array.isArray(d) ? d : []).map(mapUnit).filter(Boolean)}));
+    load('meridian', './meridian_units.json', d => {
+      const om = parseISO(d && d.open_market_date);
+      return {om, units: (d && Array.isArray(d.units) ? d.units : []).map((u, i) => mapMeridian(u, i, om)).filter(Boolean)};
+    });
     return () => { dead = true; };
   }, []);
 
+  const props = SEED.flatMap(p => {
+    const f = p.live && feeds[p.live];
+    if (!f || f.state !== 'live') return [p];
+    if (p.placeholder) return f.units;
+    // Sample row kept for its drop date: swap in the real Open Market date when we have one.
+    const row = f.om ? {...p, open: {m: f.om.m, d: f.om.d}, appLabel: 'Fixed Open Market (' + f.om.iso + ')',
+      note: "Open Market date is real (scraped from Meridian's How to Apply page). Price and history are still sample estimates until 2027-28 units are listed."} : p;
+    return [row].concat(f.units);
+  }).concat(custom);
+  const feedLabel = (name, key) => { const f = feeds[key]; return name + ': ' + (!f ? 'loading' : f.state === 'live' ? f.units.length + ' live' : 'default data'); };
   // Taken listings sink to the bottom (stable sort keeps the original order otherwise).
   const props = SEED.flatMap(p => p.placeholder && live ? live : [p]).concat(custom).sort((a, b) => isTaken(a) - isTaken(b));
   const sel = props.find(p => p.id === selId);
@@ -261,6 +298,7 @@ function App() {
   return html`<div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
       <div><h1 className="text-2xl font-semibold tracking-tight">IV Lease Tracker</h1>
+        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / ${feedLabel('Embarcadero', 'embarcadero')} / ${feedLabel('Meridian', 'meridian')}</p></div>
         <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / Embarcadero: ${src === 'live' ? live.length + ' live units (' + live.filter(u => !isTaken(u)).length + ' available)' : src === 'loading' ? 'loading' : 'default data'}</p></div>
       <button className=${btn + ' ' + on} onClick=${() => setOpen(true)}>Quick-add unit</button>
     </header>
@@ -268,6 +306,8 @@ function App() {
     <section><div className="overflow-x-auto"><table className="w-full min-w-[640px]">
       <thead><tr className="border-b border-ink"><th className=${th}>Company / address</th><th className=${th}>Price</th><th className=${th}>Pricing</th><th className=${th}>Application</th><th className=${th}>Max occ.</th></tr></thead>
       <tbody>${props.map(p => html`<tr key=${p.id} tabIndex="0" onClick=${() => setSelId(p.id)} onKeyDown=${e => { if (e.key === 'Enter') setSelId(p.id); }}
+        className=${'border-b border-line cursor-pointer hover:bg-white ' + (p.id === selId ? 'bg-white shadow-[inset_3px_0_0_#1B4332]' : '')}>
+        <td className="py-2.5 pl-3 pr-4 text-sm"><span className="font-semibold">${p.co}</span>${p.sample ? html` <span className="font-mono text-[10px] uppercase tracking-wider border border-line px-1 text-ink/60">sample</span>` : ''}<br /><span className="text-ink/60">${p.addr} / ${p.unit}</span></td>
         className=${'border-b border-line cursor-pointer hover:bg-white ' + (isTaken(p) ? 'text-ink/45 ' : '') + (p.id === selId ? 'bg-white shadow-[inset_3px_0_0_#1B4332]' : '')}>
         <td className="py-2.5 pl-3 pr-4 text-sm"><span className="font-semibold">${p.co}</span><br /><span className="text-ink/60">${p.addr} / ${p.unit}</span></td>
         <td className=${td}>${$(p.price)}<span className="text-ink/60">/${p.type === 'bed' ? 'bed' : 'mo'}</span></td>
@@ -277,7 +317,7 @@ function App() {
     </table></div></section>
     ${sel ? html`<${Detail} p=${sel} now=${now} />` : ''}
     <${Calc} props=${props} selId=${selId} setSelId=${setSelId} />
-    <p className="text-xs text-ink/60 border-t border-line pt-3">Prices, dates and histories are illustrative estimates for planning. Verify with each company before applying.</p>
+    <p className="text-xs text-ink/60 border-t border-line pt-3">Rows marked sample are illustrative estimates; Embarcadero and Meridian rows come from the daily scrape. Verify with each company before applying.</p>
     ${open ? html`<${AddForm} onAdd=${add} onClose=${() => setOpen(false)} companies=${[...new Set(props.map(p => p.co))]} />` : ''}
   </div>`;
 }
