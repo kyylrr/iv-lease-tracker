@@ -1,0 +1,39 @@
+name: Capture listing pages (temporary)
+
+on:
+  push:
+    branches: [claude/capture-pages]
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch raw pages
+        run: |
+          mkdir -p tests/fixtures/raw
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+          get() { curl -sSL --max-time 30 -A "$UA" -o "tests/fixtures/raw/$1" -w "$1 %{http_code} %{size_download} %{url_effective}\n" "$2" || echo "$1 FAILED"; }
+          {
+            get wolfe_home.html https://www.rlwa.com/
+            get wolfe_iv_listings.html https://www.rlwa.com/isla-vista-listings
+            get wolfe_portfolio_2027-28.pdf "https://irp.cdn-website.com/c2f20b23/files/uploaded/2027-28+Portfolio+List.pdf"
+            get rlwa_appfolio_listings.html https://rlwa.appfolio.com/listings/listings
+            get koto_appfolio_listings.html https://kotogroup.appfolio.com/listings/listings
+            get koto_vacancies.html https://www.kotogroup.com/vacancies
+            get breakpointe_floorplans.html https://breakpointeandcoronado.com/floorplans/
+            get breakpointe_4x3.html https://breakpointeandcoronado.com/floorplans/breakpointe-4x3/
+            get breakpointe_2x2.html https://breakpointeandcoronado.com/floorplans/breakpointe-2x2/
+            get breakpointe_studio.html https://breakpointeandcoronado.com/floorplans/studio/
+            get wave_rentcafe.html https://www.rentcafe.com/apartments/ca/goleta/the-wave-0/default.aspx
+          } | tee tests/fixtures/raw/_capture_log.txt
+          pdftotext -layout tests/fixtures/raw/wolfe_portfolio_2027-28.pdf tests/fixtures/raw/wolfe_portfolio_2027-28.txt || true
+      - name: Commit captures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tests/fixtures/raw
+          git commit -m "Capture raw listing pages" && git push
