@@ -29,7 +29,6 @@ function usePersist(key, init) {
 }
 const $ = n => '$' + Math.round(n).toLocaleString('en-US');
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const YEARS = [2022, 2023, 2024, 2025, 2026];
 const inp = 'w-full rounded-sm border border-line bg-white px-2 py-1.5 text-sm';
 const btn = 'rounded-sm px-3 py-1.5 text-sm font-medium border border-ink bg-paper';
 const on = '!bg-coast !border-coast !text-white';
@@ -42,6 +41,18 @@ const isTaken = p => /\b(rented|leased|taken|unavailable|not available)\b/i.test
 // sample:true rows are hand-typed guesses with no scraper yet. live:'x' rows are replaced
 // by units from x_units.json; Meridian's sample row also takes its real Open Market date from it.
 const SEED = [
+ {id:1, co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
+  app:'rolling', appLabel:'Rolling (open now)', leaseM:7, leaseLabel:'July 1', hist:[], note:'Large 1BR; up to 3 occupants lets you split about $1,000 per person.'},
+ {id:2, co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
+  app:'fixed', appLabel:'Fixed Open Market', open:{m:12,d:15}, leaseM:9, leaseLabel:'September', hist:[], note:'Mid-December drop; units go within days.'},
+ {id:3, co:'Meridian Group', addr:'6643 Abrego Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:true,
+  app:'fixed', appLabel:'Fixed Open Market', open:{m:1,d:5}, leaseM:9, leaseLabel:'Summer / Sept', hist:[], note:'Utilities included; compare against cheaper units plus bills.'},
+ {id:4, co:'The Wave', addr:'6679 Abrego Rd', unit:'4BR (per-bed)', type:'bed', price:1200, beds:4, sqft:null, occ:4, util:false,
+  app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[], note:'Individual per-bed leases; roommates may be assigned.'},
+ {id:5, co:'Breakpointe / Coronado', addr:'Coronado / Breakpointe', unit:'4BR (per-bed)', type:'bed', price:1175, beds:4, sqft:null, occ:4, util:false,
+  app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[], note:'Per-bed pricing; confirm fees and utilities.'},
+ {id:6, co:'Embarcadero Co.', addr:'Madrid Rd', unit:'2BR/2BA', type:'unit', price:4000, beds:2, sqft:null, occ:4, util:false,
+  app:'rolling', appLabel:'Rolling / Waitlist', leaseM:9, leaseLabel:'Sept', hist:[], note:'Placeholder entry; replaced by live units when embarcadero_units.json loads.', placeholder:true},
  {id:1, sample:true, co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
   app:'rolling', appLabel:'Rolling (open now)', leaseM:7, leaseLabel:'July 1', hist:[2650,2750,2850,2925,3000], note:'Large 1BR; up to 3 occupants lets you split about $1,000 per person.'},
  {id:2, sample:true, co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
@@ -64,6 +75,8 @@ function mapUnit(u, i) {
   const st = String(u.status || 'Available');
   return {id:'emb-' + i, co:u.company || 'Embarcadero Co.', addr:u.address || 'Embarcadero unit', unit:u.category || ((m ? m[1] : occ) + 'BR'),
     type:u.is_per_bed ? 'bed' : 'unit', price, beds:m ? Number(m[1]) : occ, sqft:null, occ, util:false, app:'rolling',
+    appLabel:/wait/i.test(st) ? 'Waitlist' : 'Rolling', status:st, leaseM:9, leaseLabel:'Sept', hist:[], key:(u.address || '') + ' | ' + (u.category || ''),
+    note:'Live unit from embarcadero_units.json. Status: ' + st + '.'};
     appLabel:/wait/i.test(st) ? 'Waitlist' : 'Rolling', status:st, leaseM:9, leaseLabel:'Sept', hist:[price],
     note:'Live unit from embarcadero_units.json. Status: ' + st + '.' + (u.notes ? ' ' + u.notes + '.' : '')};
 }
@@ -116,15 +129,19 @@ function advise(p, now) {
   return {label:'Plan ahead', title:'Drop in ' + d + ' days', body:'Open Market drops around ' + fmtD(dt) + '. Start talking to guarantors and finalize your group before then.', trap};
 }
 
-function Spark({ data }) {
-  const w = 280, h = 80, mn = Math.min(...data) * 0.97, mx = Math.max(...data);
-  const pts = data.map((v, i) => [14 + i * (w - 28) / Math.max(1, data.length - 1), h - 14 - (v - mn) / (mx - mn || 1) * (h - 34) + 10]);
+const normHist = a => (Array.isArray(a) ? a : []).filter(e => e && typeof e === 'object' && Number(e.price) > 0 && typeof e.date === 'string')
+  .map(e => ({date: e.date, price: Number(e.price)})).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+const shortD = s => { const [y, m, d] = String(s).split('-').map(Number); return MONTHS[m - 1] + ' ' + d + " '" + String(y).slice(2); };
+
+function Spark({ hist }) {
+  const data = hist.map(e => e.price), w = 280, h = 80, mn = Math.min(...data) * 0.97, mx = Math.max(...data);
+  const pts = data.map((v, i) => [32 + i * (w - 64) / Math.max(1, data.length - 1), h - 14 - (v - mn) / (mx - mn || 1) * (h - 34) + 10]);
   return html`<svg viewBox="0 0 ${w} ${h + 22}" className="w-full max-w-sm font-mono">
     <line x1="0" x2=${w} y1=${h} y2=${h} stroke="#E5E5E0" />
     ${data.length > 1 ? html`<polyline fill="none" stroke="#1B4332" strokeWidth="2" points=${pts.map(p => p.join(',')).join(' ')} />` : ''}
     ${pts.map((p, i) => html`<g key=${i}><rect x=${p[0] - 3} y=${p[1] - 3} width="6" height="6" fill="#1B4332" />
       <text x=${p[0]} y=${p[1] - 9} textAnchor="middle" fontSize="9" fill="#141414">${$(data[i])}</text>
-      <text x=${p[0]} y=${h + 14} textAnchor="middle" fontSize="9" fill="#141414" opacity="0.6">${YEARS[YEARS.length - data.length + i]}</text></g>`)}
+      <text x=${p[0]} y=${h + 14} textAnchor="middle" fontSize="9" fill="#141414" opacity="0.6">${shortD(hist[i].date)}</text></g>`)}
   </svg>`;
 }
 
@@ -139,8 +156,8 @@ function Banner({ p, now }) {
 }
 
 function Detail({ p, now }) {
-  const first = p.hist[0], last = p.hist[p.hist.length - 1];
-  const pct = p.hist.length > 1 ? ((last - first) / first * 100).toFixed(1) : null;
+  const hist = p.hist || [], first = hist[0], last = hist[hist.length - 1];
+  const pct = hist.length > 1 ? ((last.price - first.price) / first.price * 100).toFixed(1) : null;
   const drop = p.app === 'fixed' ? nextOcc(p.open.m, p.open.d, now, 21) : null;
   const row = (k, v) => html`<div className="flex justify-between gap-4 py-1.5 border-b border-line text-sm"><span className="text-ink/60">${k}</span><span className="font-mono text-right">${v}</span></div>`;
   return html`<section className="grid md:grid-cols-2 gap-8 border-t border-ink pt-4">
@@ -158,9 +175,9 @@ function Detail({ p, now }) {
       <p className="text-sm mt-3 text-ink/80">${p.note}</p>
     </div>
     <div>
-      <h2 className="text-sm font-semibold uppercase tracking-wider mb-2">Price history ${pct !== null ? html`<span className="font-mono font-normal normal-case tracking-normal text-ink/60">(${pct > 0 ? '+' : ''}${pct}% since ${YEARS[YEARS.length - p.hist.length]})</span>` : ''}</h2>
-      ${p.hist.length > 1 ? html`<${Spark} data=${p.hist} />` : html`<p className="text-sm text-ink/60">No history yet for this listing.</p>`}
-      <p className="text-xs text-ink/60 mt-1">Illustrative estimates. Confirm current pricing with the company.</p>
+      <h2 className="text-sm font-semibold uppercase tracking-wider mb-2">Price history ${pct !== null ? html`<span className="font-mono font-normal normal-case tracking-normal text-ink/60">(${pct > 0 ? '+' : ''}${pct}% since ${shortD(first.date)})</span>` : ''}</h2>
+      ${hist.length >= 1 ? html`<${Spark} hist=${hist} />` : html`<p className="text-sm text-ink/60">No recorded price history. Only scraped listings are tracked.</p>`}
+      ${hist.length >= 1 ? html`<p className="text-xs text-ink/60 mt-1">Recorded from daily scrapes; a point is added when price or status changes.</p>` : ''}
     </div>
   </section>`;
 }
@@ -232,7 +249,7 @@ function AddForm({ onAdd, onClose, companies }) {
     onAdd({id: Date.now(), co: f.co, addr: f.addr || 'New listing', unit: f.beds + 'BR' + (f.type === 'bed' ? ' (per-bed)' : ''), type: f.type, price: Number(f.price),
       beds: Number(f.beds), sqft: null, occ: Number(f.occ) || Number(f.beds), util: false,
       app: fixed ? 'fixed' : 'rolling', appLabel: fixed ? 'Fixed Open Market' : 'Rolling', open: fixed ? {m: d[1], d: d[2]} : null,
-      leaseM: 9, leaseLabel: 'Sept', hist: [Number(f.price)], note: 'Added by you.'});
+      leaseM: 9, leaseLabel: 'Sept', hist: [], note: 'Added by you.'});
   };
   return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-3" onClick=${onClose}>
     <div className="bg-paper border border-ink rounded-sm w-full max-w-lg p-5 space-y-3 max-h-[90vh] overflow-y-auto" onClick=${e => e.stopPropagation()}>
@@ -265,6 +282,21 @@ function App() {
     let dead = false;
     const load = async (key, file, toUnits) => {
       try {
+        const [res, hres] = await Promise.all([fetch('./embarcadero_units.json', {cache: 'no-store'}),
+          fetch('./price_history.json', {cache: 'no-store'}).catch(() => null)]);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        let hu = {};
+        try { const hj = hres && hres.ok ? await hres.json() : null; if (hj && hj.units && typeof hj.units === 'object') hu = hj.units; } catch (e) {}
+        const units = (Array.isArray(data) ? data : []).map(mapUnit).filter(Boolean).map(u => ({...u, hist: normHist(hu[u.key])}));
+        if (!units.length) throw new Error('no valid units');
+        if (!dead) { setLive(units); setSrc('live'); }
+      } catch (e) { if (!dead) setSrc('default'); }
+    })();
+    return () => { dead = true; };
+  }, []);
+
+  const props = SEED.flatMap(p => p.placeholder && live ? live : [p]).concat(custom.map(p => ({...p, hist: normHist(p.hist)})));
         const res = await fetch(file, {cache: 'no-store'});
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const r = toUnits(await res.json());
@@ -317,6 +349,7 @@ function App() {
     </table></div></section>
     ${sel ? html`<${Detail} p=${sel} now=${now} />` : ''}
     <${Calc} props=${props} selId=${selId} setSelId=${setSelId} />
+    <p className="text-xs text-ink/60 border-t border-line pt-3">Seed prices and dates are illustrative estimates for planning; price histories are recorded from scrapes. Verify with each company before applying.</p>
     <p className="text-xs text-ink/60 border-t border-line pt-3">Rows marked sample are illustrative estimates; Embarcadero and Meridian rows come from the daily scrape. Verify with each company before applying.</p>
     ${open ? html`<${AddForm} onAdd=${add} onClose=${() => setOpen(false)} companies=${[...new Set(props.map(p => p.co))]} />` : ''}
   </div>`;
