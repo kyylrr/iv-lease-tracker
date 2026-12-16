@@ -1,0 +1,3190 @@
+<!DOCTYPE html>
+<!--[if IE 8 ]><html class="ie ie8"><![endif]-->
+<!--[if IE 9 ]><html class="ie ie9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--><html lang="en"><!--<![endif]-->
+<head>
+      
+<script
+  src="https://www.datadoghq-browser-agent.com/us1/v6/datadog-rum.js"
+  type="text/javascript">
+</script>
+
+
+<script>
+  window.DD_RUM && window.DD_RUM.init({
+    clientToken: 'pub9f3f4ad4c7295c18cbcaf3c8dc5e1ac5',
+    applicationId: 'f9265575-7008-4dd5-8a3e-00761ebfb44a',
+    site: 'datadoghq.com',
+    service: 'listings',
+    env: 'production',
+    version: 'cd_live_1-cd327b9c156c1e313fd8de90bdf2f168f07bd7e5',
+    sessionSampleRate: 25,
+    sessionReplaySampleRate: 2,
+    trackUserInteractions: true,
+    trackResources: true,
+    trackLongTasks: true,
+    traceSampleRate: 100,
+    traceContextInjection: 'all',
+    defaultPrivacyLevel: 'mask',
+    allowedTracingUrls: [/https:\/\/.*\.appfolio\.com/, /https:\/\/(?!snowplow-collector\.).*\.appf\.io/, /https:\/\/.*\.appfolioinc\.com/, /https:\/\/.*\.foliospace\.com/],
+  });
+  window.DD_RUM && window.DD_RUM.setGlobalContextProperty('team', 'vacancy-marketing');
+  window.DD_RUM && window.DD_RUM.setGlobalContextProperty('slice', 'p1503');
+</script>
+
+
+    <script>
+  let AfObservability = (function () {
+    if (!window.DD_RUM) {
+      console.error("AfObservability: window.DD_RUM is not available.");
+      return {};
+    }
+
+    function createFacadeFunction(ddFuncName) {
+      return function () {
+        window.DD_RUM[ddFuncName].apply(window.DD_RUM, arguments);
+      };
+    }
+
+    let facade = {};
+
+    for (let ddFuncName in window.DD_RUM) {
+      if (typeof window.DD_RUM[ddFuncName] === 'function') {
+        facade[ddFuncName] = createFacadeFunction(ddFuncName);
+      }
+    }
+
+    return facade;
+  })();
+</script>
+
+
+  <script>
+  const attributes = {"uuid":"07d32f7f-e398-4ce6-a3a5-376457ea6bba"}
+  window.__USER_ATTRIBUTES__ = attributes;
+  window.optimizely = window.optimizely || [];
+  window.optimizely.push({
+    type: 'user',
+    attributes
+  });
+</script>
+
+  <script async type="text/javascript" src='https://h.online-metrix.net/fp/tags.js?org_id=5kfca2gp&amp;session_id=d85c5842-ee05-4e1e-af7e-93eb06997b04'></script>
+
+  <script src="https://public.cdn.appfolio.com/public/assets/scripts/ios12-array-reverse-fix-polyfill.js"></script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-N443R47');</script>
+
+
+  <meta charset="utf-8">
+  <title>Rental Listings</title>
+
+  <meta name="description" content="">
+  <meta name="HandheldFriendly" content="True">
+  <meta name="MobileOptimized" content="320">
+  <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scaleProfileSnapshotClientTest=1.0, user-scalable=no, minimal-ui">
+  <meta http-equiv="cleartype" content="on">
+
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="">
+
+  <meta name="msapplication-config" content="none" />
+
+  <link rel="icon" type="image/x-icon" href="https://public.cdn.appfolio.com/public/favicons/favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64" /><link rel="apple-touch-icon-precomposed" type="image/x-icon" href="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/appfolio_touch-2c9fd7868bb9346ea835.png" /><link rel="apple-touch-startup-image" type="image/x-icon" href="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/appfolio_startup-3e852b28194e3a540515.png" />
+
+  <link rel="stylesheet" href="https://listings.cdn.appfolio.com/listings/assets/listings/packs/css/application2-1eb2e7f7.css" media="all" />
+
+  <link rel="stylesheet" href="https://public.cdn.appfolio.com/bootstrap-coastline/6.5.2/bootstrap-coastline.min.css" />
+  <link rel="stylesheet" href="https://public.cdn.appfolio.com/public/icons/font-awesome/6.2.0/css/all.min.css" />
+
+      <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,700' rel='stylesheet' type='text/css'>
+
+  <style type="text/css">
+
+    .theme-color {
+      background-color: #676767 !important;
+    }
+
+    .theme-color-text {
+      color: #676767 !important;
+    }
+
+    .corner-tag:before {
+      border-bottom-color: #676767 !important;
+    }
+
+    .theme-color-border {
+      border-color: #676767 !important;
+    }
+
+    .theme-color--actionable:hover, .theme-color--actionable:focus, .theme-color--actionable:active {
+      background-color: #525252 !important;
+    }
+
+  </style>
+  <link rel="stylesheet" href="https://listings.cdn.appfolio.com/listings/assets/listings/packs/css/listings/listings_index-fef32d7b.css" />
+
+
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id="GTM-N443R47"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+
+  <noscript>
+  <iframe style="width: 100px; height: 100px; border: 0; position: absolute; top: -5000px;" src='https://h.online-metrix.net/fp/tags?org_id=5kfca2gp&amp;session_id=d85c5842-ee05-4e1e-af7e-93eb06997b04'></iframe>
+</noscript>
+
+    <script>
+    (
+      function (p, l, o, w, i, n, g) {
+        if (!p[i]) {
+          p.GlobalSnowplowNamespace = p.GlobalSnowplowNamespace || [];
+          p.GlobalSnowplowNamespace.push(i);
+          p[i] = function () {
+            (p[i].q = p[i].q || []).push(arguments)
+          };
+          p[i].q = p[i].q || [];
+          n = l.createElement(o);
+          g = l.getElementsByTagName(o)[0];
+          n.async = 1;
+          n.crossOrigin = 'anonymous';
+          n.src = w;
+          g.parentNode.insertBefore(n, g)
+        }
+      }(window,document,"script","https://public.cdn.appfolio.com/public/assets/scripts/snowfolio/4.3.1/snowfolio.js","snowplow")
+    );
+    const collector_url = 'https://snowplow-collector.dataplatform.appfolio.net';
+    const pageAccessedByReload = (
+      (window.performance.navigation && window.performance.navigation.type === 1) ||
+        window.performance
+          .getEntriesByType('navigation')
+          .map((nav) => nav.type)
+          .includes('reload')
+    );
+    window.snowplow('newTracker', 'listingsTracker', collector_url, {
+      appId: 'listings',
+      postPath: '/io.augur.snowplow/1-0-0'
+    });
+    //TODO: How to identify a user and their attributes? Is there some sort of UUID and email address we can use from Listings App?
+    // window.snowplow('setUserId', user.uuid);
+    window.snowplow('addGlobalContexts', [{
+      schema: 'iglu:io.augur.snowplow/identity_lite/jsonschema/1-0-0',
+      data: {
+        email: null,
+        role: null,
+        vhost_id: 'listings',
+        vhost_name: 'listings',
+        isPmSession: false,
+        is_page_reload: pageAccessedByReload
+      }
+    }]);
+    window.snowplow('enableActivityTracking', {
+      minimumVisitLength: 60,
+      heartbeatDelay: 60
+    });
+    window.snowplow('trackPageView');
+    let windowUrl = window.location.pathname;
+    /*
+     * Adds a click event listener to an iframe identified by its name.
+     *
+     * @param {string} name - The name attribute of the iframe to which the event listener is to be added.
+     * @param {function} listener - The event listener function to be added to the iframe.
+     */
+    function addEventListenerToIframe(name, listener) {
+      // Get all iframes with the given name. It returns a NodeList.
+      const iframes = document.getElementsByName(name);
+
+      // Check if there's at least one iframe with the given name.
+      if (iframes.length > 0) {
+        // Check if the contentWindow and document properties exist on the first iframe.
+        if (iframes[0].contentWindow && iframes[0].contentWindow.document) {
+          // Add a click event listener to the document within the iframe's contentWindow.
+          iframes[0].contentWindow.document.addEventListener('click', listener, true);
+        }
+      }
+    }
+    function on_click_plow_page () {
+      const newUrl = window.location.pathname;
+      if (windowUrl !== newUrl) {
+          window.snowplow('trackPageView');
+          windowUrl = newUrl;
+        }
+      // Add a click event listener to the iframe with name 'intercom-launcher-frame' using the on_click_plow function.
+      addEventListenerToIframe('intercom-launcher-frame', on_click_plow);
+      
+      // Add a click event listener to the iframe with name 'intercom-messenger-frame' using the on_click_plow function.
+      addEventListenerToIframe('intercom-messenger-frame', on_click_plow);
+    }
+    const targetNode = document;
+    const observerOptions = {
+      childList: true,
+      attributes: true,
+      subtree: true
+    };
+    const observer = new MutationObserver(on_click_plow_page);
+    observer.observe(targetNode, observerOptions);
+
+    function getParents(e){
+      /*
+        Traverse upwards and adds each parent node to the nodes array as it goes
+        Once it runs into an undefined parent node or the current node is the document, exit the loop
+        At each element upwards, grab the label(s)' text contents, the id value and the classes (that don't start with 'supports')
+        Return the three separate arrays of Ids, Labels, Classes packed into a single array
+      */
+      var element = e.target;
+      const allParentElementIds = []; // Array to hold all parent node element IDs
+      const allParentElementLabels = []; // Array to hold all parent node labels
+      const allParentClasses = []; // Array to hold all parent node element classes
+      let isSearch = false;
+      let searchDataPosition = null;
+      while(element && element !== document) {
+        if (element.id) {
+          if (element.id === 'apm-global-search') {
+            isSearch = true;
+          }
+          allParentElementIds.push(element.id);
+        }
+        if (element.getAttribute('data-position') !== null) {
+          searchDataPosition = element.getAttribute('data-position');
+        }
+        if (element.labels) {
+          element.labels.forEach((label) => {
+            if (label.textContent) {
+              allParentElementLabels.push(label.textContent);
+            }
+          });
+        }
+        element.classList.forEach((classes) => {
+          if (classes && !classes.startsWith('supports')) {
+              allParentClasses.push(classes);
+            }
+        });
+        element = element.parentNode;
+      }
+      return [allParentElementIds, allParentClasses, allParentElementLabels, isSearch, searchDataPosition];
+    }
+    function isDataPairClick(e) {
+      var classes = [...e.target.classList];
+      return classes.includes('datapair__value'); // just returning whether it was a datapair__value element that was clicked, True if yes, False if no.
+    }
+    function on_click_plow(e) {
+      if ( isDataPairClick(e) ) { // check if the click happened on a datapair__value element (often contain PII/Sensitive data) and skip it if so.
+        return false
+      }
+      const parentResults = getParents(e); // retrieve parent element Ids, classes and labels arrays
+      const allElementIds = parentResults[0]; // retrieve allParentElementIds array into allElementIds
+      const allParentClasses = parentResults[1]; // retrieve allParentClasses array into allElementIds
+      const allParentLabels = parentResults[2] // retrieve allParentElementLabels array into allElementIds
+      const search = parentResults[3];
+      const pageUrlComponents = window.location.pathname.split("/").filter(a => a); // parse the pathname into each individual element separated by "/"
+      let searchTerm = null;
+      let searchResponseUuid;
+      const searchPosition = parentResults[4];
+      /*
+        targetUrl is a REQUIRED field in the final payload
+        First, attempt to set the targetURL variable to be the href attribute of the clicked element
+        If that results in an empty string or an undefined value for targetURL variable, set the targetURL variable to be the current page URL
+      */
+      var targetURL = e.target.getAttribute('href');
+      var parentTargetURL = 'N/A';
+      if (typeof e.target.parentNode?.getAttribute == 'function') {
+        parentTargetURL = e.target.parentNode.getAttribute('href');
+      }
+      if (!targetURL) {
+        if(parentTargetURL) {
+          targetURL = parentTargetURL;
+        } else {
+          targetURL = 'N/A';
+        }
+      }
+      if (search==true) {
+        searchTerm = document.getElementById('global-search-input').getAttribute('value');
+        searchResponseUuid = document.getElementById('global-search-container').getAttribute('data-search-response-uuid');
+      }
+      /*
+        parse attribute name/values into key/value pair json blob for ease of querying final event structure
+      */
+      const getAllAttributes = {};
+      let attributesList;
+      if (e.target.attributes instanceof Array) {
+        attributesList = e.target.attributes; // if the attributes are an array, we can just use them as is
+      } else {
+        attributesList = [...e.target.attributes]; // otherwise, they need to be put into an array so we can use them to build out the attribute json blob
+      }
+      attributesList.forEach((element) => {
+        // Do not record `src` attribute
+        if (element.name === 'src') {
+          return;
+        }
+
+        // Check if the attribute is 'value' or contains 'cache'
+        const isPossiblySensitive = element.name == 'value' || element.name.toLowerCase().includes('cache');
+
+        // Check if 'snowplow-allow-value' is present in the element attribute values or in the list of parent classes
+        const isWhitelisted = Object.values(attributesList).includes('snowplow-allow-value') || allParentClasses.includes('snowplow-allow-value');
+
+        // If the attribute is not sensitive, or is whitelisted, record the attribute
+        if (!isPossiblySensitive || isWhitelisted) {
+          getAllAttributes[element.name] = element.value;
+        }
+      });
+      /*
+        send trackLinkClick event to the snowplow event collector
+      */
+      window.snowplow('trackLinkClick', {
+        targetUrl: targetURL,
+        elementId: e.target.id,
+        elementClasses: [...e.target.classList],
+        elementContent: e.target.innerText,
+        context: [{
+          schema: 'iglu:io.augur.snowplow/identity_lite/jsonschema/1-0-0',
+          data: {
+            elementType: e.target.tagName,
+            elementAttributes: getAllAttributes,
+            pageURLComponents: pageUrlComponents,
+            elementParentClasses: allParentClasses,
+            elementParentElementIds: allElementIds,
+            elementParentLabels: allParentLabels,
+            isGlobalSearch: search,
+            globalSearchTerm: searchTerm,
+            searchPositionIndex: searchPosition,
+            searchResponseUuid: searchResponseUuid
+          }
+        }]
+      });
+    }
+    document.addEventListener("click", on_click_plow, true);
+    // Add a click event listener to the iframe with name 'intercom-launcher-frame' using the on_click_plow function.
+    addEventListenerToIframe('intercom-launcher-frame', on_click_plow);    
+    // Add a click event listener to the iframe with name 'intercom-messenger-frame' using the on_click_plow function.
+    addEventListenerToIframe('intercom-messenger-frame', on_click_plow);
+  </script>
+
+
+  <main>
+    
+
+
+<form id="filters" class="form js-filter-form form--stacked form--full-width hand-hidden" autocomplete="off" novalidate="novalidate" action="/listings/listings" accept-charset="UTF-8" data-remote="true" method="get">
+
+  <div class="topbar theme-color js-top-bar">
+  <div class="u-float-left">
+    <label class="topbar__sort-by__label mb-0" for="filters_order_by">Sort By</label>
+    <select include_blank="false" class="topbar__sort-by" name="filters[order_by]" id="filters_order_by"><option selected="selected" value="date_posted">Most Recent</option>
+<option value="rent_asc">Rent (Low to High)</option>
+<option value="rent_desc">Rent (High to Low)</option>
+<option value="bedrooms">Bedrooms</option></select>
+  </div>
+
+  <div class="u-float-right">
+    <ul class="topbar__options mb-0">
+      <li class="topbar__item theme-color theme-color--actionable hand-hidden">
+        <a href="#" class="text-white js-toggle-map-button"><span class="fa-solid fa-location-dot"></span> Show Map</a>
+      </li>
+      <li class="topbar__item theme-color theme-color--actionable">
+        <a href="#" class="text-white js-filter-button"><span class="fa-solid fa-filter"></span> Filter</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+  <input autocomplete="off" type="hidden" name="filters[property_list]" id="filters_property_list" />
+
+  <div class="filter-menu">
+    <div class="grid">
+      <div class="grid__6">
+        <div class="form__row">
+          <label class="form__row__label">Price Range</label>
+
+          <div class="form__row__body">
+            <div class="form__row__field-wrapper">
+              <ul class="grid grid--no-gutters p-0 mb-0">
+                <li class="grid__5"><select include_blank="false" name="filters[market_rent_from]" id="filters_market_rent_from"><option value="">No Min.</option>
+<option value="250">$250</option>
+<option value="500">$500</option>
+<option value="600">$600</option>
+<option value="700">$700</option>
+<option value="800">$800</option>
+<option value="900">$900</option>
+<option value="1000">$1,000</option>
+<option value="1100">$1,100</option>
+<option value="1200">$1,200</option>
+<option value="1300">$1,300</option>
+<option value="1400">$1,400</option>
+<option value="1500">$1,500</option>
+<option value="1600">$1,600</option>
+<option value="1700">$1,700</option>
+<option value="1800">$1,800</option>
+<option value="1900">$1,900</option>
+<option value="2000">$2,000</option>
+<option value="2250">$2,250</option>
+<option value="2500">$2,500</option>
+<option value="2750">$2,750</option>
+<option value="3000">$3,000</option>
+<option value="3500">$3,500</option>
+<option value="4000">$4,000</option>
+<option value="4500">$4,500</option>
+<option value="5000">$5,000</option>
+<option value="5500">$5,500</option></select></li>
+                <li class="grid__2 u-text-center" style="line-height: 2em;">to</li>
+                <li class="grid__5"><select include_blank="false" name="filters[market_rent_to]" id="filters_market_rent_to"><option value="">No Max.</option>
+<option value="250">$250</option>
+<option value="500">$500</option>
+<option value="600">$600</option>
+<option value="700">$700</option>
+<option value="800">$800</option>
+<option value="900">$900</option>
+<option value="1000">$1,000</option>
+<option value="1100">$1,100</option>
+<option value="1200">$1,200</option>
+<option value="1300">$1,300</option>
+<option value="1400">$1,400</option>
+<option value="1500">$1,500</option>
+<option value="1600">$1,600</option>
+<option value="1700">$1,700</option>
+<option value="1800">$1,800</option>
+<option value="1900">$1,900</option>
+<option value="2000">$2,000</option>
+<option value="2250">$2,250</option>
+<option value="2500">$2,500</option>
+<option value="2750">$2,750</option>
+<option value="3000">$3,000</option>
+<option value="3500">$3,500</option>
+<option value="4000">$4,000</option>
+<option value="4500">$4,500</option>
+<option value="5000">$5,000</option>
+<option value="5500">$5,500</option></select></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="grid__6">
+          <div class="grid">
+            <div class="form__row grid__6"><label class="form__row__label" for="filters_bedrooms">Bedrooms</label><div class="form__row__body"><div class="form__row__field-wrapper"><select name="filters[bedrooms]" id="filters_bedrooms"><option value="">0+</option>
+<option value="1">1+</option>
+<option value="2">2+</option>
+<option value="3">3+</option>
+<option value="4">4+</option></select></div></div></div>
+            <div class="form__row grid__6"><label class="form__row__label" for="filters_bathrooms">Bathrooms</label><div class="form__row__body"><div class="form__row__field-wrapper"><select name="filters[bathrooms]" id="filters_bathrooms"><option value="">0+</option>
+<option value="1">1+</option>
+<option value="2">2+</option></select></div></div></div>
+          </div>
+        </div>
+
+    </div>
+
+    <div class="grid">
+      <div class="grid__6">
+        <div class="form__row"><label class="form__row__label" for="filters_cities">Cities</label><div class="form__row__body"><div class="form__row__field-wrapper"><input name="filters[cities][]" type="hidden" value="" autocomplete="off" /><select multiple="multiple" size="5" class="filter-menu__multi-select" name="filters[cities][]" id="filters_cities"><option value="All Cities">All Cities</option>
+<option value="Goleta">Goleta</option>
+<option value="Grover Beach">Grover Beach</option>
+<option value="Oceano">Oceano</option>
+<option value="San Luis Obispo">San Luis Obispo</option>
+<option value="Santa Barbara">Santa Barbara</option></select></div></div></div>
+      </div>
+      <div class="grid__6">
+        <div class="form__row"><label class="form__row__label" for="filters_postal_codes">Zip Codes</label><div class="form__row__body"><div class="form__row__field-wrapper"><input name="filters[postal_codes][]" type="hidden" value="" autocomplete="off" /><select multiple="multiple" size="5" class="filter-menu__multi-select" name="filters[postal_codes][]" id="filters_postal_codes"><option value="All Zip Codes">All Zip Codes</option>
+<option value="93101">93101</option>
+<option value="93105">93105</option>
+<option value="93111">93111</option>
+<option value="93117">93117</option>
+<option value="93401">93401</option>
+<option value="93405">93405</option>
+<option value="93433">93433</option>
+<option value="93445">93445</option></select></div></div></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="grid__6">
+      <div class="form__row"><label class="form__row__label" for="filters_cats">Cats Allowed</label><div class="form__row__body"><div class="form__row__field-wrapper"><select name="filters[cats]" id="filters_cats"><option value="" label=" "></option>
+<option value="Cats allowed">Yes</option>
+<option value="Cats not allowed">No</option></select></div></div></div>
+      </div>
+      <div class="grid__6">
+      <div class="form__row"><label class="form__row__label" for="filters_dogs">Dogs Allowed</label><div class="form__row__body"><div class="form__row__field-wrapper"><select name="filters[dogs]" id="filters_dogs"><option value="" label=" "></option>
+<option value="Dogs allowed">Large</option>
+<option value="Small dogs allowed">Small</option>
+<option value="Dogs not allowed">None</option></select></div></div></div>
+      </div>
+      <div class="grid__5">
+        <div class="form__row">
+          <div class="form__row__body">
+            <div class="form__row__field-wrapper">
+              <ul class="grid grid--no-gutters p-0">
+                <div class="form__row"><label class="form__row__label" for="filters_desired_move_in">Desired Move In</label><div class="form__row__body"><div class="form__row__field-wrapper"><div class="js-gears-date input-add-on"><input class="js-datepicker" type="text" name="filters[desired_move_in]" id="filters_desired_move_in" /><span class="js-datepicker-trigger input-add-on__append button"><span class="icon icon-calendar"></span></span></div></div></div></div>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-text-center">
+      <input type="submit" name="commit" value="Filter" class="filter-form-button btn btn-primary theme-color theme-color--actionable theme-color-border" data-disable-with="Filter" />
+    </div>
+  </div>
+</form>
+<form id="mobile_filters" class="form js-mobile-filter-form form--stacked form--full-width desk-hidden tablet-hidden" autocomplete="off" novalidate="novalidate" action="/listings/listings" accept-charset="UTF-8" data-remote="true" method="get">
+
+  <div class="topbar theme-color js-top-bar">
+  <div class="u-float-left">
+    <label class="topbar__sort-by__label mb-0" for="mobile_filters_order_by">Sort By</label>
+    <select include_blank="false" class="topbar__sort-by" name="filters[order_by]" id="mobile_filters_order_by"><option selected="selected" value="date_posted">Most Recent</option>
+<option value="rent_asc">Rent (Low to High)</option>
+<option value="rent_desc">Rent (High to Low)</option>
+<option value="bedrooms">Bedrooms</option></select>
+  </div>
+
+  <div class="u-float-right">
+    <ul class="topbar__options mb-0">
+      <li class="topbar__item theme-color theme-color--actionable hand-hidden">
+        <a href="#" class="text-white js-toggle-map-button"><span class="fa-solid fa-location-dot"></span> Show Map</a>
+      </li>
+      <li class="topbar__item theme-color theme-color--actionable">
+        <a href="#" class="text-white js-filter-button"><span class="fa-solid fa-filter"></span> Filter</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+  <input autocomplete="off" type="hidden" name="filters[property_list]" id="mobile_filters_property_list" />
+
+  <div class="filter-menu">
+    <div class="grid">
+      <div class="grid__12">
+        <div class="form__row">
+          <div class="form__row__body">
+            <div class="form__row__field-wrapper">
+              <ul class="grid grid--no-gutters p-0">
+                <li class="grid__5 u-text-left" style="line-height: 2em; font-weight: bold">
+                  <label>Price Range</label>
+                </li>
+                <li class="grid__3"><select include_blank="false" name="filters[market_rent_from]" id="mobile_filters_market_rent_from"><option value="">No Min.</option>
+<option value="250">$250</option>
+<option value="500">$500</option>
+<option value="600">$600</option>
+<option value="700">$700</option>
+<option value="800">$800</option>
+<option value="900">$900</option>
+<option value="1000">$1,000</option>
+<option value="1100">$1,100</option>
+<option value="1200">$1,200</option>
+<option value="1300">$1,300</option>
+<option value="1400">$1,400</option>
+<option value="1500">$1,500</option>
+<option value="1600">$1,600</option>
+<option value="1700">$1,700</option>
+<option value="1800">$1,800</option>
+<option value="1900">$1,900</option>
+<option value="2000">$2,000</option>
+<option value="2250">$2,250</option>
+<option value="2500">$2,500</option>
+<option value="2750">$2,750</option>
+<option value="3000">$3,000</option>
+<option value="3500">$3,500</option>
+<option value="4000">$4,000</option>
+<option value="4500">$4,500</option>
+<option value="5000">$5,000</option>
+<option value="5500">$5,500</option></select></li>
+                <li class="grid__1">&nbsp;</li>
+                <li class="grid__3"><select include_blank="false" name="filters[market_rent_to]" id="mobile_filters_market_rent_to"><option value="">No Max.</option>
+<option value="250">$250</option>
+<option value="500">$500</option>
+<option value="600">$600</option>
+<option value="700">$700</option>
+<option value="800">$800</option>
+<option value="900">$900</option>
+<option value="1000">$1,000</option>
+<option value="1100">$1,100</option>
+<option value="1200">$1,200</option>
+<option value="1300">$1,300</option>
+<option value="1400">$1,400</option>
+<option value="1500">$1,500</option>
+<option value="1600">$1,600</option>
+<option value="1700">$1,700</option>
+<option value="1800">$1,800</option>
+<option value="1900">$1,900</option>
+<option value="2000">$2,000</option>
+<option value="2250">$2,250</option>
+<option value="2500">$2,500</option>
+<option value="2750">$2,750</option>
+<option value="3000">$3,000</option>
+<option value="3500">$3,500</option>
+<option value="4000">$4,000</option>
+<option value="4500">$4,500</option>
+<option value="5000">$5,000</option>
+<option value="5500">$5,500</option></select></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+        <div class="grid__12">
+          <div class="form__row"><label class="form__row__label" for="mobile_filters_bedrooms">Bedrooms</label><div class="form__row__body"><div class="form__row__field-wrapper">
+            <div class="radio_block mobile_filters_bedrooms"><input type="hidden" name="filters[bedrooms]" value="" autocomplete="off" /><span><input type="radio" value="" checked="checked" name="filters[bedrooms]" id="mobile_filters_bedrooms_" /><label class="theme-color theme-color-border" for="mobile_filters_bedrooms_">0+</label></span><span><input type="radio" value="1" name="filters[bedrooms]" id="mobile_filters_bedrooms_1" /><label class="theme-color theme-color-border" for="mobile_filters_bedrooms_1">1+</label></span><span><input type="radio" value="2" name="filters[bedrooms]" id="mobile_filters_bedrooms_2" /><label class="theme-color theme-color-border" for="mobile_filters_bedrooms_2">2+</label></span><span><input type="radio" value="3" name="filters[bedrooms]" id="mobile_filters_bedrooms_3" /><label class="theme-color theme-color-border" for="mobile_filters_bedrooms_3">3+</label></span><span><input type="radio" value="4" name="filters[bedrooms]" id="mobile_filters_bedrooms_4" /><label class="theme-color theme-color-border" for="mobile_filters_bedrooms_4">4+</label></span><span><input type="radio" value="5" name="filters[bedrooms]" id="mobile_filters_bedrooms_5" /><label class="theme-color theme-color-border" for="mobile_filters_bedrooms_5">5+</label></span></div>
+</div></div></div>        </div>
+        <div class="grid__12">
+          <div class="form__row"><label class="form__row__label" for="mobile_filters_bathrooms">Bathrooms</label><div class="form__row__body"><div class="form__row__field-wrapper">
+            <div class="radio_block mobile_filters_bathrooms"><input type="hidden" name="filters[bathrooms]" value="" autocomplete="off" /><span><input type="radio" value="" checked="checked" name="filters[bathrooms]" id="mobile_filters_bathrooms_" /><label class="theme-color theme-color-border" for="mobile_filters_bathrooms_">0+</label></span><span><input type="radio" value="1" name="filters[bathrooms]" id="mobile_filters_bathrooms_1" /><label class="theme-color theme-color-border" for="mobile_filters_bathrooms_1">1+</label></span><span><input type="radio" value="2" name="filters[bathrooms]" id="mobile_filters_bathrooms_2" /><label class="theme-color theme-color-border" for="mobile_filters_bathrooms_2">2+</label></span><span><input type="radio" value="3" name="filters[bathrooms]" id="mobile_filters_bathrooms_3" /><label class="theme-color theme-color-border" for="mobile_filters_bathrooms_3">3+</label></span><span><input type="radio" value="4" name="filters[bathrooms]" id="mobile_filters_bathrooms_4" /><label class="theme-color theme-color-border" for="mobile_filters_bathrooms_4">4+</label></span><span><input type="radio" value="5" name="filters[bathrooms]" id="mobile_filters_bathrooms_5" /><label class="theme-color theme-color-border" for="mobile_filters_bathrooms_5">5+</label></span></div>
+</div></div></div>        </div>
+
+      <div class="grid__12">
+        <div class="form__row multiselect_box mobile_filters_cities"><label class="form__row__label">Cities</label><div class="form__row__body"><div class="form__row__field-wrapper"><input type="hidden" name="filters[cities][]" value="" autocomplete="off" /><span class="form__row__control"><label for="mobile_filters_cities_all_cities"><input type="checkbox" value="All Cities" name="filters[cities][]" id="mobile_filters_cities_all_cities" />All Cities</label></span><span class="form__row__control"><label for="mobile_filters_cities_goleta"><input type="checkbox" value="Goleta" name="filters[cities][]" id="mobile_filters_cities_goleta" />Goleta</label></span><span class="form__row__control"><label for="mobile_filters_cities_grover_beach"><input type="checkbox" value="Grover Beach" name="filters[cities][]" id="mobile_filters_cities_grover_beach" />Grover Beach</label></span><span class="form__row__control"><label for="mobile_filters_cities_oceano"><input type="checkbox" value="Oceano" name="filters[cities][]" id="mobile_filters_cities_oceano" />Oceano</label></span><span class="form__row__control"><label for="mobile_filters_cities_san_luis_obispo"><input type="checkbox" value="San Luis Obispo" name="filters[cities][]" id="mobile_filters_cities_san_luis_obispo" />San Luis Obispo</label></span><span class="form__row__control"><label for="mobile_filters_cities_santa_barbara"><input type="checkbox" value="Santa Barbara" name="filters[cities][]" id="mobile_filters_cities_santa_barbara" />Santa Barbara</label></span></div></div></div>
+      </div>
+      <div class="grid__12">
+        <div class="form__row multiselect_box mobile_filters_postal_codes"><label class="form__row__label">Zip Codes</label><div class="form__row__body"><div class="form__row__field-wrapper"><input type="hidden" name="filters[postal_codes][]" value="" autocomplete="off" /><span class="form__row__control"><label for="mobile_filters_postal_codes_all_zip_codes"><input type="checkbox" value="All Zip Codes" name="filters[postal_codes][]" id="mobile_filters_postal_codes_all_zip_codes" />All Zip Codes</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93101"><input type="checkbox" value="93101" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93101" />93101</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93105"><input type="checkbox" value="93105" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93105" />93105</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93111"><input type="checkbox" value="93111" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93111" />93111</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93117"><input type="checkbox" value="93117" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93117" />93117</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93401"><input type="checkbox" value="93401" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93401" />93401</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93405"><input type="checkbox" value="93405" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93405" />93405</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93433"><input type="checkbox" value="93433" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93433" />93433</label></span><span class="form__row__control"><label for="mobile_filters_postal_codes_93445"><input type="checkbox" value="93445" name="filters[postal_codes][]" id="mobile_filters_postal_codes_93445" />93445</label></span></div></div></div>
+      </div>
+
+      <div class="grid__12">
+        <div class="form__row"><label class="form__row__label" for="mobile_filters_cats">Cats Allowed</label><div class="form__row__body"><div class="form__row__field-wrapper"><select name="filters[cats]" id="mobile_filters_cats"><option value="" label=" "></option>
+<option value="Cats allowed">Yes</option>
+<option value="Cats not allowed">No</option></select></div></div></div>
+      </div>
+      <div class="grid__12">
+        <div class="form__row"><label class="form__row__label" for="mobile_filters_dogs">Dogs Allowed</label><div class="form__row__body"><div class="form__row__field-wrapper"><select name="filters[dogs]" id="mobile_filters_dogs"><option value="" label=" "></option>
+<option value="Dogs allowed">Large</option>
+<option value="Small dogs allowed">Small</option>
+<option value="Dogs not allowed">None</option></select></div></div></div>
+        <div class="form__row"><label class="form__row__label" for="mobile_filters_desired_move_in">Desired Move In</label><div class="form__row__body"><div class="form__row__field-wrapper"><ul class="grid grid--half-gutters"><li class="grid__12"><div class="js-gears-date input-add-on"><input class="js-datepicker" type="text" name="filters[desired_move_in]" id="mobile_filters_desired_move_in" /><span class="js-datepicker-trigger input-add-on__append button"><span class="icon icon-calendar"></span></span></div></li></ul></div></div></div>
+      </div>
+    </div>
+    <div class="u-text-center">
+      <input type="submit" name="commit" value="Filter" class="filter-form-button btn btn-primary theme-color theme-color--actionable theme-color-border" data-disable-with="Filter" />
+    </div>
+  </div>
+</form>
+
+
+  <div class="map-panel js-listing-map hand-hidden u-hidden">
+    <div id="googlemap" class="map-panel__googlemap"></div>
+    <div class="map-panel__bottom-button u-text-center">
+      <a href="#" class="map-panel__bottom-button__link u-hidden js-exit-streetview-button">Exit Street View</a>
+      <a href="#" class="map-panel__bottom-button__link js-reset-map-button">Reset Map</a>
+    </div>
+  </div>
+
+
+<h1 class="text-center mt-4">Current Listings</h1>
+<p class="js-topbar-title listings__filters-title text-center m-auto">Showing all available listings</p>
+
+<div id='result_container' class="listings js-listings-container">
+  <div class="listing-item result js-listing-item" id="listing_3">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/88c9fa12-c8e0-4f33-8214-ef9417f4c5e0" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/6217bdde-c97c-49f8-8dfa-a6d4af758888/medium.jpg" alt="6532 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,876
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,876</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">650</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/88c9fa12-c8e0-4f33-8214-ef9417f4c5e0" target="_blank">6532 Sabado Tarde One Bedroom/One Bathroom- Close to Campus!!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6532 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="3"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 650</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! Spacious one bedroom apartments accommodating 2 residents offer plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;ll love having...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, Optional Maid Service, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Refrigerator, Range
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Small dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/88c9fa12-c8e0-4f33-8214-ef9417f4c5e0">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=88c9fa12-c8e0-4f33-8214-ef9417f4c5e0&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_190">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/40b935bf-458d-487e-935f-2fdeebb70645" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/646109b5-bffa-42f6-bb32-476044743771/medium.jpg" alt="6565 Sabado Tarde, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $3,269
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$3,269</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/40b935bf-458d-487e-935f-2fdeebb70645" target="_blank">Ocean View One Bedrooms - Move In 7/1/27!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6565 Sabado Tarde, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="190"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! <br /><br />This spacious one bedroom, one bathroom apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;ll love having ev...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Appliances:</span> Refrigerator, Gas Range
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/40b935bf-458d-487e-935f-2fdeebb70645">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=40b935bf-458d-487e-935f-2fdeebb70645&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_493">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/703356d2-b537-43fe-9e69-f2081e10c1b2" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/b7532b59-04a9-49f3-b33c-b6df01c5f209/medium.jpg" alt="175 San Angelo Avenue - 175 #204, Santa Barbara, CA 93111" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $3,195
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  2 bd / 2 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$3,195</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">955</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">2 bd / 2 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/703356d2-b537-43fe-9e69-f2081e10c1b2" target="_blank">TWO WEEKS FREE--Renovated 2BR/2BA Apartment with Parking -- $3,195/Month</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">175 San Angelo Avenue - 175 #204, Santa Barbara, CA 93111</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="493"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 955</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Enjoy spacious and modern living at San Angelo Apartments in this beautifully renovated 2-bedroom, 2-bathroom upstairs apartment, offering approximately 955 square feet of comfortable living space. This bright and inviting home features high ceilings, an open feel, and modern finishes throughout.<br /><br />The updated kitchen includes a refrigerator, range, and dishwasher. Additional features include ...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Utilities Included:</span> Property Lanscape Maitenance, Assigned Off-Street Parking
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Range, Refrigerator, Dishwasher
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/703356d2-b537-43fe-9e69-f2081e10c1b2">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=703356d2-b537-43fe-9e69-f2081e10c1b2&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_468">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/ce305d96-e5f9-4143-9ce5-dc03021978b8" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/7b1fcdec-cc85-47ed-8b02-ea916d314d1f/medium.jpg" alt="130 W Padre St, 5, Santa Barbara, CA 93105" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,395
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,395</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">424</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/ce305d96-e5f9-4143-9ce5-dc03021978b8" target="_blank">TWO WEEKS FREE--Renovated Santa Barbara 1BD/1BA with Parking — $2,395/Month</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">130 W Padre St, 5, Santa Barbara, CA 93105</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="468"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 424</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Enjoy comfortable Santa Barbara living in this renovated 1-bedroom, 1-bathroom apartment, offering approximately 465 square feet of thoughtfully designed living space. Conveniently located near downtown, this home provides easy access to shopping, dining, parks, and everything Santa Barbara has to offer.<br /><br />The apartment features updated finishes and stainless steel appliances, including a refr...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Assigned Off Street Parking, On Site Laundry Room
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Property Lanscape Maitenance
+          <br>
+        <span style="font-weight:bold">Appliances:</span> All Stainless Steel Appliances, Gas Range, Refrigerator, Dishwasher
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/ce305d96-e5f9-4143-9ce5-dc03021978b8">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=ce305d96-e5f9-4143-9ce5-dc03021978b8&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_62">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/ea45b96c-dc98-436a-913f-ff5b408e5aca/medium.jpg" alt="6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,876
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,876</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">600</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7" target="_blank"> One Bedroom at The Chalet!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="62"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 600</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;ll love having everything Isla Vista has to off...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, On-Site Laundry, Optional Maid Service, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Range, Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=99d8ada2-8d94-4350-a143-c77f5eb6b5f7&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_11">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/5beed570-12a2-4226-9082-d75d43d2c91d" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/4961d0b8-03f8-4a1b-b693-df4bd7c43cf7/medium.jpg" alt="6519 Seville - One Bedroom/One Bathroom, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,876
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,876</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">600</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/5beed570-12a2-4226-9082-d75d43d2c91d" target="_blank">1 Bedroom Spacious Units Close to Campus!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6519 Seville - One Bedroom/One Bathroom, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="11"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 600</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! These spacious one bedroom apartments accommodate 2 persons with plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from campus, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;ll love eve...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, On-Site Laundry, Optional Maid Service, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Range, Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/5beed570-12a2-4226-9082-d75d43d2c91d">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=5beed570-12a2-4226-9082-d75d43d2c91d&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_6">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/832358e3-c292-426f-ad11-a6ddf75c36bc" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/6eb45109-26da-432a-b794-6dc05fe00917/medium.jpg" alt="6503 Seville, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,876
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,876</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">600</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/832358e3-c292-426f-ad11-a6ddf75c36bc" target="_blank">Spacious 1 Bedroom Apartments Close to Campus!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6503 Seville, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="6"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 600</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! Spacious one bedroom apartments for 2 Occupants offering plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;ll love having everyt...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, On-Site Laundry, Optional Maid Service, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Range, Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/832358e3-c292-426f-ad11-a6ddf75c36bc">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=832358e3-c292-426f-ad11-a6ddf75c36bc&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_44">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/1a2af6b6-51a3-45dc-8485-52dc34ec5e74" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/bdc06c06-d114-4f96-867d-91ab3491633f/medium.jpg" alt="1020 El Embarcadero, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $3,008
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$3,008</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">450</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/1a2af6b6-51a3-45dc-8485-52dc34ec5e74" target="_blank">One bedroom/one bathroom--Centrally located- Close to Campus!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1020 El Embarcadero, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="44"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 450</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This one bedroom/1bath spacious apartment accommodates 2 residents and offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, On-Site Laundry, Optional Maid Service, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Range, Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/1a2af6b6-51a3-45dc-8485-52dc34ec5e74">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=1a2af6b6-51a3-45dc-8485-52dc34ec5e74&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_632">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/ac3285f6-e26a-4803-8c59-61a3733f7916" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/137cd38c-c4bc-425c-81a1-dedf1abe79ae/medium.jpeg" alt="1960 Beach Street, Oceano, CA 93445" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $1,900
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$1,915</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$1,900</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">600</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">1/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/ac3285f6-e26a-4803-8c59-61a3733f7916" target="_blank">Beautifully Remodeled Coastal Cottage Near the Ocean – 1 Bed / 1 Bath </a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1960 Beach Street, Oceano, CA 93445</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="632"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 600</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 1/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Enjoy coastal living in this beautifully remodeled 1-bedroom, 1-bathroom cottage located in the desirable Oceano area, just moments from the ocean! This charming home combines modern upgrades with a cozy coastal feel, offering a fresh, updated living space in a fantastic location.<br /><br />The thoughtfully remodeled interior features brand-new finishes throughout, a modern kitchen equipped with all-n...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Appliances:</span> Stainless Dishwasher, Stainless Range, Stainless Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/ac3285f6-e26a-4803-8c59-61a3733f7916">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=ac3285f6-e26a-4803-8c59-61a3733f7916&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_593">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/18f519b2-a279-4854-9703-fecc3ad0402e" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/ba4aa359-b6c5-4c93-b2fd-40a47025691c/medium.jpg" alt="221 Bath Street - SHARED Quad Apartment! Dorm Style Living w/ Shared Kitchen * Female Tenant Only*, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $1,095
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$1,095</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/18f519b2-a279-4854-9703-fecc3ad0402e" target="_blank">SHARED BEDROOM DORM APARTMENT--$1095/BEDSPACE Shared QUAD DORM Apartment --Beachside Living, BY-THE-BED Leasing--SHARED BEDROOM In a DORM STYLE Fully Furnished Apartment</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">221 Bath Street - SHARED Quad Apartment! Dorm Style Living w/ Shared Kitchen * Female Tenant Only*, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="593"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">This unit is located in the A Building at the property and is a dorm style (ie no living room) 2 shared bedrooms with a kitchen in the middle. There is no other space besides the bedrooms and the kitchen/dining area. Functioning like a dorm style living.<br /><br />Welcome to Leadbetter Lofts, a modern coastal retreat in the heart of Santa Barbara’s West Beach neighborhood. Just steps from the beach, h...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Private Community Pool, High Speed Wifi, Leasable Assigned Parking Space, Private Laundry Facilities
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> High Speed Wifi, Gas, Electricity
+          <br>
+        <span style="font-weight:bold">Appliances:</span> All Stainless Steel Appliances, Refrigerator, Gas Range, Dishwasher
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats not allowed, Dogs not allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/18f519b2-a279-4854-9703-fecc3ad0402e">View Details</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_631">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/7d80056b-fbb2-4927-aa5c-ca8cae68c074" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/79e49345-1259-411e-be9d-2569e1f02258/medium.jpg" alt="2320 De La Vina Street - 15, Santa Barbara, CA 93105" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $3,195
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$3,195</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">529</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/7d80056b-fbb2-4927-aa5c-ca8cae68c074" target="_blank">FIRST MONTH FREE--Brand New Santa Barbara 1BD/1BA Apartment — $3,195/Month </a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">2320 De La Vina Street - 15, Santa Barbara, CA 93105</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="631"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 529</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Enjoy modern Santa Barbara living in this brand-new 1-bedroom, 1-bathroom apartment, offering approximately 529 square feet of thoughtfully designed living space. Conveniently located on De La Vina Street, this home provides easy access to downtown Santa Barbara, State Street, local shopping, dining, and nearby attractions.<br /><br />The apartment features a modern kitchen equipped with stainless stee...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> On-Site Laundry, Property Landscape Maintenance
+          <br>
+        <span style="font-weight:bold">Appliances:</span> All Stainless Steel Appliances, Refrigerator, Dishwasher, Range
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/7d80056b-fbb2-4927-aa5c-ca8cae68c074">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=7d80056b-fbb2-4927-aa5c-ca8cae68c074&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_198">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/0fb94dda-28a6-4850-a451-802b04b15514" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/a1830bed-1859-4f3f-86ad-cc9f12b20bbc/medium.jpg" alt="6565 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $3,139
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$3,139</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">550</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/0fb94dda-28a6-4850-a451-802b04b15514" target="_blank">Spacious 1 bedroom/1 bath - Close to Campus!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6565 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="198"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 550</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;ll love having everything Isla Vista has to off...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, On-Site Laundry, Optional Maid Service, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Refrigerator, Range
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/0fb94dda-28a6-4850-a451-802b04b15514">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=0fb94dda-28a6-4850-a451-802b04b15514&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_630">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/01f6d012-e7e2-4b80-9289-4af39339d980" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/4529a729-0b83-4e2d-b1ea-e7396d29507b/medium.jpg" alt="6568 Sabado Tarde - 2, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,745
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,745</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">600</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/01f6d012-e7e2-4b80-9289-4af39339d980" target="_blank">Centrally Located- Close to Campus!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6568 Sabado Tarde - 2, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="630"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 600</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Great one-bedroom apartments featuring open living rooms and large kitchens with granite countertops. Located close to campus, beach and the loop. These 1 bedroom apartments accommodate a maximum of 2 residents and are available for the 2027-2028 term!<br /><br />High speed Cox/Spectrum Internet/Wifi is included in the rent. A reserved parking space is available for an additional of $165/monthly. <br /><br />P...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, Optional Maid Service, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Range, Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/01f6d012-e7e2-4b80-9289-4af39339d980">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=01f6d012-e7e2-4b80-9289-4af39339d980&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_584">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/f17ab0cc-b385-4d17-88ea-ee45c0798de9" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/4784a35b-7510-4b4f-b491-406cfa29c205/medium.jpg" alt="263 N. Chorro, San Luis Obispo, CA 93405" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $4,600
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  3 bd / 2 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$4,615</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$4,600</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">950</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">3 bd / 2 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">6/15/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/f17ab0cc-b385-4d17-88ea-ee45c0798de9" target="_blank">Three Bedroom Two Bathroom Renovated Apartment Home - 2026-27 School Year!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">263 N. Chorro, San Luis Obispo, CA 93405</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="584"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 950</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 6/15/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">The Koto Group is pleased to offer a three bedroom two bathroom cottage for rent in a fully renovated, luxury, apartment complex located within walking distance to Cal Poly San Luis Obispo.<br /><br />This property brings a modern, resident-focused living experience to Cal Poly SLO. Our firm prides itself in going above and beyond for our residents, and we feature a fully paperless leasing process, onl...</p>
+    <p class="hand-hidden tablet-hidden">
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/f17ab0cc-b385-4d17-88ea-ee45c0798de9">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=f17ab0cc-b385-4d17-88ea-ee45c0798de9&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_307">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/af257554-7666-4bd8-afde-e9849ed2a516" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/627a5f6b-4406-440c-bf7c-5b9433115518/medium.jpeg" alt="1127 Foothill Boulevard, San Luis Obispo, CA 93405" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $1,860
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  Studio / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$1,875</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$1,860</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">Studio / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">6/15/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/af257554-7666-4bd8-afde-e9849ed2a516" target="_blank">Studio Apartment Available June 15, 2027 - Fully Updated, Steps from Campus.</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1127 Foothill Boulevard, San Luis Obispo, CA 93405</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="307"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 6/15/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">The Koto Group is pleased to offer a Studio apartment and conveniently located right on Foothill Boulevard, just steps from Campus. Now leasing for the 2027-28 school year!<br /><br />Studio includes a full bath, granite countertops, electric range and refrigerator, ceiling fan, and studio floor plan. The studio is for single occupancy only.<br />Please email ashley@kotogroup.com with any questions or fill...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Appliances:</span> Refrigerator, Range
+      <br>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/af257554-7666-4bd8-afde-e9849ed2a516">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=af257554-7666-4bd8-afde-e9849ed2a516&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_495">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/c97b7c75-7e9f-4c88-86e5-63c1b4ca4a43" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/5c92fd3e-390f-4cfc-ad45-b79f1a52413d/medium.jpeg" alt="1127 Foothill Boulevard, San Luis Obispo, CA 93405" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $1,860
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  Studio / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$1,875</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$1,860</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">375</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">Studio / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">6/15/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/c97b7c75-7e9f-4c88-86e5-63c1b4ca4a43" target="_blank">Studio Available June 2027, $1860/month - Fully Updated, Steps from Campus.</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1127 Foothill Boulevard, San Luis Obispo, CA 93405</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="495"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 375</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 6/15/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">The Koto Group is pleased to offer a Studio apartment, available 6/15/2027, and conveniently located right on Foothill Boulevard, just steps from Campus.<br /><br />Studio includes a full bath, granite countertops, electric range and refrigerator, ceiling fan, and studio floor plan. The studio is for single occupancy only.  Laundry is located close by. <br /><br />Please contact our office through our website ...</p>
+    <p class="hand-hidden tablet-hidden">
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/c97b7c75-7e9f-4c88-86e5-63c1b4ca4a43">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=c97b7c75-7e9f-4c88-86e5-63c1b4ca4a43&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_285">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/106454cb-873c-4249-82e5-0039f65b7af5" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/b202cabe-d25d-45c2-b962-625f22541fa6/medium.jpg" alt="3260 Rockview Place, San Luis Obispo, CA 93401" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $4,100
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  3 bd / 2 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$4,115</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$4,100</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">1,400</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">3 bd / 2 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">6/15/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/106454cb-873c-4249-82e5-0039f65b7af5" target="_blank">Newly Renovated Three Bedroom Townhomes For the 2027/28 School Year! </a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">3260 Rockview Place, San Luis Obispo, CA 93401</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="285"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 1,400</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 6/15/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">The Koto Group is pleased to offer beautifully renovated, three bedroom/two bath townhomes with leases from June 15, 2027- May 31, 2028<br /><br />These townhomes include manufactured wood flooring, granite countertops, in unit washer/dryers*, stainless steel appliances, private back yards/patios, and on-site parking at no extra cost; and all conveniently located one block off Broad.<br /><br />The two-story f...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Appliances:</span> Stainless Steel Appliances, Stainless Dishwasher, Private Patio, Balcony, On Site Parking, Electric Stackable W/D Hoo...
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/106454cb-873c-4249-82e5-0039f65b7af5">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=106454cb-873c-4249-82e5-0039f65b7af5&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_624">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/3bad38d7-f561-4adf-b76e-eb4ed56ffaeb" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/6073a7d1-4406-4011-abe2-e1c4127bb2b0/medium.jpg" alt="319 W Montecito St - 5, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,795
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,795</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">512</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/3bad38d7-f561-4adf-b76e-eb4ed56ffaeb" target="_blank">Bright &amp; Spacious West Beach 1BR/1BA | Pool, Walkable Location &amp; 2 Weeks Free!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">319 W Montecito St - 5, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="624"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 512</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Experience the best of Santa Barbara’s West Beach neighborhood in this bright and inviting one-bedroom, one-bathroom apartment. Ideally located just minutes from the beach, harbor, marina, waterfront, Santa Barbara City College, downtown, and State Street.<br /><br />Enjoy a highly walkable location with easy access to local cafés, restaurants, shopping, and coastal recreation. Whether you&#39;re heading t...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Private Community Pool, Private Laundry Facilities
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Gas Range, Stainless Refrigerator, French Door Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/3bad38d7-f561-4adf-b76e-eb4ed56ffaeb">View Details</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_587">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/5aa72bc5-d531-4232-a5be-5c17cf4fb250" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/2cfa6248-f0cb-43c3-8647-b7f4d26717b3/medium.jpg" alt="221 Bath Street - A Building Large SHARED Studio, 2nd Floor, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $1,495
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$1,545</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$1,495</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">425</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/5aa72bc5-d531-4232-a5be-5c17cf4fb250" target="_blank">SHARED STUDIO *Male tenant only* ($1495/BEDSPACE) OR $2895 PRIVATE APARTMENT in a STUDIO APARTMENT (2ppl/bedroom)-- Beachside Living, By-the-Bed Leasing, Fully Furnished Apartment</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">221 Bath Street - A Building Large SHARED Studio, 2nd Floor, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="587"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 425</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Welcome to Leadbetter Lofts, a modern coastal retreat in the heart of Santa Barbara’s West Beach neighborhood. Just steps from the beach, harbor, and scenic Cabrillo Promenade, our fully furnished apartments offer the ultimate in convenience, comfort, and community—all with a flexible by-the-bed leasing structure designed for your lifestyle.<br /><br />This property is leased exclusively by the bedspac...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Private Community Pool, High Speed Wifi, Leasable Assigned Parking Space, Private Laundry Facilities
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Gas, Electricity, WiFi
+          <br>
+        <span style="font-weight:bold">Appliances:</span> All Stainless Steel Appliances, Refrigertor, Dishwasher, Gas Range
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats not allowed, Dogs not allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/5aa72bc5-d531-4232-a5be-5c17cf4fb250">View Details</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_613">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/fdfb6e1b-b541-459e-9bcd-07d65268ccfd" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/72d2f3fc-8a64-462f-bb53-585f6a9d7121/medium.jpg" alt="319 W Montecito St - 1, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,795
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$2,810</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,795</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">512</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/fdfb6e1b-b541-459e-9bcd-07d65268ccfd" target="_blank">Two Weeks Free! Bright West Beach One Bedroom — Beach, Harbor &amp; Downtown Living!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">319 W Montecito St - 1, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="613"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 512</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Experience the best of Santa Barbara’s West Beach neighborhood in this bright and inviting one-bedroom, one-bathroom apartment. Ideally located just minutes from the beach, harbor, marina, waterfront, Santa Barbara City College, downtown, and State Street.<br /><br />Enjoy a highly walkable location with easy access to local cafés, restaurants, shopping, and coastal recreation. Whether you&#39;re heading t...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Private Resident Pool, Private Laundry Facilities
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Gas Range, Dishwasher, Stainless Refrigerator, French Door Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/fdfb6e1b-b541-459e-9bcd-07d65268ccfd">View Details</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_623">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/359f483a-78d8-4b81-b6df-508efdfa0498" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/ecec43ec-2d6f-461f-9930-c343eaace86d/medium.jpg" alt="319 W Montecito St - 6, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,795
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,795</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">512</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/359f483a-78d8-4b81-b6df-508efdfa0498" target="_blank">Bright &amp; Spacious West Beach 1BR/1BA | Pool, Walkable Location &amp; 2 Weeks Free!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">319 W Montecito St - 6, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="623"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 512</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Experience the best of Santa Barbara’s West Beach neighborhood in this bright and inviting one-bedroom, one-bathroom apartment. Ideally located just minutes from the beach, harbor, marina, waterfront, Santa Barbara City College, downtown, and State Street.<br /><br />Enjoy a highly walkable location with easy access to local cafés, restaurants, shopping, and coastal recreation. Whether you&#39;re heading t...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Private Resident Pool, Private Laundry Facilities
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Refrigerator, Gas Range, French Door Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/359f483a-78d8-4b81-b6df-508efdfa0498">View Details</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_628">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/ec3de49a-bb8c-4fee-be39-b64eff2fa4db" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/974bd7b9-02e3-4f68-8c18-ba745f9e2973/medium.jpg" alt="165 San Angelo Avenue- 165 #101, Santa Barbara, CA 93111" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $3,495
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  2 bd / 1.5 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$3,495</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">1,200</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">2 bd / 1.5 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/ec3de49a-bb8c-4fee-be39-b64eff2fa4db" target="_blank">TWO WEEKS FREE--Renovated Santa Barbara 2BD/1.5BA Townhouse with Private Patio &amp; Parking — $3,495/Month</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">165 San Angelo Avenue- 165 #101, Santa Barbara, CA 93111</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="628"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 1,200</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Enjoy comfortable Santa Barbara living in this beautifully renovated 2-bedroom, 1.5-bathroom townhouse-style apartment, offering approximately 1,200 square feet of spacious living space. Conveniently located at San Angelo Apartments, this split-level home provides easy access to both Santa Barbara and Goleta, with nearby shopping, dining, and local amenities.<br /><br />The apartment features an open f...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Utilities Included:</span> Property Landscape Maintenance, Assigned Off-Street Parking
+          <br>
+        <span style="font-weight:bold">Appliances:</span> All Stainless Steel Appliances, Electric Range, Dishwasher, Refrigerator, On Site Laundry Room
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/ec3de49a-bb8c-4fee-be39-b64eff2fa4db">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=ec3de49a-bb8c-4fee-be39-b64eff2fa4db&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_627">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/39e85d88-1de0-4363-8224-46da6d1a282c" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/750f1b39-578d-4320-a131-d1149b87e15e/medium.jpg" alt="1619 Bath Street - 1623 D, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,995
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,995</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">750</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/39e85d88-1de0-4363-8224-46da6d1a282c" target="_blank">Newly Renovated One-Bedroom Cottage in Downtown Santa Barbara</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1619 Bath Street - 1623 D, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="627"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 750</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Enjoy downtown Santa Barbara living in this fully renovated one-bedroom, one-bathroom cottage. Every finish in the home is brand new, including new flooring, new countertops and new fixtures, for a bright, fresh and comfortable living space.<br /><br />The cottage includes hookups for your own washer and dryer, with shared on-site laundry also available. You&#39;ll have the privacy and character of a frees...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Appliances:</span> Washer/Dryer Hookups, Gas Range, All Stainless Steel Appliances, Dishwasher, Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/39e85d88-1de0-4363-8224-46da6d1a282c">View Details</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_469">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/606d06b3-3c32-448b-8a74-b60b2910b0d5" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/72635443-ecf9-435e-a0ab-6e6bc7296895/medium.jpg" alt="1619 Bath Street - 1619 #E, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,495
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,495</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">460</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/606d06b3-3c32-448b-8a74-b60b2910b0d5" target="_blank">Renovated Downtown Santa Barbara 1BD Cottage — $2,495/Month</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1619 Bath Street - 1619 #E, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="469"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 460</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Enjoy downtown Santa Barbara living in this beautifully renovated 1-bedroom, 1-bathroom cottage, offering approximately 401 square feet of thoughtfully designed living space. Located just minutes from State Street, this charming home combines modern finishes with the privacy and character of a cottage setting.<br /><br />The home features a remodeled kitchen with stone countertops, stainless steel appl...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Utilities Included:</span> Property Landscape Maintenance
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Gas Range, Dishwasher, In Unit Washer/Dryer hook ups, Refrigerator
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/606d06b3-3c32-448b-8a74-b60b2910b0d5">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=606d06b3-3c32-448b-8a74-b60b2910b0d5&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_144">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/2c0183af-fdbf-42b6-a4f6-ac768543edfd" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/5a8cb601-7b2b-4f9c-b514-6137beb69002/medium.jpg" alt="6597 Sabado Tarde - 2, Goleta, CA 93117" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,745
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,745</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">600</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">7/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/2c0183af-fdbf-42b6-a4f6-ac768543edfd" target="_blank">One Bedroom/One Bathroom Apartments Close to Campus and Beach</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">6597 Sabado Tarde - 2, Goleta, CA 93117</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="144"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 600</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 7/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach.<br /><br />Whether you&#39;re heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you&#39;ll love having everything Isla Vista has to off...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Amenities:</span> Off-Street Parking, Bike Racks, On-Site Laundry, Internet
+          <br>
+        <span style="font-weight:bold">Utilities Included:</span> Internet
+          <br>
+        <span style="font-weight:bold">Appliances:</span> Refrigerator, Range
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/2c0183af-fdbf-42b6-a4f6-ac768543edfd">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=2c0183af-fdbf-42b6-a4f6-ac768543edfd&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_210">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/f06e9d5f-ab83-4e37-a0a7-e130101457cc" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/2ed35d89-921f-4382-8e14-ce3f2cd64a9e/medium.jpg" alt="263 N. Chorro, San Luis Obispo, CA 93405" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,045
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  1 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$2,060</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,045</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">600</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">1 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">6/15/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/f06e9d5f-ab83-4e37-a0a7-e130101457cc" target="_blank">Walking Distance to Campus! - One Bedroom One Bathroom Apartment Home - 2027-2028 School Year!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">263 N. Chorro, San Luis Obispo, CA 93405</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="210"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 600</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 6/15/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">The Koto Group is pleased to offer one bedroom one bathroom apartments for rent in a fully updated, apartment complex located within walking distance to Cal Poly San Luis Obispo.<br /><br />This property brings a modern, resident-focused living experience to Cal Poly SLO. Our firm prides itself in going above and beyond for our residents, and we feature a fully paperless leasing process, online rental ...</p>
+    <p class="hand-hidden tablet-hidden">
+      <br>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/f06e9d5f-ab83-4e37-a0a7-e130101457cc">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=f06e9d5f-ab83-4e37-a0a7-e130101457cc&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_429">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/4dcfa3d0-a810-4fca-b072-b02b37529061" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/a33e0f89-919f-4c9f-b12f-7d7be604179b/medium.jpeg" alt="3003 Rockview Pl, San Luis Obispo, CA 93401" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $5,400
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  4 bd / 2.5 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$5,415</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$5,400</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">1,450</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">4 bd / 2.5 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">6/1/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/4dcfa3d0-a810-4fca-b072-b02b37529061" target="_blank">Newly Renovated 4 Bedroom Townhome With Recreational Bonus Room!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">3003 Rockview Pl, San Luis Obispo, CA 93401</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="429"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 1,450</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 6/1/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">The Koto Group is pleased to offer this beautifully renovated four bedroom townhome with a lease from June 15, 2027-May 31, 2028 for $5,400.00 per month.<br /><br />This is one of four properties the Koto Group is offering for lease in the San Luis Obispo marketplace, and we are excited to bring a modern, resident-focused living experience to Cal Poly SLO. Our firm prides itself in going above and beyo...</p>
+    <p class="hand-hidden tablet-hidden">
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/4dcfa3d0-a810-4fca-b072-b02b37529061">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=4dcfa3d0-a810-4fca-b072-b02b37529061&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_276">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/33fa8451-c87b-41f6-aef3-a0c722b29dd7" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/cadf4f53-d858-4640-bb39-e3801e4ea160/medium.jpg" alt="1127 Foothill Boulevard, San Luis Obispo, CA 93405" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $3,800
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  3 bd / 1 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$3,815</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$3,800</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">900</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">3 bd / 1 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">6/15/27</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/33fa8451-c87b-41f6-aef3-a0c722b29dd7" target="_blank">Three Bedroom Apartments, Steps from Campus - 2027-2028 School Year!</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1127 Foothill Boulevard, San Luis Obispo, CA 93405</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="276"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 900</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available 6/15/27</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Step into these Three Bedroom apartments located right on Foothill Avenue, directly across from Campus. <br /><br />Offering leases from June 15, 2027-May 31, 2028 with prices ranging from $3,800.00 through $3,900.00 per month, depending on the location in the complex.<br /><br />Each unit features full Composite Wood Flooring, Washer/Dryer Hookups In Unit, Granite Countertops, Large Granite Communal Table, Ce...</p>
+    <p class="hand-hidden tablet-hidden">
+        <span style="font-weight:bold">Appliances:</span> Stainless Dishwasher, Stainless Refrigerator, Stainless Range, Washer/Dryer Hookups
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/33fa8451-c87b-41f6-aef3-a0c722b29dd7">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=33fa8451-c87b-41f6-aef3-a0c722b29dd7&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_614">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/19bf8441-1ce2-4c0f-a953-a3089d819c73" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/7ab49ca0-5314-4157-9883-d8e125831ed1/medium.jpeg" alt="1345 Farroll Road, Grover Beach, CA 93433" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $2,700
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+              <div class="u-float-right">
+                <div class="rent-banner__header">BED / BATH</div>
+                <span class="rent-banner__text js-listing-blurb-bed-bath">
+                  2 bd / 1.5 ba
+                </span>
+              </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">
+            <span data-popover-body="<strong>Total Monthly Price</strong><br>Total Monthly Price includes base rent and any monthly fees listed as required" data-popover-trigger="hover" class="js-popover fa-regular fa-tag me-1"></span>TOTAL MONTHLY PRICE
+          </dt>
+          <dd class="detail-box__value">$2,715</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$2,700</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Square Feet</dt>
+          <dd class="detail-box__value">800</dd>
+        </div>
+          <div class="detail-box__item">
+            <dt class="detail-box__label">Bed / Bath</dt>
+            <dd class="detail-box__value">2 bd / 1.5 ba</dd>
+          </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+      <h2 class="listing-item__title js-listing-title">
+        <a href="/listings/detail/19bf8441-1ce2-4c0f-a953-a3089d819c73" target="_blank">Newly Renovated 2 Bedroom Townhome with Garage &amp; Private Patio</a>
+        
+      </h2>
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">1345 Farroll Road, Grover Beach, CA 93433</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="614"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+        <span class="u-space-rm js-listing-square-feet desk-hidden tablet-hidden" style="display: inline-block">Square Feet: 800</span>
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">Beautifully renovated 2-bedroom, 1.5-bath townhome featuring a fresh, modern interior and a spacious two-story layout. The home has been updated throughout with new flooring, recessed lighting, ceiling fans, updated bathrooms, mirrored closet doors, and generous storage space.<br /><br />The bright living areas offer plenty of natural light, while the updated bathroom features a clean, modern walk-in s...</p>
+    <p class="hand-hidden tablet-hidden">
+      <br>
+        <span class="js-listing-pet-policy"><span style="font-weight:bold">Pet Policy:</span> Cats allowed, Dogs allowed</span>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/19bf8441-1ce2-4c0f-a953-a3089d819c73">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=19bf8441-1ce2-4c0f-a953-a3089d819c73&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+<div class="listing-item result js-listing-item" id="listing_397">
+  <div class="listing-item__figure-container">
+    <a href="/listings/detail/4d31c87b-2d55-4874-a641-e8d1cbd2ec03" target="_blank">
+      <div class="listing-item__figure">
+        <img class="listing-item__image is-placeholder lazy js-listing-image " data-original="https://images.cdn.appfolio.com/kotogroup/images/5152cd7c-426f-41d8-80bf-90b7d01eea26/medium.png" alt="Koto Group Generic Application-For Use When Directed by Office, Santa Barbara, CA 93101" src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/static/rental_listing/place_holder-53be9d9d39cbb1b27d98.png" />
+        <div class="listing-item__blurb js-listing-item-blurb tablet-hidden desk-hidden">
+          <div class="listing-item__blurb__left">
+              <div class="listing-item__facts u-inline-block">
+                    <div class="rent-banner__header">RENT</div>
+                    <div class="sidebar__price rent-banner__text js-listing-blurb-rent">
+                      $0
+                    </div>
+              </div>
+          </div><!-- No Space Here
+       --><div class="listing-item__blurb__right">
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="listing-item__body">
+    <div class="detail-box hand-hidden u-space-bs js-listing-quick-facts">
+      <dl>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">RENT</dt>
+          <dd class="detail-box__value">$0</dd>
+        </div>
+        <div class="detail-box__item">
+          <dt class="detail-box__label">Available</dt>
+          <dd class="detail-box__value js-listing-available">NOW</dd>
+        </div>
+      </dl>
+    </div>
+
+    <p class="u-space-an">
+      <span class="u-pad-rm js-listing-address">Koto Group Generic Application-For Use When Directed by Office, Santa Barbara, CA 93101</span>
+        <a href="#" class="hand-hidden js-listing-map-view-link listing-item__map-link" data-listing-id="397"><span class="fa-solid fa-location-dot"></span>&nbsp;Map</a>
+    </p>
+
+    <p class="u-space-an">
+
+
+
+
+          <span class="js-listing-available tablet-hidden desk-hidden" style="display: inline-block">Available Now</span>
+    </p>
+    <p class="hand-hidden tablet-hidden u-space-ts js-listing-description">This application form should only be used when directed by our leasing team.<br /><br />If you are applying for a specific property or unit, please apply directly through the property page application on our website.<br /><br />We look forward to working with you!</p>
+    <p class="hand-hidden tablet-hidden">
+      <br>
+    </p>
+  </div>
+
+  <div class="listing-item__actions js-listing-actions">
+    <a target="_blank" class="btn btn-secondary js-link-to-detail" href="/listings/detail/4d31c87b-2d55-4874-a641-e8d1cbd2ec03">View Details</a>
+      <a target="_blank" class="btn btn-primary theme-color theme-color--actionable js-listing-apply" href="/listings/rental_applications/new?listable_uid=4d31c87b-2d55-4874-a641-e8d1cbd2ec03&amp;source=Website">Apply Now</a>
+  </div>
+</div>
+
+<div class='listings__page-buttons'>
+  
+</div>
+
+
+<div class='no_vacancies u-hidden listings__no-vacancies'>No vacancies found matching your search criteria.</div>
+
+
+</div>
+
+  </main>
+
+  <script src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/js/runtime-7b82c9c9e309223fefc7.js"></script>
+<script src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/js/318-4c903ce443217bff29b8.js"></script>
+<script src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/js/604-4d273c387709cec653a8.js"></script>
+<script src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/js/22-390cb43edfc7658146b0.js"></script>
+<script src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/js/641-bf28f7c133f2c697f33c.js"></script>
+<script src="https://listings.cdn.appfolio.com/listings/assets/listings/packs/js/application2-99d514e16a9a7b9ae432.js"></script>
+    <script type="text/javascript" charset="utf-8" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD0zq3fHfYvtUambBpnPLJGoQYohiM-bXo&amp;v=quarterly"></script>
+  <script type="text/javascript">
+    window.PARENTIFRAMEID = "noframe";
+    window.googleMap = new GoogleMap({
+      container: 'googlemap',
+      markers: [{"latitude":34.410644,"longitude":-119.855297,"address":"6532 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/6217bdde-c97c-49f8-8dfa-a6d4af758888/large.jpg","rent_range":"$2,876","unit_specs":"1 bd, 1 ba, 650 Sq. Ft.","listing_id":3,"detail_page_url":"/listings/detail/88c9fa12-c8e0-4f33-8214-ef9417f4c5e0","zoomed_in":false},{"latitude":34.410192,"longitude":-119.857108,"address":"6565 Sabado Tarde, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/646109b5-bffa-42f6-bb32-476044743771/large.jpg","rent_range":"$3,269","unit_specs":"1 bd, 1 ba","listing_id":190,"detail_page_url":"/listings/detail/40b935bf-458d-487e-935f-2fdeebb70645","zoomed_in":false},{"latitude":34.439349,"longitude":-119.7916985,"address":"175 San Angelo Avenue - 175 #204, Santa Barbara, CA 93111","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/b7532b59-04a9-49f3-b33c-b6df01c5f209/large.jpg","rent_range":"$3,195","unit_specs":"2 bd, 2 ba, 955 Sq. Ft.","listing_id":493,"detail_page_url":"/listings/detail/703356d2-b537-43fe-9e69-f2081e10c1b2","zoomed_in":false},{"latitude":34.4299587,"longitude":-119.7181481,"address":"130 W Padre St, 5, Santa Barbara, CA 93105","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/7b1fcdec-cc85-47ed-8b02-ea916d314d1f/large.jpg","rent_range":"$2,395","unit_specs":"1 bd, 1 ba, 424 Sq. Ft.","listing_id":468,"detail_page_url":"/listings/detail/ce305d96-e5f9-4143-9ce5-dc03021978b8","zoomed_in":false},{"latitude":34.4358294,"longitude":-119.8276389,"address":"6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/ea45b96c-dc98-436a-913f-ff5b408e5aca/large.jpg","rent_range":"$2,876","unit_specs":"1 bd, 1 ba, 600 Sq. Ft.","listing_id":62,"detail_page_url":"/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7","zoomed_in":false},{"latitude":34.4358294,"longitude":-119.8276389,"address":"6519 Seville - One Bedroom/One Bathroom, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/4961d0b8-03f8-4a1b-b693-df4bd7c43cf7/large.jpg","rent_range":"$2,876","unit_specs":"1 bd, 1 ba, 600 Sq. Ft.","listing_id":11,"detail_page_url":"/listings/detail/5beed570-12a2-4226-9082-d75d43d2c91d","zoomed_in":false},{"latitude":34.4116229,"longitude":-119.8537714,"address":"6503 Seville, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/6eb45109-26da-432a-b794-6dc05fe00917/large.jpg","rent_range":"$2,876","unit_specs":"1 bd, 1 ba, 600 Sq. Ft.","listing_id":6,"detail_page_url":"/listings/detail/832358e3-c292-426f-ad11-a6ddf75c36bc","zoomed_in":false},{"latitude":34.409941,"longitude":-119.856029,"address":"1020 El Embarcadero, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/bdc06c06-d114-4f96-867d-91ab3491633f/large.jpg","rent_range":"$3,008","unit_specs":"1 bd, 1 ba, 450 Sq. Ft.","listing_id":44,"detail_page_url":"/listings/detail/1a2af6b6-51a3-45dc-8485-52dc34ec5e74","zoomed_in":false},{"latitude":35.0988417,"longitude":-120.6100892,"address":"1960 Beach Street, Oceano, CA 93445","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/137cd38c-c4bc-425c-81a1-dedf1abe79ae/large.jpeg","rent_range":"$1,900","unit_specs":"1 bd, 1 ba, 600 Sq. Ft.","listing_id":632,"detail_page_url":"/listings/detail/ac3285f6-e26a-4803-8c59-61a3733f7916","zoomed_in":false},{"latitude":34.420334,"longitude":-119.7107494,"address":"221 Bath Street - SHARED Quad Apartment! Dorm Style Living w/ Shared Kitchen * Female Tenant Only*, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/ba4aa359-b6c5-4c93-b2fd-40a47025691c/large.jpg","rent_range":"$1,095","unit_specs":"1 bd, 1 ba","listing_id":593,"detail_page_url":"/listings/detail/18f519b2-a279-4854-9703-fecc3ad0402e","zoomed_in":false},{"latitude":34.4323654,"longitude":-119.7210919,"address":"2320 De La Vina Street - 15, Santa Barbara, CA 93105","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/79e49345-1259-411e-be9d-2569e1f02258/large.jpg","rent_range":"$3,195","unit_specs":"1 bd, 1 ba, 529 Sq. Ft.","listing_id":631,"detail_page_url":"/listings/detail/7d80056b-fbb2-4927-aa5c-ca8cae68c074","zoomed_in":false},{"latitude":34.4102841,"longitude":-119.8571474,"address":"6565 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/a1830bed-1859-4f3f-86ad-cc9f12b20bbc/large.jpg","rent_range":"$3,139","unit_specs":"1 bd, 1 ba, 550 Sq. Ft.","listing_id":198,"detail_page_url":"/listings/detail/0fb94dda-28a6-4850-a451-802b04b15514","zoomed_in":false},{"latitude":34.410638,"longitude":-119.857356,"address":"6568 Sabado Tarde - 2, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/4529a729-0b83-4e2d-b1ea-e7396d29507b/large.jpg","rent_range":"$2,745","unit_specs":"1 bd, 1 ba, 600 Sq. Ft.","listing_id":630,"detail_page_url":"/listings/detail/01f6d012-e7e2-4b80-9289-4af39339d980","zoomed_in":false},{"latitude":35.2953685,"longitude":-120.672148,"address":"263 N. Chorro, San Luis Obispo, CA 93405","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/4784a35b-7510-4b4f-b491-406cfa29c205/large.jpg","rent_range":"$4,600","unit_specs":"3 bd, 2 ba, 950 Sq. Ft.","listing_id":584,"detail_page_url":"/listings/detail/f17ab0cc-b385-4d17-88ea-ee45c0798de9","zoomed_in":false},{"latitude":35.2941602,"longitude":-120.664971,"address":"1127 Foothill Boulevard, San Luis Obispo, CA 93405","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/627a5f6b-4406-440c-bf7c-5b9433115518/large.jpeg","rent_range":"$1,860","unit_specs":"Studio, 1 ba","listing_id":307,"detail_page_url":"/listings/detail/af257554-7666-4bd8-afde-e9849ed2a516","zoomed_in":false},{"latitude":35.2941602,"longitude":-120.664971,"address":"1127 Foothill Boulevard, San Luis Obispo, CA 93405","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/5c92fd3e-390f-4cfc-ad45-b79f1a52413d/large.jpeg","rent_range":"$1,860","unit_specs":"Studio, 1 ba, 375 Sq. Ft.","listing_id":495,"detail_page_url":"/listings/detail/c97b7c75-7e9f-4c88-86e5-63c1b4ca4a43","zoomed_in":false},{"latitude":35.260046,"longitude":-120.6508851,"address":"3260 Rockview Place, San Luis Obispo, CA 93401","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/b202cabe-d25d-45c2-b962-625f22541fa6/large.jpg","rent_range":"$4,100","unit_specs":"3 bd, 2 ba, 1,400 Sq. Ft.","listing_id":285,"detail_page_url":"/listings/detail/106454cb-873c-4249-82e5-0039f65b7af5","zoomed_in":false},{"latitude":34.411042,"longitude":-119.6965977,"address":"319 W Montecito St - 5, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/6073a7d1-4406-4011-abe2-e1c4127bb2b0/large.jpg","rent_range":"$2,795","unit_specs":"1 bd, 1 ba, 512 Sq. Ft.","listing_id":624,"detail_page_url":"/listings/detail/3bad38d7-f561-4adf-b76e-eb4ed56ffaeb","zoomed_in":false},{"latitude":34.4111836,"longitude":-119.6961358,"address":"221 Bath Street - A Building Large SHARED Studio, 2nd Floor, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/2cfa6248-f0cb-43c3-8647-b7f4d26717b3/large.jpg","rent_range":"$1,495","unit_specs":"1 bd, 1 ba, 425 Sq. Ft.","listing_id":587,"detail_page_url":"/listings/detail/5aa72bc5-d531-4232-a5be-5c17cf4fb250","zoomed_in":false},{"latitude":34.411042,"longitude":-119.6965977,"address":"319 W Montecito St - 1, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/72d2f3fc-8a64-462f-bb53-585f6a9d7121/large.jpg","rent_range":"$2,795","unit_specs":"1 bd, 1 ba, 512 Sq. Ft.","listing_id":613,"detail_page_url":"/listings/detail/fdfb6e1b-b541-459e-9bcd-07d65268ccfd","zoomed_in":false},{"latitude":34.411042,"longitude":-119.6965977,"address":"319 W Montecito St - 6, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/ecec43ec-2d6f-461f-9930-c343eaace86d/large.jpg","rent_range":"$2,795","unit_specs":"1 bd, 1 ba, 512 Sq. Ft.","listing_id":623,"detail_page_url":"/listings/detail/359f483a-78d8-4b81-b6df-508efdfa0498","zoomed_in":false},{"latitude":34.4395888,"longitude":-119.7917497,"address":"165 San Angelo Avenue- 165 #101, Santa Barbara, CA 93111","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/974bd7b9-02e3-4f68-8c18-ba745f9e2973/large.jpg","rent_range":"$3,495","unit_specs":"2 bd, 1.5 ba, 1,200 Sq. Ft.","listing_id":628,"detail_page_url":"/listings/detail/ec3de49a-bb8c-4fee-be39-b64eff2fa4db","zoomed_in":false},{"latitude":34.4242148,"longitude":-119.7138831,"address":"1619 Bath Street - 1623 D, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/750f1b39-578d-4320-a131-d1149b87e15e/large.jpg","rent_range":"$2,995","unit_specs":"1 bd, 1 ba, 750 Sq. Ft.","listing_id":627,"detail_page_url":"/listings/detail/39e85d88-1de0-4363-8224-46da6d1a282c","zoomed_in":false},{"latitude":34.42416,"longitude":-119.713998,"address":"1619 Bath Street - 1619 #E, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/72635443-ecf9-435e-a0ab-6e6bc7296895/large.jpg","rent_range":"$2,495","unit_specs":"1 bd, 1 ba, 460 Sq. Ft.","listing_id":469,"detail_page_url":"/listings/detail/606d06b3-3c32-448b-8a74-b60b2910b0d5","zoomed_in":false},{"latitude":34.4102889,"longitude":-119.8584015,"address":"6597 Sabado Tarde - 2, Goleta, CA 93117","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/5a8cb601-7b2b-4f9c-b514-6137beb69002/large.jpg","rent_range":"$2,745","unit_specs":"1 bd, 1 ba, 600 Sq. Ft.","listing_id":144,"detail_page_url":"/listings/detail/2c0183af-fdbf-42b6-a4f6-ac768543edfd","zoomed_in":false},{"latitude":35.2953685,"longitude":-120.672148,"address":"263 N. Chorro, San Luis Obispo, CA 93405","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/2ed35d89-921f-4382-8e14-ce3f2cd64a9e/large.jpg","rent_range":"$2,045","unit_specs":"1 bd, 1 ba, 600 Sq. Ft.","listing_id":210,"detail_page_url":"/listings/detail/f06e9d5f-ab83-4e37-a0a7-e130101457cc","zoomed_in":false},{"latitude":35.2611812,"longitude":-120.6530869,"address":"3003 Rockview Pl, San Luis Obispo, CA 93401","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/a33e0f89-919f-4c9f-b12f-7d7be604179b/large.jpeg","rent_range":"$5,400","unit_specs":"4 bd, 2.5 ba, 1,450 Sq. Ft.","listing_id":429,"detail_page_url":"/listings/detail/4dcfa3d0-a810-4fca-b072-b02b37529061","zoomed_in":false},{"latitude":35.2941602,"longitude":-120.664971,"address":"1127 Foothill Boulevard, San Luis Obispo, CA 93405","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/cadf4f53-d858-4640-bb39-e3801e4ea160/large.jpg","rent_range":"$3,800","unit_specs":"3 bd, 1 ba, 900 Sq. Ft.","listing_id":276,"detail_page_url":"/listings/detail/33fa8451-c87b-41f6-aef3-a0c722b29dd7","zoomed_in":false},{"latitude":35.1118088,"longitude":-120.6151352,"address":"1345 Farroll Road, Grover Beach, CA 93433","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/7ab49ca0-5314-4157-9883-d8e125831ed1/large.jpeg","rent_range":"$2,700","unit_specs":"2 bd, 1.5 ba, 800 Sq. Ft.","listing_id":614,"detail_page_url":"/listings/detail/19bf8441-1ce2-4c0f-a953-a3089d819c73","zoomed_in":false},{"latitude":34.410006,"longitude":-119.856096,"address":"Koto Group Generic Application-For Use When Directed by Office, Santa Barbara, CA 93101","default_photo_url":"https://images.cdn.appfolio.com/kotogroup/images/5152cd7c-426f-41d8-80bf-90b7d01eea26/large.png","rent_range":"$0","unit_specs":"","listing_id":397,"detail_page_url":"/listings/detail/4d31c87b-2d55-4874-a641-e8d1cbd2ec03","zoomed_in":false}],
+      infoWindowTemplate:  _.template('<div class=\'map-popup\' id=\'map-popup-<%= listing_id %>\'>\n\n  <div class=\"map-popup-thumbnail\">\n    <a href=\"<%= detail_page_url %>\" target=\"_blank\"><img src=\'<%= default_photo_url %>\' width=\'144\'/><\/a>\n  <\/div>\n\n  <div class=\"map-popup-info\">\n    <p class=\"map-zoom-link-container\"><a href=\'#\' class=<%= zoomed_in ? \'js-map-zoom-out-link\' : \'js-map-zoom-in-link\' %> listing-id=\"<%= listing_id%>\"><%= zoomed_in ? \'Zoom Out\' : \'Zoom In\'%><\/a><\/p>\n    <h3 class=\"map-popup-rent\"><%= rent_range %><\/h3>\n    <p class=\"map-popup-specs\"><%= unit_specs %><\/p>\n    <p class=\"map-popup-address\"><%= address %><\/p>\n\n    <p>\n      <a href=\"<%= detail_page_url %>\" target=\"_blank\" class=\"btn btn-secondary btn-sm pt-1 pb-1\">Details<\/a>\n      <a href=\'#\' class=\'btn btn-secondary btn-sm pt-1 pb-1 js-street-view-link\' latitude=\'<%= latitude %>\' longitude=<%= longitude %>>Street View<\/a>\n      <a href=\'https://maps.google.com/maps?daddr=<%= address %>&saddr=\' target=\'_blank\' class=\'btn btn-secondary btn-sm pt-1 pb-1 directions-link\'>Directions<\/a>\n    <\/p>\n  <\/div>\n<\/div>\n'),
+      onChange: ListingIndexMap.filterListings,
+      onMarkerClick: ListingIndexMap.expandMapAndMoveListingToTop
+    });
+
+    listingManagerInstance = new listings.listingsManager('.js-listings-container', '.js-filter-form', '#filters_order_by');
+    listingManagerInstanceMobile = new listings.listingsManager('.js-listings-container', '.js-mobile-filter-form', '#mobile_filters_order_by');
+    
+    $(document).ready(function() {
+      $('.js-popover').each(function() {
+        new Gears.ui.Popover(this);
+      });
+    });
+  </script>
+
+
+  <script src="https://public.cdn.appfolio.com/public/assets/scripts/bootstrap/5.3.1/bootstrap.bundle.min.js"></script>
+
+  <footer id="footer" class="cross-section footer">
+    <div class="cross-section__aside">
+  <figure class="footer__powered-by hand-hidden tablet-hidden"></figure>
+</div>
+<div class="cross-section__main">
+  <div class="footer__inner">
+    <span class="hand-hidden tablet-hidden footer__equal-housing"></span>
+    <div class="footer__privacy-policy">
+      All information provided will be treated in accordance with our <a target="_blank" href="https://www.appfolio.com/privacy">Privacy Policy</a> and <a target="_blank" href="https://www.appfolio.com/terms/listings">Terms of Service</a>.
+    </div>
+    <span class="desk-hidden footer__equal-housing"></span>
+    <span class="desk-hidden footer__powered-by"></span>
+  </div>
+</div>
+
+  </footer>
+
+</body>
+</html>
