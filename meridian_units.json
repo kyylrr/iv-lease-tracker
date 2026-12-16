@@ -1,0 +1,53 @@
+{
+  "company": "Meridian Group",
+  "source_url": "https://meridiangrouprem.com/iv-rent-list/",
+  "scraped_at": "2026-12-16T03:50:06+00:00",
+  "open_market_date": "2027-01-06",
+  "renewal_deadline": "2027-01-04",
+  "units": [
+    {
+      "company": "Meridian Group",
+      "category": "2BR/1BA",
+      "address": "6681 Berkshire Terrace #11, Goleta",
+      "price": 4800.0,
+      "is_per_bed": false,
+      "max_occupancy": 4,
+      "occupancy_guessed": false,
+      "beds": 2,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2026-06-13",
+      "deposit": 4800.0,
+      "annual_parking": 600.0,
+      "utilities_included": [
+        "Water",
+        "Trash"
+      ],
+      "lease_term": "1 Year",
+      "description": "MOVE IN SPECIAL - First calendar month + Last calendar month free!  Downstairs unit at Berkshire Terrace Apartments! On site manager! **Maximum occupancy is 4 people!***"
+    },
+    {
+      "company": "Meridian Group",
+      "category": "2BR/1.5BA",
+      "address": "6643 Abrego Road #F6, Goleta",
+      "price": 3800.0,
+      "is_per_bed": false,
+      "max_occupancy": 4,
+      "occupancy_guessed": true,
+      "beds": 2,
+      "baths": 1.5,
+      "status": "Available",
+      "vacate_date": "2026-09-12",
+      "deposit": 3800.0,
+      "annual_parking": 700.0,
+      "utilities_included": [
+        "Water",
+        "Trash",
+        "Cable",
+        "Internet"
+      ],
+      "lease_term": "1 Year",
+      "description": "SPECIAL PRICE! Don't miss this opportunity, the market rent is $5,000 to get this amazing deal the lease will need to start now and is going to end 6/12/27, Townhouse style units with big windows."
+    }
+  ]
+}
