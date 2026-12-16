@@ -35,6 +35,8 @@ const btn = 'rounded-sm px-3 py-1.5 text-sm font-medium border border-ink bg-pap
 const on = '!bg-coast !border-coast !text-white';
 const th = 'py-2 pr-4 text-left text-xs uppercase tracking-wider text-ink/60';
 const td = 'py-2 pr-4 font-mono text-sm';
+// Listings whose status says they are already taken; advice to apply does not apply to them.
+const isTaken = p => /\b(rented|leased|taken|unavailable|not available)\b/i.test(p.status || '');
 
 // Illustrative market data. Verify every number with the listing company.
 const SEED = [
@@ -61,7 +63,7 @@ function mapUnit(u, i) {
   return {id:'emb-' + i, co:u.company || 'Embarcadero Co.', addr:u.address || 'Embarcadero unit', unit:u.category || ((m ? m[1] : occ) + 'BR'),
     type:u.is_per_bed ? 'bed' : 'unit', price, beds:m ? Number(m[1]) : occ, sqft:null, occ, util:false, app:'rolling',
     appLabel:/wait/i.test(st) ? 'Waitlist' : 'Rolling', status:st, leaseM:9, leaseLabel:'Sept', hist:[price],
-    note:'Live unit from embarcadero_units.json. Status: ' + st + '.'};
+    note:'Live unit from embarcadero_units.json. Status: ' + st + '.' + (u.notes ? ' ' + u.notes + '.' : '')};
 }
 
 function nextOcc(m, d, now, grace) {
@@ -77,6 +79,8 @@ const perUnitOf = p => p.type === 'bed' ? p.price * p.beds : p.price;
 
 function advise(p, now) {
   const lease = nextOcc(p.leaseM, 1, now, 0);
+  if (isTaken(p)) return {label:'Not available', muted:true, title:'Listed as ' + p.status + ': nothing to apply for',
+    body:p.co + ' lists this unit as ' + p.status + '. Pick an available unit instead, or watch the company\'s site for next year\'s application window.', trap:null};
   const trap = p.type === 'bed'
     ? 'Per-bed trap: ' + $(p.price) + ' per bed x ' + p.beds + ' = ' + $(p.price * p.beds) + ' for the whole unit, and you may be matched with strangers. Confirm which bills, fees and parking are extra.'
     : 'Per-unit trap: ' + $(p.price) + ' is for the whole unit (' + $(p.price / p.occ) + ' per person at the max occupancy of ' + p.occ + '). Leases are usually joint and several, so if one roommate leaves you can owe their share.' + (p.util ? ' Utilities are included, so compare against cheaper units plus bills.' : '');
@@ -102,11 +106,11 @@ function Spark({ data }) {
 
 function Banner({ p, now }) {
   const a = advise(p, now);
-  return html`<section className="border-l-4 border-coast bg-white border-y border-r border-line px-4 py-3">
-    <div className="font-mono text-xs uppercase tracking-wider text-coast">${a.label} / ${p.co}</div>
+  return html`<section className=${'border-l-4 border-y border-r border-line px-4 py-3 ' + (a.muted ? 'border-l-ink/30 bg-line/40 text-ink/70' : 'border-l-coast bg-white')}>
+    <div className=${'font-mono text-xs uppercase tracking-wider ' + (a.muted ? 'text-ink/60' : 'text-coast')}>${a.label} / ${p.co}</div>
     <div className="text-lg font-semibold mt-1">${a.title}</div>
     <p className="text-sm mt-1">${a.body}</p>
-    <p className="text-sm mt-2 border-t border-line pt-2"><span className="font-semibold">Watch out.</span> ${a.trap}</p>
+    ${a.trap ? html`<p className="text-sm mt-2 border-t border-line pt-2"><span className="font-semibold">Watch out.</span> ${a.trap}</p>` : ''}
   </section>`;
 }
 
@@ -249,21 +253,22 @@ function App() {
     return () => { dead = true; };
   }, []);
 
-  const props = SEED.flatMap(p => p.placeholder && live ? live : [p]).concat(custom);
+  // Taken listings sink to the bottom (stable sort keeps the original order otherwise).
+  const props = SEED.flatMap(p => p.placeholder && live ? live : [p]).concat(custom).sort((a, b) => isTaken(a) - isTaken(b));
   const sel = props.find(p => p.id === selId);
   const add = p => { setCustom([...custom, p]); setSelId(p.id); setOpen(false); };
   const time = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
   return html`<div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
       <div><h1 className="text-2xl font-semibold tracking-tight">IV Lease Tracker</h1>
-        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / Embarcadero: ${src === 'live' ? live.length + ' live units' : src === 'loading' ? 'loading' : 'default data'}</p></div>
+        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / Embarcadero: ${src === 'live' ? live.length + ' live units (' + live.filter(u => !isTaken(u)).length + ' available)' : src === 'loading' ? 'loading' : 'default data'}</p></div>
       <button className=${btn + ' ' + on} onClick=${() => setOpen(true)}>Quick-add unit</button>
     </header>
     ${sel ? html`<${Banner} p=${sel} now=${now} />` : html`<p className="border-l-4 border-line bg-white px-4 py-3 text-sm text-ink/70">Select a property below to see your suggested action.</p>`}
     <section><div className="overflow-x-auto"><table className="w-full min-w-[640px]">
       <thead><tr className="border-b border-ink"><th className=${th}>Company / address</th><th className=${th}>Price</th><th className=${th}>Pricing</th><th className=${th}>Application</th><th className=${th}>Max occ.</th></tr></thead>
       <tbody>${props.map(p => html`<tr key=${p.id} tabIndex="0" onClick=${() => setSelId(p.id)} onKeyDown=${e => { if (e.key === 'Enter') setSelId(p.id); }}
-        className=${'border-b border-line cursor-pointer hover:bg-white ' + (p.id === selId ? 'bg-white shadow-[inset_3px_0_0_#1B4332]' : '')}>
+        className=${'border-b border-line cursor-pointer hover:bg-white ' + (isTaken(p) ? 'text-ink/45 ' : '') + (p.id === selId ? 'bg-white shadow-[inset_3px_0_0_#1B4332]' : '')}>
         <td className="py-2.5 pl-3 pr-4 text-sm"><span className="font-semibold">${p.co}</span><br /><span className="text-ink/60">${p.addr} / ${p.unit}</span></td>
         <td className=${td}>${$(p.price)}<span className="text-ink/60">/${p.type === 'bed' ? 'bed' : 'mo'}</span></td>
         <td className="py-2 pr-4 text-sm">${p.type === 'bed' ? 'Per-bed' : 'Per-unit'}${p.util ? ', utilities incl.' : ''}</td>
