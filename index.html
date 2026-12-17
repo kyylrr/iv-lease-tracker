@@ -1,20 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090a">
 <title>IV Lease Tracker</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>tailwind.config={theme:{extend:{colors:{paper:'#FAF9F6',ink:'#141414',line:'#E5E5E0',coast:'#1B4332'},fontFamily:{mono:['"IBM Plex Mono"','ui-monospace','Menlo','monospace']}}}}</script>
+<script>tailwind.config={theme:{extend:{colors:{canvas:'#08090a',panel:'#0f1012',raise:'#16181b',hair:'#1c1e22',hair2:'#2a2d33',fg:'#ededee',dim:'#8a8f98',faint:'#5c6068',accent:'#7dd3c0',go:'#4ade80',warn:'#f5b544',bad:'#f87171',sky:'#93a8c9'},fontFamily:{sans:['Inter','system-ui','-apple-system','"Segoe UI"','Helvetica','Arial','sans-serif']}}}}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
 <style>
-:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:#FAF9F6;color:#141414;font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
-input,select,textarea,button{font:inherit;color:#141414}
-th{font-weight:500}
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#08090a;color:#ededee;font-family:Inter,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+input,select,textarea,button{font:inherit}
+.tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.no-scrollbar{scrollbar-width:none}.no-scrollbar::-webkit-scrollbar{display:none}
+::selection{background:rgba(125,211,192,.3)}
+select option{background:#0f1012}
 </style>
 </head>
 <body>
@@ -29,11 +34,6 @@ function usePersist(key, init) {
 }
 const $ = n => '$' + Math.round(n).toLocaleString('en-US');
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const inp = 'w-full rounded-sm border border-line bg-white px-2 py-1.5 text-sm';
-const btn = 'rounded-sm px-3 py-1.5 text-sm font-medium border border-ink bg-paper';
-const on = '!bg-coast !border-coast !text-white';
-const th = 'py-2 pr-4 text-left text-xs uppercase tracking-wider text-ink/60';
-const td = 'py-2 pr-4 font-mono text-sm';
 // Listings whose status says they are already taken; advice to apply does not apply to them.
 const isTaken = p => /\b(rented|leased|taken|unavailable|not available)\b/i.test(p.status || '');
 
@@ -57,13 +57,25 @@ const SEED = [
   app:'rolling', appLabel:'Rolling / Waitlist', leaseM:9, leaseLabel:'Sept', hist:[], note:'Placeholder entry; replaced by live units when embarcadero_units.json loads.', placeholder:true, live:'embarcadero'},
 ];
 
+// 'TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX' -> '2BR · unfurnished · 4 max'
+const WORDN = {ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5, SIX: 6, SEVEN: 7, EIGHT: 8};
+function prettyCat(c) {
+  const s = String(c || '').toUpperCase();
+  if (!/[A-Z]{4}/.test(s) || s !== String(c)) return c;
+  const bed = s.match(/\b(ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT)[\s-]+BEDROOM/), occ = s.match(/\b(\d+|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT)[\s-]+TENANTS?/);
+  const kind = /STUDIO/.test(s) ? 'Studio' : bed ? WORDN[bed[1]] + 'BR' : /HOUSE/.test(s) ? 'House' : /DUPLEX/.test(s) ? 'Duplex' : null;
+  if (!kind) return c.charAt(0) + c.slice(1).toLowerCase();
+  const furn = /UNFURNISHED/.test(s) ? 'unfurnished' : /FURNISHED/.test(s) ? 'furnished' : null;
+  const n = occ ? (WORDN[occ[1]] || occ[1]) : null;
+  return [kind, furn, n ? n + ' max' : null].filter(Boolean).join(' · ');
+}
 function mapUnit(u, i) {
   if (!u || typeof u !== 'object') return null;
   const price = Number(u.price), occ = Number(u.max_occupancy);
   if (!(price > 0) || !(occ > 0)) return null;
-  const m = String(u.category || '').match(/(\d)\s*(?:br|bed)/i);
+  const m = prettyCat(u.category).match(/^(\d)BR/) || String(u.category || '').match(/(\d)\s*(?:br|bed)/i);
   const st = String(u.status || 'Available');
-  return {id:'emb-' + i, co:u.company || 'Embarcadero Co.', addr:u.address || 'Embarcadero unit', unit:u.category || ((m ? m[1] : occ) + 'BR'),
+  return {id:'emb-' + i, co:u.company || 'Embarcadero Co.', addr:u.address || 'Embarcadero unit', unit:prettyCat(u.category) || ((m ? m[1] : occ) + 'BR'),
     type:u.is_per_bed ? 'bed' : 'unit', price, beds:m ? Number(m[1]) : occ, sqft:null, occ, util:false, app:'rolling',
     appLabel:/wait/i.test(st) ? 'Waitlist' : 'Rolling', status:st, leaseM:9, leaseLabel:'Sept', hist:[], key:(u.address || '') + ' | ' + (u.category || ''),
     note:'Live unit from embarcadero_units.json. Status: ' + st + '.' + (u.notes ? ' ' + u.notes + '.' : '')};
@@ -84,7 +96,8 @@ function mapMeridian(u, i, om) {
     type:u.is_per_bed ? 'bed' : 'unit', price, beds:Number(u.beds) || 1, sqft:null, occ, occGuess:!!u.occupancy_guessed, util:false,
     app:drop ? 'fixed' : 'rolling', open:drop ? {m: om.m, d: om.d} : undefined,
     appLabel:drop ? 'Fixed Open Market' : 'Available now', status:st === 'Available' ? (drop ? 'Open Market' : 'Available now') : st,
-    leaseM:vm, leaseLabel:iso ? 'Available ' + iso : 'Now', hist:[], key:(u.address || '') + ' | ' + (u.category || ''),
+    avail:iso, leaseNow:!iso || iso <= new Date().toISOString().slice(0, 10), leaseM:vm,
+    leaseLabel:!iso || iso <= new Date().toISOString().slice(0, 10) ? 'Available now' : 'Available ' + iso, hist:[], key:(u.address || '') + ' | ' + (u.category || ''),
     note:'Live unit from meridian_units.json.' + (util.length ? ' Included: ' + util.join(', ') + '.' : '')
       + (u.occupancy_guessed ? ' Max occupancy ' + occ + ' is a guess (2 per bedroom); the listing does not say.' : '')
       + (u.description ? ' Listing: ' + String(u.description).slice(0, 240) : '')};
@@ -101,7 +114,7 @@ function mapScraped(u, i, d, prefix, extra) {
   return {id:prefix + '-' + i, co:u.company || d.company, addr:u.address, unit:u.category || (u.beds + 'BR'),
     type:bed ? 'bed' : 'unit', price, beds:bed ? occ : (Number(u.beds) || 1), sqft:u.sqft || null, occ, occGuess:!!u.occupancy_guessed, util:false,
     app:'rolling', verify:!!extra.verify, appLabel:extra.appLabel || 'Rolling', status:extra.status || u.status || 'Available',
-    leaseM:iso ? Number(iso.slice(5, 7)) : 9, leaseNow:!!iso && iso <= new Date().toISOString().slice(0, 10),
+    avail:iso, leaseM:iso ? Number(iso.slice(5, 7)) : 9, leaseNow:!!iso && iso <= new Date().toISOString().slice(0, 10),
     leaseLabel:u.lease_term || (iso ? (iso <= new Date().toISOString().slice(0, 10) ? 'Available now' : 'Available ' + iso) : 'Sept'), hist:[],
     key:u._key || ((u.address || '') + ' | ' + (u.category || '')), url:u.detail_url || d.source_url,
     note:'Live data from ' + (extra.file || prefix + '_units.json') + '.' + (extra.note ? ' ' + extra.note : '')
@@ -138,6 +151,13 @@ const fmtD = dt => MONTHS[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFul
 const perBedOf = p => p.type === 'bed' ? p.price : p.price / p.occ;
 const perUnitOf = p => p.type === 'bed' ? p.price * p.beds : p.price;
 
+// Human lease-start text: a real availability date when we have one, else the season label.
+function leaseText(p, now) {
+  if (p.leaseNow) return 'Available now';
+  const q = parseISO(p.avail);
+  if (q) return 'Available ' + fmtD(new Date(q.y, q.m - 1, q.d));
+  return p.leaseLabel + ' (' + fmtD(nextOcc(p.leaseM, 1, now, 0)) + ')';
+}
 function advise(p, now) {
   const lease = nextOcc(p.leaseM, 1, now, 0);
   if (isTaken(p)) return {label:'Not available', muted:true, title:'Listed as ' + p.status + ': nothing to apply for',
@@ -147,7 +167,7 @@ function advise(p, now) {
     : 'Per-unit trap: ' + $(p.price) + ' is for the whole unit (' + $(p.price / p.occ) + ' per person at the max occupancy of ' + p.occ + '). Leases are usually joint and several, so if one roommate leaves you can owe their share.' + (p.util ? ' Utilities are included, so compare against cheaper units plus bills.' : '');
   if (p.verify) return {label:'Verify directly', title:'Rates only: availability is not published here',
     body:p.co + '\'s yearly rates list shows prices for every unit but not which ones are open or when applications start. Call or check ' + p.co + ' directly before planning around this unit.', trap};
-  if (p.app !== 'fixed') return {label:'Apply now', title:'Tour and apply immediately', body:'Applications are rolling (' + p.appLabel + '). Do not wait for a drop date: tour this week, have IDs and income proof ready, and submit once your roommate group is locked. Lease start: ' + p.leaseLabel + (p.leaseNow ? '' : ' (' + fmtD(lease) + ')') + '.', trap};
+  if (p.app !== 'fixed') return {label:'Apply now', title:'Tour and apply immediately', body:'Applications are rolling (' + p.appLabel + '). Do not wait for a drop date: tour this week, have IDs and income proof ready, and submit once your roommate group is locked. Lease start: ' + leaseText(p, now) + '.', trap};
   const dt = nextOcc(p.open.m, p.open.d, now, 21), d = daysTo(dt, now);
   if (d < 0) return {label:'Move now', title:'The drop was ' + (-d) + ' day(s) ago', body:'Open Market started around ' + fmtD(dt) + '. Check remaining availability today and submit everything at once.', trap};
   if (d === 0) return {label:'Move now', title:'Drop day is today', body:'Be online at release time with every roommate application and guarantor document completed.', trap};
@@ -159,144 +179,294 @@ const normHist = a => (Array.isArray(a) ? a : []).filter(e => e && typeof e === 
   .map(e => ({date: e.date, price: Number(e.price)})).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
 const shortD = s => { const [y, m, d] = String(s).split('-').map(Number); return MONTHS[m - 1] + ' ' + d + " '" + String(y).slice(2); };
 
+// ---------- UI helpers ----------
+const cx = (...a) => a.filter(Boolean).join(' ');
+const todayISO = now => new Date(now.getTime() - now.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const fmtMD = iso => { const q = parseISO(iso); return q ? MONTHS[q.m - 1] + ' ' + q.d : String(iso || ''); };
+const buildingOf = a => String(a || '').replace(/(,\s*Unit\s+\S+|\s+#\s*\S+)$/i, '').trim();
+const COMPANY_ORDER = ['Meridian Group', 'Wolfe & Associates', 'Embarcadero Co.', 'The Koto Group', 'Koto Group', 'Breakpointe / Coronado', 'The Wave'];
+const FEEDS = [['embarcadero', 'Embarcadero'], ['meridian', 'Meridian'], ['wolfe', 'Wolfe'], ['koto', 'Koto'], ['breakpointe', 'Breakpointe'], ['wave', 'The Wave']];
+const SOURCES = {embarcadero: 'https://www.embarcaderorentals.com/rentals.html', meridian: 'https://meridiangrouprem.com/iv-rent-list/',
+  wolfe: 'https://www.ivrentlist.com/listings', koto: 'https://kotogroup.appfolio.com/listings/listings',
+  breakpointe: 'https://breakpointeandcoronado.com/floorplans/', wave: 'https://www.apartments.com/the-wave-goleta-ca/7ggy47x/'};
+
+const TONE = {
+  go: {pill: 'text-go bg-go/10 ring-go/25', dot: 'bg-go', bar: 'border-go'},
+  prep: {pill: 'text-warn bg-warn/10 ring-warn/25', dot: 'bg-warn', bar: 'border-warn'},
+  hot: {pill: 'text-bad bg-bad/10 ring-bad/25', dot: 'bg-bad', bar: 'border-bad'},
+  verify: {pill: 'text-sky bg-sky/10 ring-sky/25', dot: 'bg-sky', bar: 'border-sky'},
+  off: {pill: 'text-faint bg-white/[0.03] ring-white/10', dot: 'bg-faint', bar: 'border-hair2'},
+};
+function statusOf(p, now) {
+  const a = advise(p, now);
+  const tone = a.muted ? 'off' : a.label === 'Verify directly' ? 'verify' : a.label === 'Apply now' ? 'go' : a.label === 'Move now' ? 'hot' : 'prep';
+  return {a, tone};
+}
+const Pill = ({ tone, children, title }) => html`<span title=${title} className=${cx('inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ring-inset whitespace-nowrap', TONE[tone].pill)}>
+  <span className=${cx('h-1.5 w-1.5 rounded-full', TONE[tone].dot)}></span>${children}</span>`;
+const Tag = ({ children, className, title }) => html`<span title=${title} className=${cx('inline-flex items-center rounded px-1.5 py-px text-[10px] font-medium uppercase tracking-wider ring-1 ring-inset', className || 'text-dim ring-hair2')}>${children}</span>`;
+const Chevron = ({ open }) => html`<svg viewBox="0 0 16 16" className=${cx('h-3.5 w-3.5 transition-transform', open ? 'rotate-90' : '')} fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M6 4l4 4-4 4" /></svg>`;
+const pctOf = hist => hist.length > 1 ? (hist[hist.length - 1].price - hist[0].price) / hist[0].price * 100 : null;
+
+// Small inline trend for table rows; a full chart lives in the side panel.
+function MiniSpark({ hist }) {
+  if (!hist || !hist.length) return html`<span className="text-faint text-xs">no history</span>`;
+  const pct = pctOf(hist);
+  if (hist.length < 2) return html`<span className="text-faint text-xs" title=${'Tracked since ' + shortD(hist[0].date)}>new · ${shortD(hist[0].date)}</span>`;
+  const d = hist.map(e => e.price), w = 56, h = 16, mn = Math.min(...d), mx = Math.max(...d);
+  const pts = d.map((v, i) => (i * w / (d.length - 1)).toFixed(1) + ',' + (h - 2 - (v - mn) / (mx - mn || 1) * (h - 4)).toFixed(1)).join(' ');
+  return html`<span className="inline-flex items-center gap-2" title=${hist.map(e => shortD(e.date) + ': ' + $(e.price)).join('\n')}>
+    <svg viewBox=${'0 0 ' + w + ' ' + h} width=${w} height=${h} className="overflow-visible"><polyline fill="none" stroke="currentColor" strokeWidth="1.5" className="text-accent" points=${pts} /></svg>
+    <span className=${cx('text-xs tnum', pct > 0 ? 'text-bad' : pct < 0 ? 'text-go' : 'text-dim')}>${pct > 0 ? '+' : ''}${pct.toFixed(1)}%</span></span>`;
+}
+
 function Spark({ hist }) {
-  const data = hist.map(e => e.price), w = 280, h = 80, mn = Math.min(...data) * 0.97, mx = Math.max(...data);
-  const pts = data.map((v, i) => [32 + i * (w - 64) / Math.max(1, data.length - 1), h - 14 - (v - mn) / (mx - mn || 1) * (h - 34) + 10]);
-  return html`<svg viewBox="0 0 ${w} ${h + 22}" className="w-full max-w-sm font-mono">
-    <line x1="0" x2=${w} y1=${h} y2=${h} stroke="#E5E5E0" />
-    ${data.length > 1 ? html`<polyline fill="none" stroke="#1B4332" strokeWidth="2" points=${pts.map(p => p.join(',')).join(' ')} />` : ''}
-    ${pts.map((p, i) => html`<g key=${i}><rect x=${p[0] - 3} y=${p[1] - 3} width="6" height="6" fill="#1B4332" />
-      <text x=${p[0]} y=${p[1] - 9} textAnchor="middle" fontSize="9" fill="#141414">${$(data[i])}</text>
-      <text x=${p[0]} y=${h + 14} textAnchor="middle" fontSize="9" fill="#141414" opacity="0.6">${shortD(hist[i].date)}</text></g>`)}
+  const data = hist.map(e => e.price), w = 340, h = 120, mn = Math.min(...data) * 0.97, mx = Math.max(...data);
+  const pts = data.map((v, i) => [24 + i * (w - 48) / Math.max(1, data.length - 1), h - 22 - (v - mn) / (mx - mn || 1) * (h - 50)]);
+  const line = pts.map(p => p.join(',')).join(' ');
+  return html`<svg viewBox=${'0 0 ' + w + ' ' + h} className="w-full tnum">
+    <defs><linearGradient id="sparkfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#7dd3c0" stopOpacity="0.18" /><stop offset="1" stopColor="#7dd3c0" stopOpacity="0" /></linearGradient></defs>
+    <line x1="0" x2=${w} y1=${h - 22} y2=${h - 22} stroke="#23252a" />
+    ${data.length > 1 ? html`<polygon fill="url(#sparkfill)" points=${line + ' ' + pts[pts.length - 1][0] + ',' + (h - 22) + ' ' + pts[0][0] + ',' + (h - 22)} />
+      <polyline fill="none" stroke="#7dd3c0" strokeWidth="1.75" points=${line} />` : ''}
+    ${pts.map((p, i) => html`<g key=${i}><circle cx=${p[0]} cy=${p[1]} r="2.5" fill="#08090a" stroke="#7dd3c0" strokeWidth="1.5" />
+      <text x=${p[0]} y=${p[1] - 9} textAnchor="middle" fontSize="10" fill="#ededee">${$(data[i])}</text>
+      <text x=${p[0]} y=${h - 6} textAnchor="middle" fontSize="9.5" fill="#8a8f98">${shortD(hist[i].date)}</text></g>`)}
   </svg>`;
 }
 
+// ---------- Deadline strip ----------
+function DeadlineStrip({ deadlines, rolling, now, onPick }) {
+  return html`<div className="flex gap-2 overflow-x-auto no-scrollbar py-3">
+    ${deadlines.map(dl => {
+      const d = daysTo(dl.date, now), tone = d < 0 ? 'off' : d <= 3 ? 'hot' : d <= 21 ? 'prep' : 'verify';
+      return html`<button key=${dl.co + dl.label} onClick=${() => onPick(dl.co)} title=${dl.note || ''}
+        className=${cx('group shrink-0 rounded-lg border bg-panel px-3 py-2 text-left hover:bg-raise transition-colors', tone === 'off' ? 'border-hair' : 'border-hair2')}>
+        <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-dim"><span className=${cx('h-1.5 w-1.5 rounded-full', TONE[tone].dot)}></span>${dl.co}${dl.est ? ' · est.' : ''}</div>
+        <div className="mt-0.5 flex items-baseline gap-3"><span className="text-sm text-fg">${dl.label} · ${fmtD(dl.date)}</span>
+          <span className=${cx('tnum text-sm font-semibold', TONE[tone].pill.split(' ')[0])}>${d < 0 ? (-d) + 'd ago' : d === 0 ? 'today' : d + 'd'}</span></div>
+      </button>`;
+    })}
+    ${rolling.length ? html`<div className="shrink-0 rounded-lg border border-hair bg-panel px-3 py-2">
+      <div className="flex items-center gap-2 text-[11px] uppercase tracking-wider text-dim"><span className="h-1.5 w-1.5 rounded-full bg-go"></span>Rolling, apply any time</div>
+      <div className="mt-0.5 flex gap-2 text-sm">${rolling.map((c, i) => html`<button key=${c} onClick=${() => onPick(c)} className="text-fg hover:text-accent">${c}${i < rolling.length - 1 ? html`<span className="text-faint"> ·</span>` : ''}</button>`)}</div>
+    </div>` : ''}
+  </div>`;
+}
+
+// ---------- Filters ----------
+const sel = 'h-8 rounded-md border border-hair2 bg-panel px-2 text-sm text-fg focus:outline-none focus:ring-1 focus:ring-accent/60';
+const chip = (active, off) => cx('h-8 rounded-md px-2.5 text-sm ring-1 ring-inset transition-colors whitespace-nowrap',
+  active ? 'bg-fg text-canvas ring-fg' : 'text-dim ring-hair2 hover:text-fg hover:bg-raise', off ? 'opacity-40 cursor-not-allowed' : '');
+function FilterBar({ f, setF, cos, counts, shownN, totalN, season, onReset }) {
+  const set = (k, v) => setF({...f, [k]: v});
+  const byOpts = [['any', 'Any date'], ['now', 'Available now'], [season + '-07-01', 'By Jul 1'], [season + '-08-01', 'By Aug 1'], [season + '-09-01', 'By Sep 1'], [season + '-09-30', 'By Sep 30']];
+  return html`<div className="space-y-2 py-3">
+    <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
+      ${['All', ...cos].map(c => html`<button key=${c} className=${chip(f.co === c)} onClick=${() => set('co', c)}>${c === 'All' ? 'All companies' : c}<span className="ml-1.5 tnum opacity-60">${c === 'All' ? totalN : counts[c] || 0}</span></button>`)}
+    </div>
+    <div className="no-scrollbar flex items-center gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible">
+      <select className=${sel} value=${f.beds} onChange=${e => set('beds', e.target.value)} aria-label="Bedrooms">
+        <option value="any">Any beds</option><option value="0">Studio</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="4">4+ beds</option></select>
+      <label className="flex shrink-0 items-center gap-1.5 text-sm text-dim">Max<span className="relative"><span className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-faint">$</span>
+        <input type="number" min="0" step="50" placeholder="any" className=${sel + ' w-24 pl-5 tnum'} value=${f.maxpp} onChange=${e => set('maxpp', e.target.value)} /></span>/person</label>
+      <select className=${sel} value=${f.by} onChange=${e => set('by', e.target.value)} aria-label="Available by">${byOpts.map(([v, l]) => html`<option key=${v} value=${v}>${l}</option>`)}</select>
+      <div className="flex shrink-0 items-center gap-1 text-sm text-dim"><span className="mr-0.5 whitespace-nowrap">Fits group of</span>
+        ${[[0, 'Any'], [2, '2'], [3, '3'], [4, '4'], [5, '5']].map(([v, l]) => html`<button key=${v} className=${chip(f.fit === v) + ' !px-2'} onClick=${() => set('fit', v)}>${l}</button>`)}</div>
+      <select className=${sel} value=${f.sort} onChange=${e => set('sort', e.target.value)} aria-label="Sort">
+        <option value="soon">Soonest available</option><option value="pp">Lowest per person</option><option value="unit">Lowest per unit</option><option value="change">Biggest price change</option></select>
+      <label className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm text-dim cursor-pointer"><input type="checkbox" className="accent-[#7dd3c0]" checked=${f.hideTaken} onChange=${e => set('hideTaken', e.target.checked)} />Hide rented</label>
+      <span className="ml-auto flex shrink-0 items-center gap-3 whitespace-nowrap text-sm text-dim"><span className="tnum">Showing <span className="text-fg">${shownN}</span> of ${totalN}</span>
+        <button className="text-dim hover:text-fg underline-offset-4 hover:underline" onClick=${onReset}>Reset</button></span>
+    </div>
+  </div>`;
+}
+
+// ---------- Listing table ----------
+const GRID = 'grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 lg:grid-cols-[132px_minmax(0,1fr)_168px_92px_124px_44px] lg:items-center';
+function PriceCell({ p }) {
+  const pp = perBedOf(p), pu = perUnitOf(p);
+  return html`<div className="text-right lg:text-left">
+    <div className="tnum text-[15px] font-semibold text-fg">${$(pp)}<span className="text-xs font-normal text-dim"> /person${p.type !== 'bed' && p.occGuess ? ' ≈' : ''}</span></div>
+    <div className="tnum whitespace-nowrap text-xs text-dim">${$(pu)} /unit · ${p.type === 'bed' ? 'per-bed' : 'per-unit'} lease</div></div>`;
+}
+function AvailCell({ p, now }) {
+  if (isTaken(p)) return html`<span className="text-xs text-faint">${p.status}</span>`;
+  const t = todayISO(now);
+  if (p.leaseNow || (p.avail && p.avail <= t)) return html`<${Tag} className="text-go ring-go/30">Now<//>`;
+  if (p.avail) return html`<span className="tnum text-sm text-fg">${fmtMD(p.avail)}<span className="text-faint"> '${p.avail.slice(2, 4)}</span></span>`;
+  return html`<span className="text-xs text-dim">${p.leaseLabel}</span>`;
+}
+function Row({ p, now, active, onSelect, scarce }) {
+  const {a, tone} = statusOf(p, now), taken = isTaken(p);
+  return html`<div role="button" tabIndex="0" data-row=${p.id} onClick=${() => onSelect(p.id)} onKeyDown=${e => { if (e.key === 'Enter') onSelect(p.id); }}
+    className=${cx(GRID, 'cursor-pointer border-b border-hair px-3 py-2.5 outline-none transition-colors focus-visible:bg-raise',
+      active ? 'bg-raise shadow-[inset_2px_0_0_#7dd3c0]' : 'hover:bg-white/[0.025]', taken ? 'opacity-45' : '')}>
+    <div className="order-3 col-span-2 lg:order-none lg:col-span-1"><${Pill} tone=${tone} title=${a.title}>${a.label}<//></div>
+    <div className="min-w-0 order-1 lg:order-none">
+      <div className="flex items-center gap-2 truncate"><span className="truncate text-sm text-fg">${p.addr}</span>
+        ${p.sample ? html`<${Tag} title="Illustrative estimate shown until real data loads">sample<//>` : ''}
+        ${p.custom ? html`<${Tag} className="text-accent ring-accent/30">yours<//>` : ''}
+        ${scarce ? html`<${Tag} className="text-warn ring-warn/30" title="Open units of this floor plan in this building">${scarce}<//>` : ''}</div>
+      <div className="truncate text-xs text-dim">${p.unit}${p.status && !taken && !/^available/i.test(p.status) ? html`<span className="lg:hidden"> · ${p.status}</span>` : ''}</div>
+    </div>
+    <div className="order-2 lg:order-none"><${PriceCell} p=${p} /></div>
+    <div className="hidden lg:block"><${AvailCell} p=${p} now=${now} /></div>
+    <div className="hidden lg:block"><${MiniSpark} hist=${p.hist} /></div>
+    <div className="hidden lg:block tnum text-sm text-dim text-right" title=${p.occGuess ? 'Guessed: 2 per bedroom' : 'Max occupancy'}>${p.occ}${p.occGuess ? '≈' : ''}</div>
+  </div>`;
+}
+function Group({ co, rows, now, selId, onSelect, open, toggle, scarcity, deadline }) {
+  const avail = rows.filter(p => !isTaken(p)).length;
+  return html`<section className="border-t border-hair2 first:border-t-0">
+    <button onClick=${toggle} className="flex w-full items-center gap-3 bg-canvas px-3 py-2.5 text-left hover:bg-panel">
+      <span className="text-dim"><${Chevron} open=${open} /></span>
+      <span className="text-sm font-medium text-fg">${co}</span>
+      <span className="tnum whitespace-nowrap text-xs text-dim">${rows.length} listing${rows.length === 1 ? '' : 's'} · ${avail} open</span>
+      ${deadline ? html`<span className="ml-auto hidden tnum text-xs text-warn sm:inline">${deadline.label} ${fmtMD(todayISO(deadline.date))} · ${daysTo(deadline.date, now)}d</span>` : ''}
+    </button>
+    ${open ? rows.map(p => html`<${Row} key=${p.id} p=${p} now=${now} active=${p.id === selId} onSelect=${onSelect} scarce=${scarcity(p)} />`) : ''}
+  </section>`;
+}
+
+// ---------- Side panel: action, facts, history, roommate split ----------
 function Banner({ p, now }) {
-  const a = advise(p, now);
-  return html`<section className=${'border-l-4 border-y border-r border-line px-4 py-3 ' + (a.muted ? 'border-l-ink/30 bg-line/40 text-ink/70' : 'border-l-coast bg-white')}>
-    <div className=${'font-mono text-xs uppercase tracking-wider ' + (a.muted ? 'text-ink/60' : 'text-coast')}>${a.label} / ${p.co}</div>
-    <div className="text-lg font-semibold mt-1">${a.title}</div>
-    <p className="text-sm mt-1">${a.body}</p>
-    ${a.trap ? html`<p className="text-sm mt-2 border-t border-line pt-2"><span className="font-semibold">Watch out.</span> ${a.trap}</p>` : ''}
+  const {a, tone} = statusOf(p, now);
+  return html`<section className=${cx('rounded-lg border-l-2 border border-hair bg-panel px-4 py-3', TONE[tone].bar)}>
+    <div className="flex items-center gap-2"><${Pill} tone=${tone}>${a.label}<//><span className="text-xs text-dim">${p.co}</span></div>
+    <div className="mt-2 text-[15px] font-medium text-fg">${a.title}</div>
+    <p className="mt-1 text-sm leading-relaxed text-dim">${a.body}</p>
+    ${a.trap ? html`<p className="mt-3 border-t border-hair pt-3 text-sm leading-relaxed text-dim"><span className="font-medium text-warn">Watch out. </span>${a.trap}</p>` : ''}
   </section>`;
 }
-
-function Detail({ p, now }) {
-  const hist = p.hist || [], first = hist[0], last = hist[hist.length - 1];
-  const pct = hist.length > 1 ? ((last.price - first.price) / first.price * 100).toFixed(1) : null;
-  const drop = p.app === 'fixed' ? nextOcc(p.open.m, p.open.d, now, 21) : null;
-  const row = (k, v) => html`<div className="flex justify-between gap-4 py-1.5 border-b border-line text-sm"><span className="text-ink/60">${k}</span><span className="font-mono text-right">${v}</span></div>`;
-  return html`<section className="grid md:grid-cols-2 gap-8 border-t border-ink pt-4">
-    <div>
-      <h2 className="text-sm font-semibold uppercase tracking-wider mb-2">Timeline / ${p.addr}</h2>
-      ${row('Application', p.appLabel)}
-      ${p.status ? row('Status', p.status) : ''}
-      ${row(drop ? 'Open Market date' : 'Applications', drop ? fmtD(drop) + ' (' + daysTo(drop, now) + ' days)' : 'Open now')}
-      ${row('Lease start window', p.leaseNow ? p.leaseLabel : p.leaseLabel + ' / ' + fmtD(nextOcc(p.leaseM, 1, now, 0)))}
-      ${row('Pricing', $(p.price) + (p.type === 'bed' ? ' per bed' : ' per unit') + ' /mo')}
-      ${row('Per person at max occupancy', $(p.type === 'bed' ? p.price : p.price / p.occ))}
-      ${row('Max occupancy', p.occ + ' people (' + p.unit + ')')}
-      ${row('Utilities', p.util ? 'Included' : 'Not included')}
-      ${p.sqft ? row('Size / per sq ft', p.sqft.toLocaleString() + ' sf / $' + (p.price / p.sqft).toFixed(2)) : ''}
-      <p className="text-sm mt-3 text-ink/80">${p.note}</p>
-    </div>
-    <div>
-      <h2 className="text-sm font-semibold uppercase tracking-wider mb-2">Price history ${pct !== null ? html`<span className="font-mono font-normal normal-case tracking-normal text-ink/60">(${pct > 0 ? '+' : ''}${pct}% since ${shortD(first.date)})</span>` : ''}</h2>
-      ${hist.length >= 1 ? html`<${Spark} hist=${hist} />` : html`<p className="text-sm text-ink/60">No recorded price history. Only scraped listings are tracked.</p>`}
-      ${hist.length >= 1 ? html`<p className="text-xs text-ink/60 mt-1">Recorded from daily scrapes; a point is added when price or status changes.</p>` : ''}
-    </div>
+function Facts({ p, now }) {
+  const drop = p.app === 'fixed' && p.open ? nextOcc(p.open.m, p.open.d, now, 21) : null;
+  const row = (k, v) => html`<div className="flex justify-between gap-4 border-b border-hair py-2 text-sm last:border-0"><span className="text-dim">${k}</span><span className="tnum text-right text-fg">${v}</span></div>`;
+  return html`<section>
+    ${row('Application', p.appLabel)}
+    ${p.status ? row('Status', p.status) : ''}
+    ${row(drop ? 'Open Market date' : 'Applications', drop ? fmtD(drop) + ' (' + daysTo(drop, now) + ' days)' : p.verify ? 'Not published, ask ' + p.co : isTaken(p) ? 'Closed for this unit' : 'Open now')}
+    ${row('Lease start', leaseText(p, now))}
+    ${row('Listed price', $(p.price) + (p.type === 'bed' ? ' per bed' : ' per unit') + ' /mo')}
+    ${row('Per person at max occupancy', $(perBedOf(p)))}
+    ${row('Whole unit', $(perUnitOf(p)) + ' /mo')}
+    ${row('Max occupancy', p.occ + ' people' + (p.occGuess ? ' (guess: 2 per bedroom)' : ''))}
+    ${row('Utilities', p.util ? 'Included' : 'Not included')}
+    ${p.sqft ? row('Size', p.sqft.toLocaleString() + ' sf · $' + (p.price / p.sqft).toFixed(2) + '/sf') : ''}
   </section>`;
 }
-
-function Calc({ props, selId, setSelId }) {
-  const p = props.find(x => x.id === selId) || props[0];
+function History({ p }) {
+  const hist = p.hist || [], pct = pctOf(hist);
+  return html`<section>
+    <div className="mb-2 flex items-baseline justify-between"><h3 className="text-xs font-medium uppercase tracking-wider text-dim">Price history</h3>
+      ${pct !== null ? html`<span className=${cx('tnum text-xs', pct > 0 ? 'text-bad' : pct < 0 ? 'text-go' : 'text-dim')}>${pct > 0 ? '+' : ''}${pct.toFixed(1)}% since ${shortD(hist[0].date)}</span>` : ''}</div>
+    ${hist.length ? html`<${Spark} hist=${hist} /><p className="mt-1 text-xs text-faint">From the daily scrape; a point is added when price or status changes.</p>`
+      : html`<p className="rounded-md border border-dashed border-hair2 px-3 py-4 text-sm text-faint">No recorded history yet. Scraped listings start tracking on their first daily run.</p>`}
+  </section>`;
+}
+const inp = 'h-9 w-full rounded-md border border-hair2 bg-canvas px-2.5 text-sm text-fg placeholder:text-faint focus:outline-none focus:ring-1 focus:ring-accent/60 disabled:opacity-40';
+function Split({ p }) {
   const [n, setN] = usePersist('ivlt:n', 4);
   const [mode, setMode] = usePersist('ivlt:mode', 'equal');
   const [prem, setPrem] = usePersist('ivlt:prem', 15);
-  const [rooms, setRooms] = usePersist('ivlt:rooms', ['Single', 'Single', 'Double', 'Double']);
+  const [rooms, setRooms] = usePersist('ivlt:rooms', ['Single', 'Single', 'Double', 'Double', 'Double']);
   const [util, setUtil] = usePersist('ivlt:util', 180);
   const [park, setPark] = usePersist('ivlt:park', 0);
   // Never split among more people than the unit allows (e.g. 3 people in a 1BR capped at 2).
   const nEff = Math.max(1, Math.min(n, p.occ || n));
-  const people = rooms.slice(0, nEff);
+  const people = Array.from({length: nEff}, (_, i) => rooms[i] || 'Double');
   const perBed = p.type === 'bed';
   const base = perBed ? p.price * nEff : p.price;
   const w = people.map(r => mode === 'weighted' && r === 'Single' ? 1 + prem / 100 : 1);
   const sw = w.reduce((a, b) => a + b, 0);
   const utilTotal = p.util ? 0 : Number(util) || 0;
   const rows = people.map((r, i) => {
-    const rent = perBed ? p.price : base * w[i] / sw;
-    const extra = (utilTotal + (Number(park) || 0)) / nEff;
-    return {r, rent, extra, mo: rent + extra, yr: (rent + extra) * 12};
+    const rent = perBed ? p.price : base * w[i] / sw, extra = (utilTotal + (Number(park) || 0)) / nEff;
+    return {r, rent, extra, mo: rent + extra};
   });
   const tot = rows.reduce((a, r) => a + r.mo, 0);
-  const seg = (opts, val, set, off = () => false) => html`<div className="flex mt-1">${opts.map(([k, l], i) => html`<button key=${k} disabled=${off(k)} title=${off(k) ? 'Over max occupancy (' + p.occ + ')' : ''} className=${btn + ' flex-1 ' + (i ? '-ml-px ' : '') + (val === k ? on : '') + (off(k) ? ' opacity-40 line-through cursor-not-allowed' : '')} onClick=${() => set(k)}>${l}</button>`)}</div>`;
-  return html`<section className="border-t border-ink pt-4 space-y-5">
-    <h2 className="text-sm font-semibold uppercase tracking-wider">Normalizer & roommate split</h2>
-    <div className="overflow-x-auto"><table className="w-full min-w-[560px]">
-      <thead><tr className="border-b border-ink"><th className=${th}>Property</th><th className=${th}>Listed</th><th className=${th}>Per bed (per person)</th><th className=${th}>Per unit</th><th className=${th}>Status</th></tr></thead>
-      <tbody>${props.map(x => html`<tr key=${x.id} className=${'border-b border-line ' + (x.id === p.id ? 'bg-white' : '')}>
-        <td className="py-2 pr-4 text-sm">${x.co}<span className="text-ink/60"> / ${x.addr}</span></td>
-        <td className=${td}>${$(x.price)}/${x.type === 'bed' ? 'bed' : 'unit'}</td><td className=${td}>${$(perBedOf(x))}</td><td className=${td}>${$(perUnitOf(x))}</td>
-        <td className="py-2 pr-4 text-sm">${x.status || x.appLabel}</td></tr>`)}</tbody>
-    </table></div>
-    <p className="text-xs text-ink/60 -mt-3">Per-unit prices are divided by max occupancy, not bedroom count.</p>
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <label className="text-sm">Property<select className=${inp} value=${String(p.id)} onChange=${e => { const f = props.find(x => String(x.id) === e.target.value); if (f) setSelId(f.id); }}>${props.map(x => html`<option key=${x.id} value=${String(x.id)}>${x.co} / ${x.addr}</option>`)}</select></label>
-      <div className="text-sm">Roommates${seg([[2, '2'], [3, '3'], [4, '4']], nEff, setN, k => k > p.occ)}<span className="block text-xs text-ink/60 mt-1">Max ${p.occ} for this ${p.unit}${p.occGuess ? ' (guessed: 2 per bedroom)' : ''}</span></div>
-      <div className="text-sm">Split mode${seg([['equal', 'Equal'], ['weighted', 'Room-type']], mode, setMode)}</div>
-      <label className="text-sm">Single-room premium: <span className="font-mono">${prem}%</span><input type="range" min="0" max="40" value=${prem} disabled=${mode !== 'weighted'} onChange=${e => setPrem(Number(e.target.value))} className="w-full mt-2 accent-[#1B4332]" /></label>
-      <label className="text-sm">Utilities /mo (total)<input type="number" className=${inp + ' font-mono'} value=${p.util ? 0 : util} disabled=${p.util} onChange=${e => setUtil(e.target.value)} /></label>
-      <label className="text-sm">Parking /mo (total)<input type="number" className=${inp + ' font-mono'} value=${park} onChange=${e => setPark(e.target.value)} /></label>
+  const setRoom = (i, v) => { const next = Array.from({length: Math.max(rooms.length, i + 1)}, (_, j) => rooms[j] || 'Double'); next[i] = v; setRooms(next); };
+  const td = 'py-1.5 tnum text-sm text-right';
+  return html`<section className="space-y-3">
+    <h3 className="text-xs font-medium uppercase tracking-wider text-dim">Roommate split</h3>
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="flex gap-1">${[2, 3, 4, 5].map(k => html`<button key=${k} disabled=${k > p.occ} title=${k > p.occ ? 'Over max occupancy (' + p.occ + ')' : ''}
+        className=${chip(nEff === k, k > p.occ) + (k > p.occ ? ' line-through' : '')} onClick=${() => setN(k)}>${k}</button>`)}</div>
+      <div className="flex gap-1">${[['equal', 'Equal'], ['weighted', 'Room-type']].map(([k, l]) => html`<button key=${k} className=${chip(mode === k)} onClick=${() => setMode(k)}>${l}</button>`)}</div>
     </div>
-    ${n > p.occ ? html`<p className="text-sm border-l-4 border-ink bg-white px-3 py-2">${p.addr} (${p.unit}) allows at most ${p.occ} ${p.occ === 1 ? 'person' : 'people'}, so ${n} roommates won't fit. The split below is for ${nEff}.${p.occGuess ? ' That limit is a guess (2 per bedroom) because the listing does not say; confirm with ' + p.co + '.' : ''}</p>` : ''}
-    ${perBed ? html`<p className="text-sm text-ink/70">Per-bed leases: each person pays the bed price. Room-type weighting does not apply.</p>` : ''}
-    <div className="overflow-x-auto"><table className="w-full min-w-[520px]">
-      <thead><tr className="border-b border-ink"><th className=${th}>Person</th><th className=${th}>Room</th><th className=${th}>Rent</th><th className=${th}>Utils + parking</th><th className=${th}>Monthly</th><th className=${th}>12-month</th></tr></thead>
-      <tbody>${rows.map((r, i) => html`<tr key=${i} className="border-b border-line">
-        <td className="py-2 pr-4 text-sm">Person ${i + 1}</td>
-        <td className="py-2 pr-4"><select className=${inp + ' !w-24'} value=${r.r} disabled=${mode !== 'weighted'} onChange=${e => setRooms(rooms.map((x, j) => j === i ? e.target.value : x))}><option>Single</option><option>Double</option></select></td>
-        <td className=${td}>${$(r.rent)}</td><td className=${td}>${$(r.extra)}</td><td className=${td + ' font-semibold'}>${$(r.mo)}</td><td className=${td + ' font-semibold'}>${$(r.yr)}</td></tr>`)}
-        <tr className="border-t border-ink"><td className="py-2 pr-4 text-sm font-semibold" colSpan="4">Group total</td><td className=${td + ' font-semibold'}>${$(tot)}</td><td className=${td + ' font-semibold'}>${$(tot * 12)}</td></tr></tbody>
-    </table></div>
-    ${mode === 'weighted' ? html`<p className="text-xs text-ink/60">Weighted: Single-room tenants pay ${prem}% more than Double sharers; the unit total is unchanged.</p>` : ''}
+    ${n > p.occ ? html`<p className="rounded-md border border-warn/30 bg-warn/5 px-3 py-2 text-xs leading-relaxed text-warn">This ${p.unit} allows at most ${p.occ} ${p.occ === 1 ? 'person' : 'people'}, so ${n} roommates won't fit. Showing the split for ${nEff}.${p.occGuess ? ' That limit is a guess (2 per bedroom); confirm with ' + p.co + '.' : ''}</p>` : ''}
+    <div className="grid grid-cols-3 gap-2">
+      <label className="text-xs text-dim">Single premium <span className="tnum text-fg">${prem}%</span><input type="range" min="0" max="40" value=${prem} disabled=${mode !== 'weighted' || perBed} onChange=${e => setPrem(Number(e.target.value))} className="mt-2 w-full accent-[#7dd3c0] disabled:opacity-40" /></label>
+      <label className="text-xs text-dim">Utilities /mo<input type="number" className=${inp + ' mt-1 tnum'} value=${p.util ? 0 : util} disabled=${p.util} onChange=${e => setUtil(e.target.value)} /></label>
+      <label className="text-xs text-dim">Parking /mo<input type="number" className=${inp + ' mt-1 tnum'} value=${park} onChange=${e => setPark(e.target.value)} /></label>
+    </div>
+    ${perBed ? html`<p className="text-xs text-faint">Per-bed lease: each person pays the bed price, so room-type weighting does not apply.</p>` : ''}
+    <table className="w-full">
+      <thead><tr className="border-b border-hair text-[11px] uppercase tracking-wider text-faint"><th className="py-1.5 text-left font-medium">Person</th><th className="py-1.5 text-left font-medium">Room</th><th className="py-1.5 text-right font-medium">Rent</th><th className="py-1.5 text-right font-medium">+ Bills</th><th className="py-1.5 text-right font-medium">Monthly</th></tr></thead>
+      <tbody>${rows.map((r, i) => html`<tr key=${i} className="border-b border-hair">
+        <td className="py-1.5 text-sm text-dim">${i + 1}</td>
+        <td className="py-1.5"><select className="h-7 rounded border border-hair2 bg-canvas px-1 text-xs text-fg disabled:opacity-40" value=${r.r} disabled=${mode !== 'weighted' || perBed} onChange=${e => setRoom(i, e.target.value)}><option>Single</option><option>Double</option></select></td>
+        <td className=${td + ' text-dim'}>${$(r.rent)}</td><td className=${td + ' text-dim'}>${$(r.extra)}</td><td className=${td + ' font-medium text-fg'}>${$(r.mo)}</td></tr>`)}</tbody>
+      <tfoot><tr><td className="pt-2 text-sm text-dim" colSpan="3">Group total</td><td className="pt-2 tnum text-right text-xs text-faint">${$(tot * 12)}/yr</td><td className="pt-2 tnum text-right text-sm font-semibold text-fg">${$(tot)}</td></tr></tfoot>
+    </table>
+    ${mode === 'weighted' && !perBed ? html`<p className="text-xs text-faint">Single-room tenants pay ${prem}% more than double sharers; the unit total is unchanged.</p>` : ''}
   </section>`;
 }
+function Panel({ p, now, onClose, onRemove }) {
+  return html`<div className="space-y-5">
+    <div className="flex items-start justify-between gap-3">
+      <div className="min-w-0"><div className="text-xs uppercase tracking-wider text-dim">${p.co}</div>
+        <h2 className="mt-1 truncate text-lg font-medium text-fg">${p.addr}</h2>
+        <div className="text-sm text-dim">${p.unit}${p.url ? html` · <a href=${p.url} target="_blank" rel="noopener" className="text-accent hover:underline">listing ↗</a>` : ''}</div></div>
+      <button onClick=${onClose} aria-label="Close" className="rounded-md p-1.5 text-dim hover:bg-raise hover:text-fg"><svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M4 4l8 8M12 4l-8 8" /></svg></button>
+    </div>
+    <${Banner} p=${p} now=${now} />
+    <${Facts} p=${p} now=${now} />
+    <p className="text-xs leading-relaxed text-faint">${p.note}</p>
+    <${History} p=${p} />
+    <${Split} p=${p} />
+    ${p.custom ? html`<button className="text-xs text-bad hover:underline" onClick=${() => onRemove(p.id)}>Remove this unit</button>` : ''}
+  </div>`;
+}
 
+// ---------- Quick-add ----------
 function AddForm({ onAdd, onClose, companies }) {
-  const [f, setF] = useState({co:'', addr:'', paste:'', price:'', beds:2, type:'unit', app:'rolling', date:'', occ:4});
+  const [f, setF] = useState({co: '', addr: '', paste: '', price: '', beds: 2, type: 'unit', app: 'rolling', date: '', occ: 4});
   const set = (k, v) => setF(s => ({...s, [k]: v}));
   const parse = t => {
     const pr = t.match(/\$\s?([\d,]+)/), bd = t.match(/(\d)\s*(?:bed|br|bd)/i);
     setF(s => ({...s, paste: t, price: pr ? pr[1].replace(/,/g, '') : s.price, beds: bd ? Number(bd[1]) : s.beds, occ: bd ? Number(bd[1]) : s.occ,
-      type: /(per|\/)\s*bed/i.test(t) ? 'bed' : /per\s*unit|\/\s*unit/i.test(t) ? 'unit' : s.type}));
+      type: /(per|\/)\s*(bed|person)/i.test(t) ? 'bed' : /per\s*unit|\/\s*unit/i.test(t) ? 'unit' : s.type}));
   };
   const ok = f.co && Number(f.price) > 0 && Number(f.beds) > 0;
   const submit = () => {
     const d = f.date ? f.date.split('-').map(Number) : null, fixed = f.app === 'fixed' && d;
-    onAdd({id: Date.now(), co: f.co, addr: f.addr || 'New listing', unit: f.beds + 'BR' + (f.type === 'bed' ? ' (per-bed)' : ''), type: f.type, price: Number(f.price),
+    onAdd({id: Date.now(), custom: true, co: f.co, addr: f.addr || 'New listing', unit: f.beds + 'BR' + (f.type === 'bed' ? ' (per-bed)' : ''), type: f.type, price: Number(f.price),
       beds: Number(f.beds), sqft: null, occ: Number(f.occ) || Number(f.beds), util: false,
       app: fixed ? 'fixed' : 'rolling', appLabel: fixed ? 'Fixed Open Market' : 'Rolling', open: fixed ? {m: d[1], d: d[2]} : null,
-      leaseM: 9, leaseLabel: 'Sept', hist: [], note: 'Added by you.'});
+      leaseM: 9, leaseLabel: 'Sept', hist: [], note: 'Added by you. Saved in this browser only.'});
   };
-  return html`<div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-3" onClick=${onClose}>
-    <div className="bg-paper border border-ink rounded-sm w-full max-w-lg p-5 space-y-3 max-h-[90vh] overflow-y-auto" onClick=${e => e.stopPropagation()}>
-      <div className="flex justify-between items-center border-b border-ink pb-2"><h2 className="text-sm font-semibold uppercase tracking-wider">Quick-add unit</h2><button className="text-sm underline" onClick=${onClose}>Close</button></div>
-      <label className="text-sm block">Paste listing text (optional)<textarea className=${inp} rows="2" placeholder="3BR/2BA Abrego Rd $1,150 per bed" value=${f.paste} onChange=${e => parse(e.target.value)}></textarea></label>
+  const L = 'block text-xs text-dim';
+  return html`<div className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center" onClick=${onClose}>
+    <div className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-xl border border-hair2 bg-panel p-5 shadow-2xl" onClick=${e => e.stopPropagation()}>
+      <div className="flex items-center justify-between"><h2 className="text-sm font-medium text-fg">Quick-add a unit</h2><button className="text-sm text-dim hover:text-fg" onClick=${onClose}>Close</button></div>
+      <label className=${L}>Paste listing text (optional)<textarea className=${inp + ' mt-1 h-auto py-2'} rows="2" placeholder="3BR/2BA Abrego Rd $1,150 per bed" value=${f.paste} onChange=${e => parse(e.target.value)}></textarea></label>
       <div className="grid grid-cols-2 gap-3">
-        <label className="text-sm col-span-2">Company<input list="cos" className=${inp} value=${f.co} onChange=${e => set('co', e.target.value)} /><datalist id="cos">${companies.map(c => html`<option key=${c} value=${c} />`)}</datalist></label>
-        <label className="text-sm col-span-2">Address / label<input className=${inp} value=${f.addr} onChange=${e => set('addr', e.target.value)} /></label>
-        <label className="text-sm">Price ($/mo)<input type="number" className=${inp + ' font-mono'} value=${f.price} onChange=${e => set('price', e.target.value)} /></label>
-        <label className="text-sm">Pricing type<select className=${inp} value=${f.type} onChange=${e => set('type', e.target.value)}><option value="unit">Per unit</option><option value="bed">Per bed</option></select></label>
-        <label className="text-sm">Beds<input type="number" min="1" className=${inp + ' font-mono'} value=${f.beds} onChange=${e => set('beds', e.target.value)} /></label>
-        <label className="text-sm">Max occupancy<input type="number" min="1" className=${inp + ' font-mono'} value=${f.occ} onChange=${e => set('occ', e.target.value)} /></label>
-        <label className="text-sm">Application type<select className=${inp} value=${f.app} onChange=${e => set('app', e.target.value)}><option value="rolling">Rolling</option><option value="fixed">Fixed Open Market</option></select></label>
-        <label className="text-sm">Open Market date<input type="date" className=${inp + ' font-mono'} disabled=${f.app !== 'fixed'} value=${f.date} onChange=${e => set('date', e.target.value)} /></label>
+        <label className=${L + ' col-span-2'}>Company<input list="cos" className=${inp + ' mt-1'} value=${f.co} onChange=${e => set('co', e.target.value)} /><datalist id="cos">${companies.map(c => html`<option key=${c} value=${c} />`)}</datalist></label>
+        <label className=${L + ' col-span-2'}>Address / label<input className=${inp + ' mt-1'} value=${f.addr} onChange=${e => set('addr', e.target.value)} /></label>
+        <label className=${L}>Price ($/mo)<input type="number" className=${inp + ' mt-1 tnum'} value=${f.price} onChange=${e => set('price', e.target.value)} /></label>
+        <label className=${L}>Pricing type<select className=${inp + ' mt-1'} value=${f.type} onChange=${e => set('type', e.target.value)}><option value="unit">Per unit</option><option value="bed">Per bed</option></select></label>
+        <label className=${L}>Beds<input type="number" min="1" className=${inp + ' mt-1 tnum'} value=${f.beds} onChange=${e => set('beds', e.target.value)} /></label>
+        <label className=${L}>Max occupancy<input type="number" min="1" className=${inp + ' mt-1 tnum'} value=${f.occ} onChange=${e => set('occ', e.target.value)} /></label>
+        <label className=${L}>Application type<select className=${inp + ' mt-1'} value=${f.app} onChange=${e => set('app', e.target.value)}><option value="rolling">Rolling</option><option value="fixed">Fixed Open Market</option></select></label>
+        <label className=${L}>Open Market date<input type="date" className=${inp + ' mt-1 tnum'} disabled=${f.app !== 'fixed'} value=${f.date} onChange=${e => set('date', e.target.value)} /></label>
       </div>
-      <div className="flex justify-end gap-2 pt-1"><button className=${btn} onClick=${onClose}>Cancel</button>
-        <button className=${btn + ' ' + on + (ok ? '' : ' opacity-40')} disabled=${!ok} onClick=${submit}>Add to tracker</button></div>
+      <div className="flex justify-end gap-2 pt-1"><button className=${chip(false)} onClick=${onClose}>Cancel</button>
+        <button className=${chip(ok, !ok)} disabled=${!ok} onClick=${submit}>Add to tracker</button></div>
     </div></div>`;
 }
+
+const DEFAULT_FILTERS = {co: 'All', beds: 'any', maxpp: '', by: 'any', fit: 0, sort: 'soon', hideTaken: false};
 
 function App() {
   const [now, setNow] = useState(() => new Date());
@@ -306,6 +476,11 @@ function App() {
   const [open, setOpen] = useState(false);
   const [feeds, setFeeds] = useState({});
   const [coF, setCoF] = usePersist('ivlt:co', 'All');
+  const [fRaw, setFRaw] = usePersist('ivlt:filters', DEFAULT_FILTERS);
+  const [collapsed, setCollapsed] = usePersist('ivlt:collapsed', {});
+  const [pdfTotals, setPdfTotals] = useState({});
+  const f = {...DEFAULT_FILTERS, ...fRaw, co: coF};
+  const setF = v => { setCoF(v.co); setFRaw({...v, co: undefined}); };
 
   useEffect(() => {
     let dead = false;
@@ -337,12 +512,16 @@ function App() {
     const wolfeLive = d => {
       const appr = d && d.approvals_begin ? 'approvals begin ' + fmtShort(d.approvals_begin) : '';
       const label = d && d.applications_open ? 'Applications open' + (appr ? '; ' + appr : '') : (appr ? appr[0].toUpperCase() + appr.slice(1) : 'Listed now');
-      return {units: groupWolfe(arr(d)).map((u, i) => mapScraped(u, i, d, 'wolfe', {file: 'wolfe_live_units.json (ivrentlist.com)', appLabel: label,
+      const g = groupWolfe(arr(d));
+      return {deadline: d && d.approvals_begin ? {co: 'Wolfe & Associates', label: 'Lease approvals begin', iso: d.approvals_begin,
+          note: d.applications_open ? 'Applications are open now on ivrentlist.com' : ''} : null,
+        units: g.map((u, i) => { const r = mapScraped(u, i, d, 'wolfe', {file: 'wolfe_live_units.json (ivrentlist.com)', appLabel: label,
         status: u._n + ' open' + (u.vacate_date ? ', from ' + (u.vacate_date <= new Date().toISOString().slice(0, 10) ? 'now' : fmtShort(u.vacate_date)) : ''),
         note: 'Wolfe\'s live listings on ivrentlist.com; leased units drop off the list. Open units ' + u._units.map(x => '#' + x).join(', ')
-          + (u._max > u.price ? ', $' + u.price.toLocaleString() + ' to $' + u._max.toLocaleString() : '') + '.'})).filter(Boolean)};
+          + (u._max > u.price ? ', $' + u.price.toLocaleString() + ' to $' + u._max.toLocaleString() : '') + '.'});
+          return r && {...r, openN: u._n}; }).filter(Boolean)};
     };
-    const wolfePdf = d => ({units: groupWolfe(arr(d)).map((u, i) => mapScraped(u, i, d, 'wolfe', {verify: true,
+    const wolfePdf = d => ({fallback: true, units: groupWolfe(arr(d)).map((u, i) => mapScraped(u, i, d, 'wolfe', {verify: true,
       appLabel: 'Static portfolio / verify directly', status: 'Rates only (' + u._n + (u._n > 1 ? ' units' : ' unit') + '), verify directly',
       note: (d.season || '') + ' new-resident rates from Wolfe\'s portfolio PDF. Units ' + u._units.join(', ')
         + (u._max > u.price ? ', $' + u.price.toLocaleString() + ' to $' + u._max.toLocaleString() : '')
@@ -358,7 +537,7 @@ function App() {
     load('wave', ['./the_wave_units.json', d => {
       const age = daysOld(d && d.scraped_at, new Date()), when = d && d.scraped_at ? fmtShort(String(d.scraped_at).slice(0, 10)) : 'unknown date';
       const stale = age === null || age > 7;
-      return {units: arr(d).map((u, i) => mapScraped(u, i, d, 'wave', {file: 'the_wave_units.json (Apartments.com)', verify: stale,
+      return {stale, units: arr(d).map((u, i) => mapScraped(u, i, d, 'wave', {file: 'the_wave_units.json (Apartments.com)', verify: stale,
         appLabel: stale ? 'Snapshot from ' + when + ' / verify directly' : 'Rolling (checked ' + when + ')',
         status: (stale ? 'As of ' + when + ': ' : '') + (u.status || 'Available'),
         note: 'Floor plan from Apartments.com, captured ' + when + (d.fetched_via ? ' via ' + d.fetched_via : '') + '.'
@@ -368,45 +547,149 @@ function App() {
     return () => { dead = true; };
   }, []);
 
+  // Wolfe's rates PDF lists every unit, so it gives the "of N" in scarcity tags for the live feed.
+  useEffect(() => {
+    fetch('./wolfe_units.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
+      const t = {};
+      for (const u of (d && Array.isArray(d.units) ? d.units : [])) { const k = buildingOf(u.address) + ' | ' + u.category; t[k] = (t[k] || 0) + 1; }
+      setPdfTotals(t);
+    }).catch(() => {});
+  }, []);
+
   const props = SEED.flatMap(p => {
-    const f = p.live && feeds[p.live];
-    if (!f || f.state !== 'live') return [p];
-    if (p.placeholder) return f.units;
+    const fd = p.live && feeds[p.live];
+    if (!fd || fd.state !== 'live') return [p];
+    if (p.placeholder) return fd.units;
     // Sample row kept for its drop date: swap in the real Open Market date when we have one.
-    const row = f.om ? {...p, open: {m: f.om.m, d: f.om.d}, appLabel: 'Fixed Open Market (' + f.om.iso + ')',
+    const row = fd.om ? {...p, open: {m: fd.om.m, d: fd.om.d}, appLabel: 'Fixed Open Market (' + fd.om.iso + ')',
       note: "Open Market date is real (scraped from Meridian's How to Apply page). Price is still a sample estimate until 2027-28 units are listed."} : p;
-    return [row].concat(f.units);
-  }).concat(custom.map(p => ({...p, hist: normHist(p.hist)})))
-    // Taken listings sink to the bottom (stable sort keeps the original order otherwise).
-    .sort((a, b) => isTaken(a) - isTaken(b));
-  const feedLabel = (name, key) => { const f = feeds[key]; return name + ': ' + (!f ? 'loading' : f.state === 'live' ? (key === 'wolfe' && /wolfe_units/.test(f.file) ? 'rates PDF only' : f.units.length + ' live (' + f.units.filter(u => !isTaken(u)).length + ' available)') : 'default data'); };
-  const cos = [...new Set(props.map(p => p.co))];
-  const shown = coF === 'All' || !cos.includes(coF) ? props : props.filter(p => p.co === coF);
+    return [row].concat(fd.units);
+  }).concat(custom.map(p => ({...p, custom: true, hist: normHist(p.hist)})));
+
+  // Deadlines: fixed Open Market dates plus Wolfe's lease-approval start.
+  const deadlines = [];
+  for (const p of props) {
+    if (p.app !== 'fixed' || !p.open || isTaken(p) || deadlines.some(d => d.co === p.co)) continue;
+    deadlines.push({co: p.co, label: 'Open Market', date: nextOcc(p.open.m, p.open.d, now, 21), est: p.sample && !(feeds.meridian && feeds.meridian.om && p.live === 'meridian')});
+  }
+  const wd = feeds.wolfe && feeds.wolfe.deadline;
+  if (wd) { const q = parseISO(wd.iso); if (q) deadlines.push({co: wd.co, label: wd.label, note: wd.note, date: new Date(q.y, q.m - 1, q.d)}); }
+  deadlines.sort((a, b) => a.date - b.date);
+  const rolling = [...new Set(props.filter(p => !p.sample && !p.custom && !isTaken(p) && p.app !== 'fixed' && !p.verify).map(p => p.co))]
+    .filter(c => !deadlines.some(d => d.co === c));
+
+  // Scarcity: open units of the same floor plan in the same building.
+  const tally = {};
+  for (const p of props) {
+    if (p.sample || p.custom) continue;
+    const k = p.co + '|' + buildingOf(p.addr) + '|' + p.unit, t = tally[k] || (tally[k] = {total: 0, open: 0});
+    const n = p.openN || 1; t.total += n; if (!isTaken(p)) t.open += n;
+  }
+  const scarcity = p => {
+    if (p.sample || p.custom || isTaken(p) || p.verify) return null;
+    const t = tally[p.co + '|' + buildingOf(p.addr) + '|' + p.unit]; if (!t) return null;
+    const total = p.openN && feeds.wolfe && /live/.test(feeds.wolfe.file) ? Math.max(t.total, pdfTotals[buildingOf(p.addr) + ' | ' + p.unit] || 0) : t.total;
+    if (total < 3) return null;
+    if (t.open === 1) return 'last one';
+    return t.open <= Math.max(2, Math.floor(total / 3)) ? t.open + ' of ' + total + ' left' : null;
+  };
+
+  // Filters
+  const t = todayISO(now);
+  const availISO = p => p.leaseNow ? t : p.avail || null;
+  const groupOf = p => p.custom ? 'Your units' : p.co;
+  const keep = p => {
+    if (f.co !== 'All' && groupOf(p) !== f.co) return false;
+    if (f.hideTaken && isTaken(p)) return false;
+    const beds = p.type === 'bed' ? null : Number(p.beds);
+    const bedsGuess = Number((String(p.unit).match(/(\d)\s*(?:br|bed|bd|x)/i) || [])[1]);
+    const b = /studio/i.test(p.unit) ? 0 : beds !== null && !isNaN(beds) ? beds : bedsGuess;
+    if (f.beds !== 'any' && (f.beds === '4' ? !(b >= 4) : b !== Number(f.beds))) return false;
+    if (f.maxpp && perBedOf(p) > Number(f.maxpp)) return false;
+    if (f.fit && !(p.occ >= f.fit)) return false;
+    if (f.by !== 'any') { const a = availISO(p); if (!a || a > (f.by === 'now' ? t : f.by)) return false; }
+    return true;
+  };
+  const sorter = {
+    soon: (a, b) => (availISO(a) || '9999') < (availISO(b) || '9999') ? -1 : (availISO(a) || '9999') > (availISO(b) || '9999') ? 1 : 0,
+    pp: (a, b) => perBedOf(a) - perBedOf(b),
+    unit: (a, b) => perUnitOf(a) - perUnitOf(b),
+    change: (a, b) => Math.abs(pctOf(b.hist || []) || 0) - Math.abs(pctOf(a.hist || []) || 0),
+  }[f.sort] || (() => 0);
+  const shown = props.filter(keep);
+  const cos = [...new Set(props.map(p => p.custom ? 'Your units' : p.co))]
+    .sort((a, b) => (COMPANY_ORDER.indexOf(a) + 1 || 99) - (COMPANY_ORDER.indexOf(b) + 1 || 99));
+  const counts = {}; props.forEach(p => { counts[groupOf(p)] = (counts[groupOf(p)] || 0) + 1; });
+  const groups = cos.map(c => ({co: c, rows: shown.filter(p => groupOf(p) === c).sort((a, b) => (isTaken(a) - isTaken(b)) || sorter(a, b))})).filter(g => g.rows.length);
+  const flat = groups.flatMap(g => collapsed[g.co] ? [] : g.rows);
+
   const sel = props.find(p => p.id === selId);
   const add = p => { setCustom([...custom, p]); setSelId(p.id); setOpen(false); };
+  const remove = id => { setCustom(custom.filter(p => p.id !== id)); setSelId(null); };
+  const pick = c => { setF({...f, co: cos.includes(c) ? c : 'All'}); setCollapsed({...collapsed, [c]: false}); };
+
+  // Keyboard: j/k or arrows move through visible rows, Esc closes the panel.
+  useEffect(() => {
+    const onKey = e => {
+      if (open || /INPUT|SELECT|TEXTAREA/.test((e.target && e.target.tagName) || '')) return;
+      if (e.key === 'Escape') { setSelId(null); return; }
+      const dir = e.key === 'ArrowDown' || e.key === 'j' ? 1 : e.key === 'ArrowUp' || e.key === 'k' ? -1 : 0;
+      if (!dir || !flat.length) return;
+      e.preventDefault();
+      const i = flat.findIndex(p => p.id === selId), next = flat[Math.max(0, Math.min(flat.length - 1, i < 0 ? 0 : i + dir))];
+      setSelId(next.id);
+      const el = document.querySelector('[data-row="' + next.id + '"]'); if (el) el.scrollIntoView({block: 'nearest'});
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  const feedDot = key => {
+    const fd = feeds[key];
+    if (!fd) return ['bg-faint animate-pulse', 'loading'];
+    if (fd.state !== 'live') return ['bg-faint', 'sample data (feed missing)'];
+    if (fd.fallback || fd.stale) return ['bg-warn', fd.fallback ? 'rates PDF only, verify directly' : 'snapshot over a week old'];
+    return ['bg-go', fd.units.length + ' listings, ' + fd.units.filter(u => !isTaken(u)).length + ' open'];
+  };
+  // Leases being signed now start next fall: Sep-Dec look at next year, Jan-Aug at this year.
+  const season = now.getMonth() >= 8 ? now.getFullYear() + 1 : now.getFullYear();
   const time = now.toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
-  return html`<div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
-      <div><h1 className="text-2xl font-semibold tracking-tight">IV Lease Tracker</h1>
-        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / ${[['Embarcadero', 'embarcadero'], ['Meridian', 'meridian'], ['Wolfe', 'wolfe'], ['Koto', 'koto'], ['Breakpointe', 'breakpointe'], ['The Wave', 'wave']].map(([n, k]) => feedLabel(n, k)).join(' / ')}</p></div>
-      <button className=${btn + ' ' + on} onClick=${() => setOpen(true)}>Quick-add unit</button>
+
+  return html`<div className="min-h-screen">
+    <header className="border-b border-hair">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4 lg:px-6">
+        <div><h1 className="text-[15px] font-semibold tracking-tight text-fg">IV Lease Tracker</h1>
+          <p className="tnum text-xs text-dim">Isla Vista · ${season}–${String(season + 1).slice(2)} leasing · ${fmtD(now)}, ${time}</p></div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-dim">${FEEDS.map(([k, n]) => { const [c, tip] = feedDot(k);
+          return html`<a key=${k} href=${SOURCES[k]} target="_blank" rel="noopener" title=${n + ': ' + tip} className="inline-flex items-center gap-1.5 hover:text-fg"><span className=${cx('h-1.5 w-1.5 rounded-full', c)}></span>${n}</a>`; })}</div>
+        <button className="ml-auto h-8 rounded-md bg-fg px-3 text-sm font-medium text-canvas hover:bg-white" onClick=${() => setOpen(true)}>+ Quick-add</button>
+      </div>
     </header>
-    ${sel ? html`<${Banner} p=${sel} now=${now} />` : html`<p className="border-l-4 border-line bg-white px-4 py-3 text-sm text-ink/70">Select a property below to see your suggested action.</p>`}
-    <section><label className="text-sm inline-flex items-center gap-2 mb-2">Company<select className=${inp + ' w-auto'} value=${coF} onChange=${e => setCoF(e.target.value)}>
-      <option value="All">All companies (${props.length})</option>${cos.map(c => html`<option key=${c} value=${c}>${c} (${props.filter(p => p.co === c).length})</option>`)}</select></label>
-      <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
-      <thead><tr className="border-b border-ink"><th className=${th}>Company / address</th><th className=${th}>Price</th><th className=${th}>Pricing</th><th className=${th}>Application</th><th className=${th}>Max occ.</th></tr></thead>
-      <tbody>${shown.map(p => html`<tr key=${p.id} tabIndex="0" onClick=${() => setSelId(p.id)} onKeyDown=${e => { if (e.key === 'Enter') setSelId(p.id); }}
-        className=${'border-b border-line cursor-pointer hover:bg-white ' + (isTaken(p) ? 'text-ink/45 ' : '') + (p.id === selId ? 'bg-white shadow-[inset_3px_0_0_#1B4332]' : '')}>
-        <td className="py-2.5 pl-3 pr-4 text-sm"><span className="font-semibold">${p.co}</span>${p.sample ? html` <span className="font-mono text-[10px] uppercase tracking-wider border border-line px-1 text-ink/60">sample</span>` : ''}<br /><span className="text-ink/60">${p.addr} / ${p.unit}</span></td>
-        <td className=${td}>${$(p.price)}<span className="text-ink/60">/${p.type === 'bed' ? 'bed' : 'mo'}</span></td>
-        <td className="py-2 pr-4 text-sm">${p.type === 'bed' ? 'Per-bed' : 'Per-unit'}${p.util ? ', utilities incl.' : ''}</td>
-        <td className="py-2 pr-4 text-sm">${p.status || p.appLabel}</td>
-        <td className=${td}>${p.occ}</td></tr>`)}</tbody>
-    </table></div></section>
-    ${sel ? html`<${Detail} p=${sel} now=${now} />` : ''}
-    <${Calc} props=${shown.length ? shown : props} selId=${selId} setSelId=${setSelId} />
-    <p className="text-xs text-ink/60 border-t border-line pt-3">Rows marked sample are illustrative estimates shown only until real data loads. Everything else comes from the daily scrape, and price histories are recorded from it. Rows marked verify directly come from a static list or an old snapshot. Verify with each company before applying.</p>
+    <div className="sticky top-0 z-30 border-b border-hair bg-canvas/90 backdrop-blur">
+      <div className="mx-auto max-w-[1440px] px-4 lg:px-6">
+        <${DeadlineStrip} deadlines=${deadlines} rolling=${rolling} now=${now} onPick=${pick} />
+      </div>
+    </div>
+    <main className="mx-auto grid max-w-[1440px] gap-6 px-4 pb-16 lg:grid-cols-[minmax(0,1fr)_420px] lg:px-6">
+      <div className="min-w-0">
+        <${FilterBar} f=${f} setF=${setF} cos=${cos} counts=${counts} shownN=${shown.length} totalN=${props.length} season=${season} onReset=${() => setF(DEFAULT_FILTERS)} />
+        <div className="overflow-hidden rounded-lg border border-hair">
+          <div className=${cx(GRID, 'hidden border-b border-hair bg-panel px-3 py-2 text-[11px] uppercase tracking-wider text-faint lg:grid')}>
+            <span>Action</span><span>Address / floor plan</span><span>Price</span><span>Available</span><span>Trend</span><span className="text-right">Occ.</span></div>
+          ${groups.length ? groups.map(g => html`<${Group} key=${g.co} co=${g.co} rows=${g.rows} now=${now} selId=${selId} onSelect=${setSelId}
+              open=${!collapsed[g.co]} toggle=${() => setCollapsed({...collapsed, [g.co]: !collapsed[g.co]})} scarcity=${scarcity}
+              deadline=${deadlines.find(d => d.co === g.co && daysTo(d.date, now) >= 0)} />`)
+            : html`<div className="px-4 py-12 text-center text-sm text-dim">No listings match these filters. <button className="text-accent hover:underline" onClick=${() => setF(DEFAULT_FILTERS)}>Reset filters</button></div>`}
+        </div>
+        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-faint">Per-person prices divide per-unit rent by max occupancy (≈ means occupancy is guessed at 2 per bedroom). Rows tagged sample are estimates shown until real data loads; rows marked Verify directly come from a static list or an old snapshot. Data is scraped daily from each company's public listings. Confirm with the company before applying. Keys: ↑ ↓ or j k to move, Esc to close.</p>
+      </div>
+      <aside className=${cx('lg:block', sel ? 'fixed inset-0 z-40 overflow-y-auto bg-canvas p-4 lg:static lg:z-auto lg:overflow-visible lg:bg-transparent lg:p-0' : 'hidden')}>
+        <div className="lg:sticky lg:top-[92px] lg:max-h-[calc(100vh-108px)] lg:overflow-y-auto lg:rounded-lg lg:border lg:border-hair lg:bg-panel/40 lg:p-5 lg:mt-3 no-scrollbar">
+          ${sel ? html`<${Panel} p=${sel} now=${now} onClose=${() => setSelId(null)} onRemove=${remove} />`
+            : html`<div className="py-16 text-center"><div className="text-sm text-fg">Select a listing</div><p className="mx-auto mt-1 max-w-xs text-sm text-dim">See what to do next, the full price history and a roommate split for that unit.</p></div>`}
+        </div>
+      </aside>
+    </main>
     ${open ? html`<${AddForm} onAdd=${add} onClose=${() => setOpen(false)} companies=${[...new Set(props.map(p => p.co))]} />` : ''}
   </div>`;
 }
