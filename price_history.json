@@ -1,5 +1,33 @@
 {
   "units": {
+    "1000 El Embarcadero #E | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4350.0,
+        "status": "Available"
+      }
+    ],
+    "1000 El Embarcadero #H | 2BR/1.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4500.0,
+        "status": "Available"
+      }
+    ],
+    "1020 El Embarcadero, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3008.0,
+        "status": "Available"
+      }
+    ],
+    "6503 Seville, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2876.0,
+        "status": "Available"
+      }
+    ],
     "6504 Madrid, Unit A | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
       {
         "date": "2026-12-03",
@@ -192,6 +220,27 @@
         "status": "Available"
       }
     ],
+    "6507 Del Playa #2 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5100.0,
+        "status": "Available"
+      }
+    ],
+    "6507 Del Playa #4 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
+    "6507 Del Playa #5 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
     "6509 Madrid, Unit A | ONE-BEDROOM (UNFURNISHED APTS.) - TWO TENANTS MAX": [
       {
         "date": "2026-12-03",
@@ -312,6 +361,97 @@
         "status": "Available"
       }
     ],
+    "6510 El Greco #2 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4450.0,
+        "status": "Available"
+      }
+    ],
+    "6510 El Greco #3 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4500.0,
+        "status": "Available"
+      }
+    ],
+    "6510 Madrid #2 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4150.0,
+        "status": "Available"
+      }
+    ],
+    "6510 Madrid #4 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4200.0,
+        "status": "Available"
+      }
+    ],
+    "6510 Madrid #5 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4350.0,
+        "status": "Available"
+      }
+    ],
+    "6510 Madrid #8 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4350.0,
+        "status": "Available"
+      }
+    ],
+    "6511 Del Playa #2 | 5BR/2.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 9800.0,
+        "status": "Available"
+      }
+    ],
+    "6514 El Greco #4 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4500.0,
+        "status": "Available"
+      }
+    ],
+    "6514 Sabado Tarde #2 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4300.0,
+        "status": "Available"
+      }
+    ],
+    "6514 Sabado Tarde #3 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4300.0,
+        "status": "Available"
+      }
+    ],
+    "6515 El Nido #A | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4400.0,
+        "status": "Available"
+      }
+    ],
+    "6515 El Nido #B | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4400.0,
+        "status": "Available"
+      }
+    ],
+    "6517 El Nido #A | 4BR/3BA": [
+      {
+        "date": "2026-12-17",
+        "price": 8700.0,
+        "status": "Available"
+      }
+    ],
     "6518 Madrid, Unit 1 | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
       {
         "date": "2026-12-03",
@@ -405,6 +545,342 @@
       {
         "date": "2026-12-16",
         "price": 3988.0,
+        "status": "Available"
+      }
+    ],
+    "6519 Seville - One Bedroom/One Bathroom, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2876.0,
+        "status": "Available"
+      }
+    ],
+    "6523 Trigo #3 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6523 Trigo #4 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6523 Trigo #5 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2750.0,
+        "status": "Available"
+      }
+    ],
+    "6523 Trigo #6 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4600.0,
+        "status": "Available"
+      }
+    ],
+    "6523 Trigo #7 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2800.0,
+        "status": "Available"
+      }
+    ],
+    "6524 Del Playa #B | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5100.0,
+        "status": "Available"
+      }
+    ],
+    "6531 Del Playa #1 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 8700.0,
+        "status": "Available"
+      }
+    ],
+    "6531 Del Playa #2 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 8700.0,
+        "status": "Available"
+      }
+    ],
+    "6531 Del Playa #3 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 8700.0,
+        "status": "Available"
+      }
+    ],
+    "6531 Del Playa #5 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 8700.0,
+        "status": "Available"
+      }
+    ],
+    "6531 Del Playa #6 | Studio/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2750.0,
+        "status": "Available"
+      }
+    ],
+    "6532 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2876.0,
+        "status": "Available"
+      }
+    ],
+    "6545 Picasso #3 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4100.0,
+        "status": "Available"
+      }
+    ],
+    "6545 Picasso #4 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2550.0,
+        "status": "Available"
+      }
+    ],
+    "6545 Picasso #6 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4100.0,
+        "status": "Available"
+      }
+    ],
+    "6554 Sabado Tarde #1 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6554 Sabado Tarde #2 | 2BR/?BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6554 Sabado Tarde #3 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6554 Sabado Tarde #4 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6565 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3139.0,
+        "status": "Available"
+      }
+    ],
+    "6565 Sabado Tarde, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3269.0,
+        "status": "Available"
+      }
+    ],
+    "6568 Sabado Tarde - 2, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2745.0,
+        "status": "Available"
+      }
+    ],
+    "6572 Sabado Tarde #1 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4500.0,
+        "status": "Available"
+      }
+    ],
+    "6572 Sabado Tarde #2 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4350.0,
+        "status": "Available"
+      }
+    ],
+    "6572 Sabado Tarde #3 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4350.0,
+        "status": "Available"
+      }
+    ],
+    "6572 Sabado Tarde #5 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4500.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #1 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3695.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #10 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3900.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #11 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3950.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #12 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3900.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #2 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3650.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #3 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3600.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #4 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3600.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #5 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3650.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #6 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3695.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #7 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3900.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #8 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3950.0,
+        "status": "Available"
+      }
+    ],
+    "6575 Segovia #9 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3900.0,
+        "status": "Available"
+      }
+    ],
+    "6576 Cordoba #2 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "6576 Cordoba #3 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "6576 Cordoba #4 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2540.0,
+        "status": "Available"
+      }
+    ],
+    "6576 Cordoba #5 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "6576 Cordoba #6 | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4200.0,
+        "status": "Available"
+      }
+    ],
+    "6590 Cordoba #4 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3150.0,
+        "status": "Available"
+      }
+    ],
+    "6590 Cordoba #5 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3150.0,
+        "status": "Available"
+      }
+    ],
+    "6590 Cordoba #6 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3150.0,
+        "status": "Available"
+      }
+    ],
+    "6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2876.0,
         "status": "Available"
       }
     ],
@@ -516,6 +992,13 @@
         "status": "Available"
       }
     ],
+    "6597 Sabado Tarde - 2, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2745.0,
+        "status": "Available"
+      }
+    ],
     "6604 Sabado Tarde, Unit A | TWO-BEDROOM (UNFURNISHED APTS.) - FOUR TENANTS MAX": [
       {
         "date": "2026-12-03",
@@ -537,6 +1020,27 @@
       {
         "date": "2026-12-16",
         "price": 4668.0,
+        "status": "Available"
+      }
+    ],
+    "6606 Pasado #A | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4450.0,
+        "status": "Available"
+      }
+    ],
+    "6608 Del Playa UPSTAIRS | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5100.0,
+        "status": "Available"
+      }
+    ],
+    "6619 Sueno #A | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4600.0,
         "status": "Available"
       }
     ],
@@ -564,6 +1068,587 @@
         "status": "Available"
       }
     ],
+    "6639 Sabado Tarde #A | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
+    "6639 Sabado Tarde #B | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
+    "6643 Abrego Road #F6, Goleta | 2BR/1.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3800.0,
+        "status": "Available"
+      }
+    ],
+    "6643 Sabado Tarde #A | 3BR/1.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7250.0,
+        "status": "Available"
+      }
+    ],
+    "6643 Sabado Tarde #B | 3BR/1.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7000.0,
+        "status": "Available"
+      }
+    ],
+    "6644 Trigo | 2BR/1.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6645 Del Playa #1 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7400.0,
+        "status": "Available"
+      }
+    ],
+    "6645 Del Playa #10 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6900.0,
+        "status": "Available"
+      }
+    ],
+    "6645 Del Playa #3 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6800.0,
+        "status": "Available"
+      }
+    ],
+    "6645 Del Playa #4 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6800.0,
+        "status": "Available"
+      }
+    ],
+    "6645 Del Playa #9 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6700.0,
+        "status": "Available"
+      }
+    ],
+    "6646 Pasado | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4600.0,
+        "status": "Available"
+      }
+    ],
+    "6646 Trigo | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4850.0,
+        "status": "Available"
+      }
+    ],
+    "6648 Sabado Tarde #A | 3BR/3BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7900.0,
+        "status": "Available"
+      }
+    ],
+    "6651 Abrego #A Upstairs | 5BR/3BA": [
+      {
+        "date": "2026-12-17",
+        "price": 11600.0,
+        "status": "Available"
+      }
+    ],
+    "6652 Sueno #2 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
+    "6652 Sueno #4 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7400.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #10 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #11 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #12 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #14 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #15 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #16 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4195.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #17 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #18 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #19 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4400.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #2 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #20 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #21 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #22 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #23 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #24 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #25 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #26 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #27 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #28 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #29 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #3 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #30 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #31 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #32 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #33 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #34 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #35 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #36 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #37 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #38 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #39 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #4 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #40 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #41 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #43 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #44 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #45 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #46 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #47 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #48 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4450.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #49 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #5 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #50 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5080.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #6 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #7 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #8 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 El Colegio #9 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2980.0,
+        "status": "Available"
+      }
+    ],
+    "6657 Pasado #A | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2800.0,
+        "status": "Available"
+      }
+    ],
+    "6657 Pasado #B | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2850.0,
+        "status": "Available"
+      }
+    ],
+    "6663 Del Playa #1 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7600.0,
+        "status": "Available"
+      }
+    ],
+    "6663 Del Playa #3 | 4BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 10000.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #15 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4500.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #16 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4950.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #17 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #18 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2850.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #19 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #2 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2850.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #3 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #4 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2850.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #5 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "6667 Picasso #7 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "6668 Picasso #B | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4490.0,
+        "status": "Available"
+      }
+    ],
+    "6668 Picasso #E | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2450.0,
+        "status": "Available"
+      }
+    ],
+    "6668 Picasso #F | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2450.0,
+        "status": "Available"
+      }
+    ],
+    "6668 Picasso #H | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4490.0,
+        "status": "Available"
+      }
+    ],
+    "6668 Picasso #K | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
     "6669 Trigo | SEVEN-BEDROOM HOUSE (UNFURNISHED) - SEVEN TENANTS MAX": [
       {
         "date": "2026-12-03",
@@ -573,6 +1658,118 @@
       {
         "date": "2026-12-16",
         "price": 8925.0,
+        "status": "Available"
+      }
+    ],
+    "6670 Trigo #1 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4700.0,
+        "status": "Available"
+      }
+    ],
+    "6670 Trigo #4 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4700.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Breakpointe 1x1 A (1BR/1BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1575.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Breakpointe 1x1 B (1BR/1BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1825.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Breakpointe 2x2 (2BR/2BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1225.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Breakpointe 3x2 (3BR/2BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1175.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Breakpointe 4x3 (4BR/3BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1150.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Coronado 1x1 (1BR/1BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1575.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Coronado 1x1 B (1BR/1BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1625.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Coronado 2x2 (2BR/2BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1375.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Coronado 3x2 (3BR/2BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1225.0,
+        "status": "Available"
+      }
+    ],
+    "6672 Abrego Rd, Isla Vista | Studio (1BA)": [
+      {
+        "date": "2026-12-17",
+        "price": 1425.0,
+        "status": "Available"
+      }
+    ],
+    "6674 Trigo #1 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4700.0,
+        "status": "Available"
+      }
+    ],
+    "6674 Trigo #2 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6674 Trigo #3 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4700.0,
+        "status": "Available"
+      }
+    ],
+    "6674 Trigo #4 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4700.0,
         "status": "Available"
       }
     ],
@@ -587,6 +1784,377 @@
       {
         "date": "2026-12-17",
         "price": 1195.0,
+        "status": "Available"
+      }
+    ],
+    "6681 Berkshire Terrace #11, Goleta | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4800.0,
+        "status": "Available"
+      }
+    ],
+    "6685 Del Playa #2 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7600.0,
+        "status": "Available"
+      }
+    ],
+    "6685 Del Playa #3 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7600.0,
+        "status": "Available"
+      }
+    ],
+    "6685 Del Playa #4 | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7600.0,
+        "status": "Available"
+      }
+    ],
+    "6692 Trigo #A | 5BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 13800.0,
+        "status": "Available"
+      }
+    ],
+    "6692 Trigo #B | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3350.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #1 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #10 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #2 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4610.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #3 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4570.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #5 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2550.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #6 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2550.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #7 | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2450.0,
+        "status": "Available"
+      }
+    ],
+    "6694 Picasso #8 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4570.0,
+        "status": "Available"
+      }
+    ],
+    "6695 Sabado Tarde - A | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6695 Sabado Tarde - B | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4700.0,
+        "status": "Available"
+      }
+    ],
+    "6698 Sabado Tarde #A | 3BR/1.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6350.0,
+        "status": "Available"
+      }
+    ],
+    "6698 Sabado Tarde #B | 3BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6350.0,
+        "status": "Available"
+      }
+    ],
+    "6707 Trigo #A | 3BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6350.0,
+        "status": "Available"
+      }
+    ],
+    "6707 Trigo #B | 3BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6350.0,
+        "status": "Available"
+      }
+    ],
+    "6711 Sabado Tarde #A | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7250.0,
+        "status": "Available"
+      }
+    ],
+    "6741 Sabado Tarde #A | 3BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 6350.0,
+        "status": "Available"
+      }
+    ],
+    "6741 Sabado Tarde #B | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4450.0,
+        "status": "Available"
+      }
+    ],
+    "6745 Sabado Tarde #C | Studio/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2500.0,
+        "status": "Available"
+      }
+    ],
+    "6747 Del Playa - A | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 8700.0,
+        "status": "Available"
+      }
+    ],
+    "6747 Del Playa - B #B | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 8850.0,
+        "status": "Available"
+      }
+    ],
+    "6750 Sabado Tarde #A | 2BR/1.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6753 Trigo #A | 3BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
+    "6753 Trigo #B | 3BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
+    "6753 Trigo #C | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 3250.0,
+        "status": "Available"
+      }
+    ],
+    "6762 Sabado Tarde #A | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4850.0,
+        "status": "Available"
+      }
+    ],
+    "6763 Sueno #A | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7600.0,
+        "status": "Available"
+      }
+    ],
+    "6763 Sueno #B | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7600.0,
+        "status": "Available"
+      }
+    ],
+    "6763 Sueno #C | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5250.0,
+        "status": "Available"
+      }
+    ],
+    "6764 Sueno #B | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4550.0,
+        "status": "Available"
+      }
+    ],
+    "6764 Sueno #C | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4400.0,
+        "status": "Available"
+      }
+    ],
+    "6765 Sabado Tarde #A | 3BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 7300.0,
+        "status": "Available"
+      }
+    ],
+    "6765 Sabado Tarde #B | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 5250.0,
+        "status": "Available"
+      }
+    ],
+    "6767 Pasado #3 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4600.0,
+        "status": "Available"
+      }
+    ],
+    "6767 Pasado #4 | 2BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4650.0,
+        "status": "Available"
+      }
+    ],
+    "6770 Sueno #B | 2BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 4550.0,
+        "status": "Available"
+      }
+    ],
+    "6781 Sueno | 4BR/2BA": [
+      {
+        "date": "2026-12-17",
+        "price": 11200.0,
+        "status": "Available"
+      }
+    ],
+    "6855 Del Playa | 2BR/3.5BA": [
+      {
+        "date": "2026-12-17",
+        "price": 10200.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #C | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #D | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #F | Studio/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2250.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #I | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #J | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #L | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2300.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #M | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #N | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #Q | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2380.0,
+        "status": "Available"
+      }
+    ],
+    "776 Camino del Sur #T | 1BR/1BA": [
+      {
+        "date": "2026-12-17",
+        "price": 2350.0,
         "status": "Available"
       }
     ]
