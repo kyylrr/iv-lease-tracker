@@ -35,4 +35,7 @@ jobs:
         run: python tools/check_index.py index.html
 
       - name: Check data files are valid JSON
-        run: for f in *.json; do python -m json.tool "$f" > /dev/null || { echo "Bad JSON: $f"; exit 1; }; done
+        run: |
+          for f in *.json; do
+            python -m json.tool "$f" > /dev/null || { echo "Bad JSON: $f"; exit 1; }
+          done
