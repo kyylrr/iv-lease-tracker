@@ -8,6 +8,8 @@ from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
+from history import add_history_arg, history_path, write_history
+
 COMPANY = "Meridian Group"
 RENT_URL = "https://meridiangrouprem.com/iv-rent-list/"
 APPLY_URL = "https://meridiangrouprem.com/isla-vista-how-to-apply/"
@@ -95,10 +97,12 @@ def parse_max_occupancy(description):
 
 
 def parse_listing(table):
-    rows = table.find_all("tr")
+    # The live page never closes each listing's <table>, so later listings nest
+    # inside earlier ones. Only read rows whose nearest table is this one.
+    rows = [r for r in table.find_all("tr") if r.find_parent("table") is table]
     if not rows:
         return None
-    cells = rows[0].find_all("td")
+    cells = rows[0].find_all("td", recursive=False)
     if len(cells) < 9:
         return None
 
@@ -119,8 +123,8 @@ def parse_listing(table):
         if not label:
             continue
         key = label.get_text(strip=True).rstrip(":").lower()
-        label.extract()
-        fields[key] = row.get_text(" ", strip=True)
+        value = row.get_text(" ", strip=True)[len(label.get_text(" ", strip=True)):].strip()
+        fields.setdefault(key, value)
     description = fields.get("description", "")
 
     price = parse_money(cells[4].get_text(strip=True))
@@ -249,6 +253,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Scrape Meridian Group IV rentals")
     parser.add_argument("--fixture-dir", help="read saved HTML from this directory instead of the network")
     parser.add_argument("--output", default=OUTPUT_FILE)
+    add_history_arg(parser)
     args = parser.parse_args(argv)
 
     rent_html, apply_html = load_pages(args.fixture_dir)
@@ -262,6 +267,7 @@ def main(argv=None):
     changed = write_if_changed(payload, args.output)
     note = "" if changed else " (no changes, file untouched)"
     print(f"Success! Saved {len(payload['units'])} units to {args.output}{note}")
+    write_history(payload["units"], history_path(args))
     return 0
 
 

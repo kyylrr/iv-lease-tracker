@@ -59,3 +59,12 @@ def test_empty_exits_nonzero(tmp_path, monkeypatch):
     monkeypatch.setattr(sm, "load_pages", lambda d=None: ("<html></html>", None))
     assert sm.main(["--output", str(out)]) == 1
     assert out.read_text() == "keep"
+
+
+def test_unclosed_tables_keep_each_listing_separate():
+    # The live page never closes each listing's <table>, so listings nest.
+    units = sm.parse_rent_list(read("meridian_iv_rent_list_unclosed.html"))
+    assert [u["address"] for u in units] == ["6681 Berkshire Terrace #11, Goleta", "6643 Abrego Road #F6, Goleta"]
+    assert units[0]["lease_term"] == "1 Year"
+    assert units[0]["description"].startswith("MOVE IN SPECIAL")
+    assert units[0]["max_occupancy"] == 4 and units[0]["occupancy_guessed"] is False

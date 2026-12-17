@@ -9,6 +9,8 @@ from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
+from history import add_history_arg, history_path, write_history
+
 COMPANY = "Breakpointe / Coronado"
 BASE_URL = "https://breakpointeandcoronado.com"
 LIST_URL = BASE_URL + "/floorplans/"
@@ -333,6 +335,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Scrape Breakpointe / Coronado IV floor plans")
     parser.add_argument("--fixture-dir", help="read saved HTML from this directory instead of the network")
     parser.add_argument("--output", default=OUTPUT_FILE)
+    add_history_arg(parser)
     args = parser.parse_args(argv)
 
     list_html, details = load_pages(args.fixture_dir)
@@ -346,6 +349,7 @@ def main(argv=None):
     changed = write_if_changed(payload, args.output)
     note = "" if changed else " (no changes, file untouched)"
     print(f"Success! Saved {len(payload['units'])} units to {args.output}{note}")
+    write_history(payload["units"], history_path(args))
     return 0
 
 

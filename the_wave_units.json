@@ -1,0 +1,54 @@
+{
+  "company": "The Wave",
+  "source_url": "https://www.apartments.com/the-wave-goleta-ca/7ggy47x/",
+  "scraped_at": "2026-12-17T21:20:33+00:00",
+  "fetched_via": "browser (manual snapshot)",
+  "open_market_date": null,
+  "renewal_deadline": null,
+  "listed_rent_range": [
+    1195.0,
+    3595.0
+  ],
+  "units": [
+    {
+      "company": "The Wave",
+      "category": "1 bed + 1 bath Downstairs",
+      "address": "6679 Abrego Rd",
+      "price": 1195.0,
+      "is_per_bed": true,
+      "max_occupancy": 2,
+      "occupancy_guessed": true,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2026-12-17",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [],
+      "lease_term": null,
+      "description": "Starting at $1,195 / Person",
+      "sqft": 560,
+      "detail_url": "https://www.apartments.com/the-wave-goleta-ca/7ggy47x/"
+    },
+    {
+      "company": "The Wave",
+      "category": "1 bed + 1 bath Upstaris",
+      "address": "6679 Abrego Rd",
+      "price": 1195.0,
+      "is_per_bed": true,
+      "max_occupancy": 2,
+      "occupancy_guessed": true,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2026-12-17",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [],
+      "lease_term": null,
+      "description": "Starting at $1,195 / Person",
+      "sqft": 560,
+      "detail_url": "https://www.apartments.com/the-wave-goleta-ca/7ggy47x/"
+    }
+  ]
+}

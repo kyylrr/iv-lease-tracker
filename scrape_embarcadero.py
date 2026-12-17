@@ -5,9 +5,10 @@ from datetime import datetime, timezone
 import requests
 from bs4 import BeautifulSoup
 
+from history import HISTORY_FILE, update_history, write_history  # noqa: F401 (re-exported)
+
 URL = "https://www.embarcaderorentals.com/rentals.html"
 OUTPUT = "embarcadero_units.json"
-HISTORY_FILE = "price_history.json"
 
 NUMBER_WORDS = {w: i for i, w in enumerate(
     "one two three four five six seven eight nine ten eleven twelve".split(), 1)}
@@ -111,42 +112,6 @@ def parse_listings(html):
                     "status": status,
                 })
     return listings
-
-
-def update_history(units, history, today):
-    """Append change-only entries to history["units"]; same-day entries are replaced."""
-    hist = history.setdefault("units", {})
-    for u in units:
-        key = f"{u['address']} | {u['category']}"
-        entry = {"date": today, "price": u["price"], "status": u["status"]}
-        entries = hist.setdefault(key, [])
-        last = entries[-1] if entries else None
-        if last and last.get("price") == entry["price"] and last.get("status") == entry["status"]:
-            continue
-        if last and last.get("date") == today:
-            entries[-1] = entry
-            # A same-day change back to the previous value is not a change.
-            prev = entries[-2] if len(entries) > 1 else None
-            if prev and prev.get("price") == entry["price"] and prev.get("status") == entry["status"]:
-                entries.pop()
-        else:
-            entries.append(entry)
-    return history
-
-
-def write_history(units, path=HISTORY_FILE):
-    try:
-        with open(path, encoding="utf-8") as f:
-            history = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        history = {}
-    if not isinstance(history, dict):
-        history = {}
-    update_history(units, history, datetime.now(timezone.utc).strftime("%Y-%m-%d"))
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(history, f, indent=2, sort_keys=True)
-        f.write("\n")
-    print(f"Updated {path} ({len(history['units'])} tracked units)")
 
 
 if __name__ == "__main__":

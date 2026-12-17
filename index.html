@@ -40,15 +40,16 @@ const isTaken = p => /\b(rented|leased|taken|unavailable|not available)\b/i.test
 // Illustrative market data. Verify every number with the listing company.
 // sample:true rows are hand-typed guesses. live:'x' rows are replaced by units from x_units.json
 // when it loads; Meridian's sample row stays but takes its real Open Market date from it.
-// The Wave has no scraper: its only listing (RentCafe) blocks automated requests.
+// The Wave: the_wave_units.json comes from Apartments.com, which often blocks the daily
+// scraper, so the page shows how old that snapshot is.
 const SEED = [
  {id:1, sample:true, placeholder:true, live:'koto', co:'The Koto Group', addr:'6515 Trigo Rd', unit:'1BR/1BA', type:'unit', price:3000, beds:1, sqft:1000, occ:3, util:false,
   app:'rolling', appLabel:'Rolling (open now)', leaseM:7, leaseLabel:'July 1', hist:[], note:'Large 1BR; up to 3 occupants lets you split about $1,000 per person.'},
  {id:2, sample:true, placeholder:true, live:'wolfe', co:'Wolfe & Associates', addr:'El Greco Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
-  app:'fixed', appLabel:'Fixed Open Market', open:{m:12,d:15}, leaseM:9, leaseLabel:'September', hist:[], note:'Mid-December drop; units go within days.'},
+  app:'fixed', appLabel:'Fixed Open Market', open:{m:12,d:15}, leaseM:9, leaseLabel:'September', hist:[], note:'Placeholder; replaced by live listings from ivrentlist.com (or the yearly rates PDF) when they load.'},
  {id:3, sample:true, live:'meridian', co:'Meridian Group', addr:'6643 Abrego Rd', unit:'2BR/2BA', type:'unit', price:3800, beds:2, sqft:null, occ:4, util:false,
   app:'fixed', appLabel:'Fixed Open Market', open:{m:1,d:5}, leaseM:9, leaseLabel:'Summer / Sept', hist:[], note:'Sample estimate. The real rent list includes water and trash (some units also cable and internet), not all utilities.'},
- {id:4, sample:true, co:'The Wave', addr:'6679 Abrego Rd', unit:'4BR (per-bed)', type:'bed', price:1200, beds:4, sqft:null, occ:4, util:false,
+ {id:4, sample:true, placeholder:true, live:'wave', co:'The Wave', addr:'6679 Abrego Rd', unit:'4BR (per-bed)', type:'bed', price:1200, beds:4, sqft:null, occ:4, util:false,
   app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[], note:'Individual per-bed leases; roommates may be assigned.'},
  {id:5, sample:true, placeholder:true, live:'breakpointe', co:'Breakpointe / Coronado', addr:'Coronado / Breakpointe', unit:'4BR (per-bed)', type:'bed', price:1175, beds:4, sqft:null, occ:4, util:false,
   app:'rolling', appLabel:'Rolling', leaseM:9, leaseLabel:'Sept (per-bed)', hist:[], note:'Per-bed pricing; confirm fees and utilities.'},
@@ -83,7 +84,7 @@ function mapMeridian(u, i, om) {
     type:u.is_per_bed ? 'bed' : 'unit', price, beds:Number(u.beds) || 1, sqft:null, occ, occGuess:!!u.occupancy_guessed, util:false,
     app:drop ? 'fixed' : 'rolling', open:drop ? {m: om.m, d: om.d} : undefined,
     appLabel:drop ? 'Fixed Open Market' : 'Available now', status:st === 'Available' ? (drop ? 'Open Market' : 'Available now') : st,
-    leaseM:vm, leaseLabel:iso ? 'Available ' + iso : 'Now', hist:[],
+    leaseM:vm, leaseLabel:iso ? 'Available ' + iso : 'Now', hist:[], key:(u.address || '') + ' | ' + (u.category || ''),
     note:'Live unit from meridian_units.json.' + (util.length ? ' Included: ' + util.join(', ') + '.' : '')
       + (u.occupancy_guessed ? ' Max occupancy ' + occ + ' is a guess (2 per bedroom); the listing does not say.' : '')
       + (u.description ? ' Listing: ' + String(u.description).slice(0, 240) : '')};
@@ -99,26 +100,30 @@ function mapScraped(u, i, d, prefix, extra) {
   const bed = !!u.is_per_bed;
   return {id:prefix + '-' + i, co:u.company || d.company, addr:u.address, unit:u.category || (u.beds + 'BR'),
     type:bed ? 'bed' : 'unit', price, beds:bed ? occ : (Number(u.beds) || 1), sqft:u.sqft || null, occ, occGuess:!!u.occupancy_guessed, util:false,
-    app:'rolling', appLabel:extra.appLabel || 'Rolling', status:extra.status || u.status || 'Available',
-    leaseM:iso ? Number(iso.slice(5, 7)) : 9, leaseLabel:u.lease_term || (iso ? 'Available ' + iso : 'Sept'), hist:[],
-    key:(u.address || '') + ' | ' + (u.category || ''), url:u.detail_url || d.source_url,
-    note:'Live data from ' + prefix + '_units.json.' + (extra.note ? ' ' + extra.note : '')
+    app:'rolling', verify:!!extra.verify, appLabel:extra.appLabel || 'Rolling', status:extra.status || u.status || 'Available',
+    leaseM:iso ? Number(iso.slice(5, 7)) : 9, leaseNow:!!iso && iso <= new Date().toISOString().slice(0, 10),
+    leaseLabel:u.lease_term || (iso ? (iso <= new Date().toISOString().slice(0, 10) ? 'Available now' : 'Available ' + iso) : 'Sept'), hist:[],
+    key:u._key || ((u.address || '') + ' | ' + (u.category || '')), url:u.detail_url || d.source_url,
+    note:'Live data from ' + (extra.file || prefix + '_units.json') + '.' + (extra.note ? ' ' + extra.note : '')
       + (util.length ? ' Included: ' + util.join(', ') + '.' : '')
       + (u.occupancy_guessed ? ' Max occupancy ' + occ + ' is a guess (2 per bedroom); the listing does not say.' : '')
       + (u.description ? ' ' + String(u.description).slice(0, 240) : '')};
 }
-// Wolfe's rates PDF lists every unit (300+), so show one row per building and floor plan at its lowest rent.
+// Wolfe lists hundreds of units, so show one row per building and floor plan at its lowest rent.
+// _key points at the cheapest unit so its price history still lines up.
 function groupWolfe(units) {
-  const g = new Map();
+  const g = new Map(), hk = u => (u.address || '') + ' | ' + (u.category || '');
   for (const u of units) {
     const k = String(u.address || '').split(' #')[0] + ' | ' + u.category;
     const cur = g.get(k);
-    if (!cur) g.set(k, {...u, address: String(u.address || '').split(' #')[0], _n: 1, _max: u.price, _units: [String(u.address).split(' #')[1]]});
+    if (!cur) g.set(k, {...u, address: String(u.address || '').split(' #')[0], _key: hk(u), _n: 1, _max: u.price, _units: [String(u.address).split(' #')[1]]});
     else { cur._n++; cur._max = Math.max(cur._max, u.price); cur._units.push(String(u.address).split(' #')[1]);
-      if (u.price < cur.price) Object.assign(cur, {price: u.price, max_occupancy: u.max_occupancy}); }
+      if (u.price < cur.price) Object.assign(cur, {price: u.price, max_occupancy: u.max_occupancy, occupancy_guessed: u.occupancy_guessed,
+        vacate_date: u.vacate_date, detail_url: u.detail_url, _key: hk(u)}); }
   }
   return [...g.values()];
 }
+const daysOld = (iso, now) => { const t = Date.parse(iso); return isNaN(t) ? null : Math.floor((now - t) / 864e5); };
 
 const parseISO = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? {iso: m[0], y: +m[1], m: +m[2], d: +m[3]} : null; };
 
@@ -140,7 +145,9 @@ function advise(p, now) {
   const trap = p.type === 'bed'
     ? 'Per-bed trap: ' + $(p.price) + ' per bed x ' + p.beds + ' = ' + $(p.price * p.beds) + ' for the whole unit, and you may be matched with strangers. Confirm which bills, fees and parking are extra.'
     : 'Per-unit trap: ' + $(p.price) + ' is for the whole unit (' + $(p.price / p.occ) + ' per person at the max occupancy of ' + p.occ + '). Leases are usually joint and several, so if one roommate leaves you can owe their share.' + (p.util ? ' Utilities are included, so compare against cheaper units plus bills.' : '');
-  if (p.app !== 'fixed') return {label:'Apply now', title:'Tour and apply immediately', body:'Applications are rolling (' + p.appLabel + '). Do not wait for a drop date: tour this week, have IDs and income proof ready, and submit once your roommate group is locked. Lease start: ' + p.leaseLabel + ' (' + fmtD(lease) + ').', trap};
+  if (p.verify) return {label:'Verify directly', title:'Rates only: availability is not published here',
+    body:p.co + '\'s yearly rates list shows prices for every unit but not which ones are open or when applications start. Call or check ' + p.co + ' directly before planning around this unit.', trap};
+  if (p.app !== 'fixed') return {label:'Apply now', title:'Tour and apply immediately', body:'Applications are rolling (' + p.appLabel + '). Do not wait for a drop date: tour this week, have IDs and income proof ready, and submit once your roommate group is locked. Lease start: ' + p.leaseLabel + (p.leaseNow ? '' : ' (' + fmtD(lease) + ')') + '.', trap};
   const dt = nextOcc(p.open.m, p.open.d, now, 21), d = daysTo(dt, now);
   if (d < 0) return {label:'Move now', title:'The drop was ' + (-d) + ' day(s) ago', body:'Open Market started around ' + fmtD(dt) + '. Check remaining availability today and submit everything at once.', trap};
   if (d === 0) return {label:'Move now', title:'Drop day is today', body:'Be online at release time with every roommate application and guarantor document completed.', trap};
@@ -185,7 +192,7 @@ function Detail({ p, now }) {
       ${row('Application', p.appLabel)}
       ${p.status ? row('Status', p.status) : ''}
       ${row(drop ? 'Open Market date' : 'Applications', drop ? fmtD(drop) + ' (' + daysTo(drop, now) + ' days)' : 'Open now')}
-      ${row('Lease start window', p.leaseLabel + ' / ' + fmtD(nextOcc(p.leaseM, 1, now, 0)))}
+      ${row('Lease start window', p.leaseNow ? p.leaseLabel : p.leaseLabel + ' / ' + fmtD(nextOcc(p.leaseM, 1, now, 0)))}
       ${row('Pricing', $(p.price) + (p.type === 'bed' ? ' per bed' : ' per unit') + ' /mo')}
       ${row('Per person at max occupancy', $(p.type === 'bed' ? p.price : p.price / p.occ))}
       ${row('Max occupancy', p.occ + ' people (' + p.unit + ')')}
@@ -304,32 +311,60 @@ function App() {
     let dead = false;
     const histP = fetch('./price_history.json', {cache: 'no-store'})
       .then(r => r.ok ? r.json() : null).then(j => j && j.units && typeof j.units === 'object' ? j.units : {}).catch(() => ({}));
-    const load = async (key, file, toUnits) => {
-      try {
-        const res = await fetch(file, {cache: 'no-store'});
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const r = toUnits(await res.json(), await histP);
-        if (!r.units.length) throw new Error('no valid units');
-        if (!dead) setFeeds(f => ({...f, [key]: {state: 'live', ...r}}));
-      } catch (e) { if (!dead) setFeeds(f => ({...f, [key]: {state: 'default'}})); }
+    // sources: [[file, toUnits], ...] tried in order; the first file that yields units wins.
+    const load = async (key, ...sources) => {
+      const hu = await histP;
+      for (const [file, toUnits] of sources) {
+        try {
+          const res = await fetch(file, {cache: 'no-store'});
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const r = toUnits(await res.json(), hu);
+          if (!r.units.length) throw new Error('no valid units');
+          r.units = r.units.map(u => u.key && !(u.hist || []).length ? {...u, hist: normHist(hu[u.key])} : u);
+          if (!dead) setFeeds(f => ({...f, [key]: {state: 'live', file, ...r}}));
+          return;
+        } catch (e) { /* try the next source */ }
+      }
+      if (!dead) setFeeds(f => ({...f, [key]: {state: 'default'}}));
     };
-    load('embarcadero', './embarcadero_units.json', (d, hu) => ({units: (Array.isArray(d) ? d : []).map(mapUnit).filter(Boolean).map(u => ({...u, hist: normHist(hu[u.key])}))}));
-    load('meridian', './meridian_units.json', d => {
+    load('embarcadero', ['./embarcadero_units.json', (d, hu) => ({units: (Array.isArray(d) ? d : []).map(mapUnit).filter(Boolean).map(u => ({...u, hist: normHist(hu[u.key])}))})]);
+    load('meridian', ['./meridian_units.json', d => {
       const om = parseISO(d && d.open_market_date);
       return {om, units: (d && Array.isArray(d.units) ? d.units : []).map((u, i) => mapMeridian(u, i, om)).filter(Boolean)};
-    });
+    }]);
     const arr = d => d && Array.isArray(d.units) ? d.units : [];
-    load('wolfe', './wolfe_units.json', d => ({units: groupWolfe(arr(d)).map((u, i) => mapScraped(u, i, d, 'wolfe', {
-      appLabel: (d.season || '') + ' rates posted, no Open Market date published', status: 'Rates posted (' + u._n + (u._n > 1 ? ' units' : ' unit') + ')',
+    const fmtShort = iso => { const q = parseISO(iso); return q ? MONTHS[q.m - 1] + ' ' + q.d + ', ' + q.y : iso; };
+    const wolfeLive = d => {
+      const appr = d && d.approvals_begin ? 'approvals begin ' + fmtShort(d.approvals_begin) : '';
+      const label = d && d.applications_open ? 'Applications open' + (appr ? '; ' + appr : '') : (appr ? appr[0].toUpperCase() + appr.slice(1) : 'Listed now');
+      return {units: groupWolfe(arr(d)).map((u, i) => mapScraped(u, i, d, 'wolfe', {file: 'wolfe_live_units.json (ivrentlist.com)', appLabel: label,
+        status: u._n + ' open' + (u.vacate_date ? ', from ' + (u.vacate_date <= new Date().toISOString().slice(0, 10) ? 'now' : fmtShort(u.vacate_date)) : ''),
+        note: 'Wolfe\'s live listings on ivrentlist.com; leased units drop off the list. Open units ' + u._units.map(x => '#' + x).join(', ')
+          + (u._max > u.price ? ', $' + u.price.toLocaleString() + ' to $' + u._max.toLocaleString() : '') + '.'})).filter(Boolean)};
+    };
+    const wolfePdf = d => ({units: groupWolfe(arr(d)).map((u, i) => mapScraped(u, i, d, 'wolfe', {verify: true,
+      appLabel: 'Static portfolio / verify directly', status: 'Rates only (' + u._n + (u._n > 1 ? ' units' : ' unit') + '), verify directly',
       note: (d.season || '') + ' new-resident rates from Wolfe\'s portfolio PDF. Units ' + u._units.join(', ')
         + (u._max > u.price ? ', $' + u.price.toLocaleString() + ' to $' + u._max.toLocaleString() : '')
-        + '. The PDF does not show availability, and Wolfe publishes no Open Market date.'
-        + (u.parking_text ? ' Parking: ' + u.parking_text + '/mo.' : '')})).filter(Boolean)}));
-    load('koto', './koto_units.json', d => ({units: arr(d).map((u, i) => mapScraped(u, i, d, 'koto', {
-      appLabel: 'listed now'})).filter(Boolean)}));
-    load('breakpointe', './breakpointe_units.json', d => ({units: arr(d).map((u, i) => mapScraped(u, i, d, 'breakpointe', {
+        + '. The PDF does not show availability or application dates; confirm with Wolfe before planning around it.'
+        + (u.parking_text ? ' Parking: ' + u.parking_text + '/mo.' : '')})).filter(Boolean)});
+    load('wolfe', ['./wolfe_live_units.json', wolfeLive], ['./wolfe_units.json', wolfePdf]);
+    load('koto', ['./koto_units.json', d => ({units: arr(d).map((u, i) => mapScraped(u, i, d, 'koto', {
+      appLabel: 'listed now'})).filter(Boolean)})]);
+    load('breakpointe', ['./breakpointe_units.json', d => ({units: arr(d).map((u, i) => mapScraped(u, i, d, 'breakpointe', {
       appLabel: (u.lease_term || 'next year') + ' leases listed now',
-      note: u.private_room_price ? 'Shared-room price per person; a private room is $' + Number(u.private_room_price).toLocaleString() + '.' : ''})).filter(Boolean)}));
+      note: u.private_room_price ? 'Shared-room price per person; a private room is $' + Number(u.private_room_price).toLocaleString() + '.' : ''})).filter(Boolean)})]);
+    // The Wave: Apartments.com snapshot. Flag it when the daily scrape has not refreshed it for a week.
+    load('wave', ['./the_wave_units.json', d => {
+      const age = daysOld(d && d.scraped_at, new Date()), when = d && d.scraped_at ? fmtShort(String(d.scraped_at).slice(0, 10)) : 'unknown date';
+      const stale = age === null || age > 7;
+      return {units: arr(d).map((u, i) => mapScraped(u, i, d, 'wave', {file: 'the_wave_units.json (Apartments.com)', verify: stale,
+        appLabel: stale ? 'Snapshot from ' + when + ' / verify directly' : 'Rolling (checked ' + when + ')',
+        status: (stale ? 'As of ' + when + ': ' : '') + (u.status || 'Available'),
+        note: 'Floor plan from Apartments.com, captured ' + when + (d.fetched_via ? ' via ' + d.fetched_via : '') + '.'
+          + (stale ? ' Apartments.com often blocks the daily scraper, so this may be out of date.' : '')
+          + ' Rent is per person; utilities are billed separately.'})).filter(Boolean)};
+    }]);
     return () => { dead = true; };
   }, []);
 
@@ -344,7 +379,7 @@ function App() {
   }).concat(custom.map(p => ({...p, hist: normHist(p.hist)})))
     // Taken listings sink to the bottom (stable sort keeps the original order otherwise).
     .sort((a, b) => isTaken(a) - isTaken(b));
-  const feedLabel = (name, key) => { const f = feeds[key]; return name + ': ' + (!f ? 'loading' : f.state === 'live' ? f.units.length + ' live (' + f.units.filter(u => !isTaken(u)).length + ' available)' : 'default data'); };
+  const feedLabel = (name, key) => { const f = feeds[key]; return name + ': ' + (!f ? 'loading' : f.state === 'live' ? (key === 'wolfe' && /wolfe_units/.test(f.file) ? 'rates PDF only' : f.units.length + ' live (' + f.units.filter(u => !isTaken(u)).length + ' available)') : 'default data'); };
   const cos = [...new Set(props.map(p => p.co))];
   const shown = coF === 'All' || !cos.includes(coF) ? props : props.filter(p => p.co === coF);
   const sel = props.find(p => p.id === selId);
@@ -353,7 +388,7 @@ function App() {
   return html`<div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
     <header className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
       <div><h1 className="text-2xl font-semibold tracking-tight">IV Lease Tracker</h1>
-        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / ${[['Embarcadero', 'embarcadero'], ['Meridian', 'meridian'], ['Wolfe', 'wolfe'], ['Koto', 'koto'], ['Breakpointe', 'breakpointe']].map(([n, k]) => feedLabel(n, k)).join(' / ')}</p></div>
+        <p className="font-mono text-xs text-ink/70 mt-1">Isla Vista / ${fmtD(now)} ${time} / ${[['Embarcadero', 'embarcadero'], ['Meridian', 'meridian'], ['Wolfe', 'wolfe'], ['Koto', 'koto'], ['Breakpointe', 'breakpointe'], ['The Wave', 'wave']].map(([n, k]) => feedLabel(n, k)).join(' / ')}</p></div>
       <button className=${btn + ' ' + on} onClick=${() => setOpen(true)}>Quick-add unit</button>
     </header>
     ${sel ? html`<${Banner} p=${sel} now=${now} />` : html`<p className="border-l-4 border-line bg-white px-4 py-3 text-sm text-ink/70">Select a property below to see your suggested action.</p>`}
@@ -371,7 +406,7 @@ function App() {
     </table></div></section>
     ${sel ? html`<${Detail} p=${sel} now=${now} />` : ''}
     <${Calc} props=${shown.length ? shown : props} selId=${selId} setSelId=${setSelId} />
-    <p className="text-xs text-ink/60 border-t border-line pt-3">Rows marked sample are illustrative estimates (The Wave has no scrapable source). Everything else comes from the daily scrape, and price histories are recorded from it. Verify with each company before applying.</p>
+    <p className="text-xs text-ink/60 border-t border-line pt-3">Rows marked sample are illustrative estimates shown only until real data loads. Everything else comes from the daily scrape, and price histories are recorded from it. Rows marked verify directly come from a static list or an old snapshot. Verify with each company before applying.</p>
     ${open ? html`<${AddForm} onAdd=${add} onClose=${() => setOpen(false)} companies=${[...new Set(props.map(p => p.co))]} />` : ''}
   </div>`;
 }
