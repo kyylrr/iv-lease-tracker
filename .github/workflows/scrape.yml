@@ -38,6 +38,10 @@ jobs:
         continue-on-error: true
         run: python scrape_wolfe.py
 
+      - name: Run Wolfe live availability scraper (ivrentlist.com)
+        continue-on-error: true
+        run: python scrape_wolfe_live.py
+
       - name: Run Koto scraper
         continue-on-error: true
         run: python scrape_koto.py
@@ -46,9 +50,15 @@ jobs:
         continue-on-error: true
         run: python scrape_breakpointe.py
 
+      # Apartments.com usually blocks datacenter IPs. On a block this exits 1 and the
+      # last good snapshot in the_wave_units.json stays live (the page shows its age).
+      - name: Run The Wave scraper (Apartments.com)
+        continue-on-error: true
+        run: python scrape_the_wave.py
+
       - name: Commit and push updated JSON
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add embarcadero_units.json meridian_units.json wolfe_units.json koto_units.json breakpointe_units.json price_history.json
+          git add embarcadero_units.json meridian_units.json wolfe_units.json wolfe_live_units.json koto_units.json breakpointe_units.json the_wave_units.json price_history.json
           git diff --staged --quiet || (git commit -m "Auto-update listings" && git push)

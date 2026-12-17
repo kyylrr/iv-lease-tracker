@@ -575,6 +575,20 @@
         "price": 8925.0,
         "status": "Available"
       }
+    ],
+    "6679 Abrego Rd | 1 bed + 1 bath Downstairs": [
+      {
+        "date": "2026-12-17",
+        "price": 1195.0,
+        "status": "Available"
+      }
+    ],
+    "6679 Abrego Rd | 1 bed + 1 bath Upstaris": [
+      {
+        "date": "2026-12-17",
+        "price": 1195.0,
+        "status": "Available"
+      }
     ]
   }
 }

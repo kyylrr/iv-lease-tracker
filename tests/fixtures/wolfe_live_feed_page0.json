@@ -1,0 +1,196 @@
+{
+ "_note": "Trimmed page 0 of ivrentlist.com appfolio-listings query-data, captured 2026-12-17 (photos and most fields dropped). The last 6 rows model edge cases seen in the live feed.",
+ "page": {
+  "pageSize": 100,
+  "pageNumber": 0,
+  "totalPages": 3,
+  "totalItems": 226
+ },
+ "values": [
+  {
+   "data": {
+    "full_address": "6670 Trigo Road, #01, Goleta, CA 93117",
+    "address_address1": "6670 Trigo Road",
+    "address_address2": "#01",
+    "address_city": "Goleta",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "square_feet": null,
+    "market_rent": 4700,
+    "rent_range": [
+     4700,
+     4700
+    ],
+    "available": true,
+    "available_date": "2027-06-23",
+    "by_the_bed": false,
+    "deposit": 4700,
+    "application_fee": 0,
+    "advertised_lease_term": null,
+    "marketing_title": "Big Living Room, Room for Roommates & Two Parking Spaces!",
+    "rental_application_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=2701ba58-e710-48d5-a021-c736cda366be&source=Website",
+    "listable_uid": "2701ba58-e710-48d5-a021-c736cda366be",
+    "updated_at": "2026-12-16T07:13:18.000Z",
+    "utilities": "Water, Trash",
+    "address_postal_code": "93117",
+    "property_type": "Multi-Family"
+   }
+  },
+  {
+   "data": {
+    "full_address": "6674 Trigo Road, #02, Goleta, CA 93117",
+    "address_address1": "6674 Trigo Road",
+    "address_address2": "#02",
+    "address_city": "Goleta",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "square_feet": null,
+    "market_rent": 4650,
+    "rent_range": [
+     4650,
+     4650
+    ],
+    "available": true,
+    "available_date": "2027-06-23",
+    "by_the_bed": false,
+    "deposit": 4650,
+    "application_fee": 0,
+    "advertised_lease_term": null,
+    "marketing_title": "Downstairs Living, Room for Roommates & a Large Living Room!",
+    "rental_application_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=94c824e7-09a8-437e-b6fc-278833e06c46&source=Website",
+    "listable_uid": "94c824e7-09a8-437e-b6fc-278833e06c46",
+    "updated_at": "2026-12-16T07:13:19.000Z",
+    "utilities": "Water, Trash",
+    "address_postal_code": "93117",
+    "property_type": "Multi-Family"
+   }
+  },
+  {
+   "data": {
+    "full_address": "1368 Danielson Road, Santa Barbara, CA 93108",
+    "address_address1": "1368 Danielson Road",
+    "address_address2": null,
+    "address_city": "Santa Barbara",
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "square_feet": null,
+    "market_rent": 3900,
+    "rent_range": [
+     3900,
+     3900
+    ],
+    "available": true,
+    "available_date": "2027-01-15",
+    "by_the_bed": false,
+    "deposit": 3900,
+    "application_fee": 0,
+    "advertised_lease_term": null,
+    "marketing_title": "Montecito Duplex Near Butterfly Beach with Private Yard & Single-Car Garage",
+    "listable_uid": "377bd6d5-8eed-43ff-904c-1915030fbac8",
+    "updated_at": "2026-12-08T00:29:03.000Z",
+    "utilities": "Water Trash Common Landscaping",
+    "address_postal_code": "93108",
+    "property_type": "Multi-Family"
+   }
+  },
+  {
+   "data": {
+    "full_address": "6667 Picasso Road, #02, Goleta, CA 93117",
+    "address_address1": "6667 Picasso Road",
+    "address_address2": "#02",
+    "address_postal_code": "93117",
+    "property_type": "Multi-Family",
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "market_rent": 2850,
+    "available": true,
+    "available_date": "2027-09-20",
+    "by_the_bed": false,
+    "deposit": 2850,
+    "marketing_title": "Upstairs 1BR",
+    "listable_uid": "1b58d373-3bf9-484e-8362-c41b23e7c039",
+    "rental_application_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=1b58d373-3bf9-484e-8362-c41b23e7c039&source=Website",
+    "utilities": "Water, Trash"
+   }
+  },
+  {
+   "data": {
+    "full_address": "6657 El Colegio Road , #48, Isla Vista, CA 93117",
+    "address_address1": "6657 El Colegio Road ",
+    "address_address2": "#48",
+    "address_postal_code": "93117",
+    "property_type": "Multi-Family",
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "market_rent": 4450,
+    "available": true,
+    "available_date": "2026-12-11",
+    "by_the_bed": false,
+    "deposit": 4450,
+    "marketing_title": "Available now",
+    "listable_uid": "aaaaaaaa-0000-0000-0000-000000000048"
+   }
+  },
+  {
+   "data": {
+    "full_address": "755 Embarcadero del Norte - 48, 48 - Application Unit, Goleta, CA 93117",
+    "address_address1": "755 Embarcadero del Norte - 48",
+    "address_address2": "48 - Application Unit",
+    "address_postal_code": "93117",
+    "property_type": "Multi-Family",
+    "bedrooms": null,
+    "bathrooms": null,
+    "market_rent": 0,
+    "available": true,
+    "available_date": "2023-06-28",
+    "by_the_bed": false
+   }
+  },
+  {
+   "data": {
+    "full_address": "2030 Viborg Road , Suite 100, Solvang, CA 93436",
+    "address_address1": "2030 Viborg Road ",
+    "address_address2": "Suite 100",
+    "address_postal_code": "93436",
+    "property_type": "Commercial",
+    "bedrooms": null,
+    "bathrooms": null,
+    "market_rent": 1195,
+    "available": true,
+    "available_date": "2025-02-13",
+    "by_the_bed": false
+   }
+  },
+  {
+   "data": {
+    "full_address": "7400 Ellwood Beach Drive, Goleta, CA 93117",
+    "address_address1": "7400 Ellwood Beach Drive",
+    "address_address2": null,
+    "address_postal_code": "93117",
+    "property_type": "Single-Family",
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "market_rent": 6000,
+    "available": true,
+    "available_date": "2027-06-23",
+    "by_the_bed": false
+   }
+  },
+  {
+   "data": {
+    "full_address": "6520 Sueno Road, Studio, Goleta, CA 93117",
+    "address_address1": "6520 Sueno Road",
+    "address_address2": "#3",
+    "address_postal_code": "93117",
+    "property_type": "Multi-Family",
+    "bedrooms": 0,
+    "bathrooms": 1,
+    "market_rent": 1900,
+    "available": true,
+    "available_date": "2027-09-20",
+    "by_the_bed": false,
+    "deposit": 1900
+   }
+  }
+ ]
+}
