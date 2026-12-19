@@ -1,7 +1,7 @@
 {
   "company": "Wolfe & Associates",
   "source_url": "https://www.ivrentlist.com/listings",
-  "scraped_at": "2026-12-17T21:41:51+00:00",
+  "scraped_at": "2026-12-19T19:38:14+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "applications_open": true,
@@ -56,31 +56,6 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/46681cfa-8e75-46ad-b221-336646c00154",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=46681cfa-8e75-46ad-b221-336646c00154&source=Website",
       "updated_at": "2026-12-16T07:13:19.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "2BR/2BA",
-      "address": "6507 Del Playa #2",
-      "price": 5100.0,
-      "is_per_bed": false,
-      "max_occupancy": 5,
-      "occupancy_guessed": false,
-      "beds": 2,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2027-06-23",
-      "deposit": 5100.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Water",
-        "Trash"
-      ],
-      "lease_term": null,
-      "description": "Ocean Views & Beachside Living \u2014 Your Isla Vista Home Base!",
-      "sqft": null,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/7e490bad-6884-4353-8f95-10db9278e311",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=7e490bad-6884-4353-8f95-10db9278e311&source=Website",
-      "updated_at": "2026-12-16T07:13:21.000Z"
     },
     {
       "company": "Wolfe & Associates",
@@ -605,31 +580,6 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/f3f55b54-8b24-477e-ae0c-355b9b45cb36",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=f3f55b54-8b24-477e-ae0c-355b9b45cb36&source=Website",
       "updated_at": "2026-12-16T07:13:22.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "3BR/2BA",
-      "address": "6531 Del Playa #1",
-      "price": 8700.0,
-      "is_per_bed": false,
-      "max_occupancy": 7,
-      "occupancy_guessed": false,
-      "beds": 3,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2027-06-23",
-      "deposit": 8700.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Water",
-        "Trash"
-      ],
-      "lease_term": null,
-      "description": "Ocean-Side Del Playa Living! Downstairs 3-Bedroom, 2-Bath Apartment",
-      "sqft": null,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/43dde7a6-43dc-4516-8461-ccfdc169d920",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=43dde7a6-43dc-4516-8461-ccfdc169d920&source=Website",
-      "updated_at": "2026-12-16T07:13:21.000Z"
     },
     {
       "company": "Wolfe & Associates",
@@ -2191,15 +2141,15 @@
       "company": "Wolfe & Associates",
       "category": "2BR/2BA",
       "address": "6657 El Colegio #19",
-      "price": 4400.0,
+      "price": 4980.0,
       "is_per_bed": false,
       "max_occupancy": 5,
       "occupancy_guessed": false,
       "beds": 2,
       "baths": 2.0,
       "status": "Available",
-      "vacate_date": "2026-11-23",
-      "deposit": 4400.0,
+      "vacate_date": "2027-06-23",
+      "deposit": 4980.0,
       "annual_parking": null,
       "utilities_included": [
         "Gas",
@@ -2207,11 +2157,11 @@
         "Common Landscaping"
       ],
       "lease_term": null,
-      "description": "More Roommates. More Space. More Savings!",
+      "description": "Westwinds Living \u2013 Updated Apartment with Pool, Sun Deck & Study Lounge",
       "sqft": 835.0,
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/32f2de02-4255-47a3-b02a-e55bdb6f1737",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=32f2de02-4255-47a3-b02a-e55bdb6f1737&source=Website",
-      "updated_at": "2026-12-14T19:13:02.000Z"
+      "updated_at": "2026-12-19T01:13:04.000Z"
     },
     {
       "company": "Wolfe & Associates",
@@ -2861,6 +2811,32 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/8c3c6325-3256-4c4e-982b-5a36daa41033",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=8c3c6325-3256-4c4e-982b-5a36daa41033&source=Website",
       "updated_at": "2026-12-16T08:13:15.000Z"
+    },
+    {
+      "company": "Wolfe & Associates",
+      "category": "2BR/2BA",
+      "address": "6657 El Colegio #42",
+      "price": 5080.0,
+      "is_per_bed": false,
+      "max_occupancy": 5,
+      "occupancy_guessed": false,
+      "beds": 2,
+      "baths": 2.0,
+      "status": "Available",
+      "vacate_date": "2027-06-23",
+      "deposit": 5080.0,
+      "annual_parking": null,
+      "utilities_included": [
+        "Trash",
+        "Gas",
+        "Common Landscaping"
+      ],
+      "lease_term": null,
+      "description": "Westwinds: Updated Two-Bedroom Living in Isla Vista!",
+      "sqft": 835.0,
+      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/c86ad27f-a1dc-4c8a-ae38-de63bf03467c",
+      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=c86ad27f-a1dc-4c8a-ae38-de63bf03467c&source=Website",
+      "updated_at": "2026-12-19T01:13:04.000Z"
     },
     {
       "company": "Wolfe & Associates",
