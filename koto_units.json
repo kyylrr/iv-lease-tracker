@@ -1,10 +1,32 @@
 {
   "company": "Koto Group",
   "source_url": "https://kotogroup.appfolio.com/listings/listings",
-  "scraped_at": "2026-12-16T06:03:33+00:00",
+  "scraped_at": "2026-12-20T19:52:43+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "units": [
+    {
+      "company": "Koto Group",
+      "category": "1BR/1BA",
+      "address": "6597 Sabado Tarde - 5, Goleta, CA 93117",
+      "price": 2745.0,
+      "is_per_bed": false,
+      "max_occupancy": 2,
+      "occupancy_guessed": true,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2027-07-01",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [
+        "Internet"
+      ],
+      "lease_term": null,
+      "description": "Spacious 1 Bedroom Close to Campus! - Great one-bedroom apartment featuring open living room and large kitchen. Located close to campus, beach and the loop. The apartment includes all tile flooring, beautiful kitchen with granite counter tops and newer appliances, tiled shower and many more upgrades. High speed Cox Internet included with the rent; On-site laundry: On-site Reserved Parking Space Available for $165. monthly. P...",
+      "sqft": 600,
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/b00e4cfd-6164-4076-9903-494e76c86351"
+    },
     {
       "company": "Koto Group",
       "category": "1BR/1BA",
@@ -178,28 +200,6 @@
       "description": "Centrally Located- Close to Campus! - Great one-bedroom apartments featuring open living rooms and large kitchens with granite countertops. Located close to campus, beach and the loop. These 1 bedroom apartments accommodate a maximum of 2 residents and are available for the 2027-2028 term! High speed Cox/Spectrum Internet/Wifi is included in the rent. A reserved parking space is available for an additional of $165/monthly. P...",
       "sqft": 600,
       "detail_url": "https://kotogroup.appfolio.com/listings/detail/01f6d012-e7e2-4b80-9289-4af39339d980"
-    },
-    {
-      "company": "Koto Group",
-      "category": "1BR/1BA",
-      "address": "6597 Sabado Tarde - 2, Goleta, CA 93117",
-      "price": 2745.0,
-      "is_per_bed": false,
-      "max_occupancy": 2,
-      "occupancy_guessed": true,
-      "beds": 1,
-      "baths": 1.0,
-      "status": "Available",
-      "vacate_date": "2027-07-01",
-      "deposit": null,
-      "annual_parking": null,
-      "utilities_included": [
-        "Internet"
-      ],
-      "lease_term": "2027-28 academic year",
-      "description": "One Bedroom/One Bathroom Apartments Close to Campus and Beach - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having everything Isla Vista has to off...",
-      "sqft": 600,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/2c0183af-fdbf-42b6-a4f6-ac768543edfd"
     }
   ]
 }
