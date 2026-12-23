@@ -1,15 +1,37 @@
 {
   "company": "Koto Group",
   "source_url": "https://kotogroup.appfolio.com/listings/listings",
-  "scraped_at": "2026-12-20T19:52:43+00:00",
+  "scraped_at": "2026-12-23T21:10:04+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "units": [
     {
       "company": "Koto Group",
       "category": "1BR/1BA",
-      "address": "6597 Sabado Tarde - 5, Goleta, CA 93117",
+      "address": "6568 Sabado Tarde - 2, Goleta, CA 93117",
       "price": 2745.0,
+      "is_per_bed": false,
+      "max_occupancy": 2,
+      "occupancy_guessed": false,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2027-07-01",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [
+        "Internet"
+      ],
+      "lease_term": "2027-28 term",
+      "description": "Centrally Located- Close to Campus! - Great one-bedroom apartments featuring open living rooms and large kitchens with granite countertops. Located close to campus, beach and the loop. These 1 bedroom apartments accommodate a maximum of 2 residents and are available for the 2027-2028 term! High speed Cox/Spectrum Internet/Wifi is included in the rent. A reserved parking space is available for an additional of $165/monthly. P...",
+      "sqft": 600,
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/01f6d012-e7e2-4b80-9289-4af39339d980"
+    },
+    {
+      "company": "Koto Group",
+      "category": "1BR/1BA",
+      "address": "6565 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117",
+      "price": 3139.0,
       "is_per_bed": false,
       "max_occupancy": 2,
       "occupancy_guessed": true,
@@ -22,10 +44,10 @@
       "utilities_included": [
         "Internet"
       ],
-      "lease_term": null,
-      "description": "Spacious 1 Bedroom Close to Campus! - Great one-bedroom apartment featuring open living room and large kitchen. Located close to campus, beach and the loop. The apartment includes all tile flooring, beautiful kitchen with granite counter tops and newer appliances, tiled shower and many more upgrades. High speed Cox Internet included with the rent; On-site laundry: On-site Reserved Parking Space Available for $165. monthly. P...",
-      "sqft": 600,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/b00e4cfd-6164-4076-9903-494e76c86351"
+      "lease_term": "2027-28 academic year",
+      "description": "Spacious 1 bedroom/1 bath - Close to Campus! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having everything Isla Vista has to off...",
+      "sqft": 550,
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/0fb94dda-28a6-4850-a451-802b04b15514"
     },
     {
       "company": "Koto Group",
@@ -48,48 +70,6 @@
       "description": "6532 Sabado Tarde One Bedroom/One Bathroom- Close to Campus!! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! Spacious one bedroom apartments accommodating 2 residents offer plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having...",
       "sqft": 650,
       "detail_url": "https://kotogroup.appfolio.com/listings/detail/88c9fa12-c8e0-4f33-8214-ef9417f4c5e0"
-    },
-    {
-      "company": "Koto Group",
-      "category": "1BR/1BA",
-      "address": "6565 Sabado Tarde, Goleta, CA 93117",
-      "price": 3269.0,
-      "is_per_bed": false,
-      "max_occupancy": 2,
-      "occupancy_guessed": true,
-      "beds": 1,
-      "baths": 1.0,
-      "status": "Available",
-      "vacate_date": "2027-07-01",
-      "deposit": null,
-      "annual_parking": null,
-      "utilities_included": [],
-      "lease_term": "2027-28 academic year",
-      "description": "Ocean View One Bedrooms - Move In 7/1/27! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious one bedroom, one bathroom apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having ev...",
-      "sqft": null,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/40b935bf-458d-487e-935f-2fdeebb70645"
-    },
-    {
-      "company": "Koto Group",
-      "category": "1BR/1BA",
-      "address": "6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117",
-      "price": 2876.0,
-      "is_per_bed": false,
-      "max_occupancy": 2,
-      "occupancy_guessed": true,
-      "beds": 1,
-      "baths": 1.0,
-      "status": "Available",
-      "vacate_date": "2027-07-01",
-      "deposit": null,
-      "annual_parking": null,
-      "utilities_included": [
-        "Internet"
-      ],
-      "lease_term": "2027-28 academic year",
-      "description": "One Bedroom at The Chalet! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having everything Isla Vista has to off...",
-      "sqft": 600,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7"
     },
     {
       "company": "Koto Group",
@@ -160,8 +140,50 @@
     {
       "company": "Koto Group",
       "category": "1BR/1BA",
-      "address": "6565 Sabado Tarde - One Bedroom/One Bathroom, Goleta, CA 93117",
-      "price": 3139.0,
+      "address": "6597 Sabado Tarde - 5, Goleta, CA 93117",
+      "price": 2745.0,
+      "is_per_bed": false,
+      "max_occupancy": 2,
+      "occupancy_guessed": true,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2027-07-01",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [
+        "Internet"
+      ],
+      "lease_term": null,
+      "description": "Spacious 1 Bedroom Close to Campus! - Great one-bedroom apartment featuring open living room and large kitchen. Located close to campus, beach and the loop. The apartment includes all tile flooring, beautiful kitchen with granite counter tops and newer appliances, tiled shower and many more upgrades. High speed Cox Internet included with the rent; On-site laundry: On-site Reserved Parking Space Available for $165. monthly. P...",
+      "sqft": 600,
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/b00e4cfd-6164-4076-9903-494e76c86351"
+    },
+    {
+      "company": "Koto Group",
+      "category": "1BR/1BA",
+      "address": "6565 Sabado Tarde, Goleta, CA 93117",
+      "price": 3269.0,
+      "is_per_bed": false,
+      "max_occupancy": 2,
+      "occupancy_guessed": true,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2027-07-01",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [],
+      "lease_term": "2027-28 academic year",
+      "description": "Ocean View One Bedrooms - Move In 7/1/27! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious one bedroom, one bathroom apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having ev...",
+      "sqft": null,
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/40b935bf-458d-487e-935f-2fdeebb70645"
+    },
+    {
+      "company": "Koto Group",
+      "category": "1BR/1BA",
+      "address": "6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117",
+      "price": 2876.0,
       "is_per_bed": false,
       "max_occupancy": 2,
       "occupancy_guessed": true,
@@ -175,31 +197,9 @@
         "Internet"
       ],
       "lease_term": "2027-28 academic year",
-      "description": "Spacious 1 bedroom/1 bath - Close to Campus! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having everything Isla Vista has to off...",
-      "sqft": 550,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/0fb94dda-28a6-4850-a451-802b04b15514"
-    },
-    {
-      "company": "Koto Group",
-      "category": "1BR/1BA",
-      "address": "6568 Sabado Tarde - 2, Goleta, CA 93117",
-      "price": 2745.0,
-      "is_per_bed": false,
-      "max_occupancy": 2,
-      "occupancy_guessed": false,
-      "beds": 1,
-      "baths": 1.0,
-      "status": "Available",
-      "vacate_date": "2027-07-01",
-      "deposit": null,
-      "annual_parking": null,
-      "utilities_included": [
-        "Internet"
-      ],
-      "lease_term": "2027-28 term",
-      "description": "Centrally Located- Close to Campus! - Great one-bedroom apartments featuring open living rooms and large kitchens with granite countertops. Located close to campus, beach and the loop. These 1 bedroom apartments accommodate a maximum of 2 residents and are available for the 2027-2028 term! High speed Cox/Spectrum Internet/Wifi is included in the rent. A reserved parking space is available for an additional of $165/monthly. P...",
+      "description": "One Bedroom at The Chalet! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having everything Isla Vista has to off...",
       "sqft": 600,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/01f6d012-e7e2-4b80-9289-4af39339d980"
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7"
     }
   ]
 }

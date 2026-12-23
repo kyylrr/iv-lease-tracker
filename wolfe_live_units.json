@@ -1,7 +1,7 @@
 {
   "company": "Wolfe & Associates",
   "source_url": "https://www.ivrentlist.com/listings",
-  "scraped_at": "2026-12-19T19:38:14+00:00",
+  "scraped_at": "2026-12-23T21:10:02+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "applications_open": true,
@@ -609,31 +609,6 @@
     {
       "company": "Wolfe & Associates",
       "category": "3BR/2BA",
-      "address": "6531 Del Playa #3",
-      "price": 8700.0,
-      "is_per_bed": false,
-      "max_occupancy": 7,
-      "occupancy_guessed": false,
-      "beds": 3,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2027-09-20",
-      "deposit": 8700.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Water",
-        "Trash"
-      ],
-      "lease_term": null,
-      "description": "Upstairs on the Ocean Side of Del Playa! 3 Bedrooms, 2 Baths",
-      "sqft": null,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/8859704c-ec50-4f71-bee8-5e97b1f7e971",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=8859704c-ec50-4f71-bee8-5e97b1f7e971&source=Website",
-      "updated_at": "2026-12-16T07:13:22.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "3BR/2BA",
       "address": "6531 Del Playa #5",
       "price": 8700.0,
       "is_per_bed": false,
@@ -654,31 +629,6 @@
       "sqft": null,
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/3db02622-577b-49e1-b06b-a8a76dfb11e3",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=3db02622-577b-49e1-b06b-a8a76dfb11e3&source=Website",
-      "updated_at": "2026-12-16T07:13:22.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "Studio/1BA",
-      "address": "6531 Del Playa #6",
-      "price": 2750.0,
-      "is_per_bed": false,
-      "max_occupancy": 2,
-      "occupancy_guessed": false,
-      "beds": 0,
-      "baths": 1.0,
-      "status": "Available",
-      "vacate_date": "2027-06-23",
-      "deposit": 2750.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Water",
-        "Trash"
-      ],
-      "lease_term": null,
-      "description": "Studio on Del Playa! Say What?! This One Won\u2019t Last!",
-      "sqft": null,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/13082d68-f243-455b-8a8b-146c23abbe12",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=13082d68-f243-455b-8a8b-146c23abbe12&source=Website",
       "updated_at": "2026-12-16T07:13:22.000Z"
     },
     {
@@ -2295,32 +2245,6 @@
     },
     {
       "company": "Wolfe & Associates",
-      "category": "2BR/2BA",
-      "address": "6657 El Colegio #24",
-      "price": 4980.0,
-      "is_per_bed": false,
-      "max_occupancy": 5,
-      "occupancy_guessed": false,
-      "beds": 2,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2027-06-23",
-      "deposit": 4980.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Gas",
-        "Trash",
-        "Common Landscaping"
-      ],
-      "lease_term": null,
-      "description": "Westwinds: Your Place for Shared Living & Sunny-Day Perks!",
-      "sqft": 835.0,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/2d1e45b4-96af-414a-83b8-4c71985394cc",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=2d1e45b4-96af-414a-83b8-4c71985394cc&source=Website",
-      "updated_at": "2026-12-16T08:13:15.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
       "category": "1BR/1BA",
       "address": "6657 El Colegio #25",
       "price": 3080.0,
@@ -2993,32 +2917,6 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/18201575-9c17-43ae-bace-60fe863015ba",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=18201575-9c17-43ae-bace-60fe863015ba&source=Website",
       "updated_at": "2026-12-11T19:13:06.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "2BR/2BA",
-      "address": "6657 El Colegio #49",
-      "price": 5080.0,
-      "is_per_bed": false,
-      "max_occupancy": 5,
-      "occupancy_guessed": false,
-      "beds": 2,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2027-06-23",
-      "deposit": 5080.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Gas",
-        "Trash",
-        "Common Landscaping"
-      ],
-      "lease_term": null,
-      "description": "THREE BALCONY ACCESS POINTS \u2022 ROOMMATE-FRIENDLY LIVING!",
-      "sqft": 835.0,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/0afed3d8-9651-460f-ae83-49f1180dfaf3",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=0afed3d8-9651-460f-ae83-49f1180dfaf3&source=Website",
-      "updated_at": "2026-12-16T08:13:15.000Z"
     },
     {
       "company": "Wolfe & Associates",
