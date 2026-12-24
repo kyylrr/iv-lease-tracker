@@ -548,6 +548,13 @@
         "status": "Available"
       }
     ],
+    "6519 Seville - 4, Goleta, CA 93117 | 1BR/1BA": [
+      {
+        "date": "2026-12-24",
+        "price": 2876.0,
+        "status": "Available"
+      }
+    ],
     "6519 Seville - One Bedroom/One Bathroom, Goleta, CA 93117 | 1BR/1BA": [
       {
         "date": "2026-12-17",
@@ -2174,6 +2181,13 @@
       {
         "date": "2026-12-17",
         "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "891 Fortuna | 4BR/3BA": [
+      {
+        "date": "2026-12-24",
+        "price": 15000.0,
         "status": "Available"
       }
     ]

@@ -1,7 +1,7 @@
 {
   "company": "Wolfe & Associates",
   "source_url": "https://www.ivrentlist.com/listings",
-  "scraped_at": "2026-12-23T21:10:02+00:00",
+  "scraped_at": "2026-12-24T21:11:14+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "applications_open": true,
@@ -5007,6 +5007,30 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/19fd0f80-5285-4a35-bcf4-8f1e797300b2",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=19fd0f80-5285-4a35-bcf4-8f1e797300b2&source=Website",
       "updated_at": "2026-12-16T07:13:29.000Z"
+    },
+    {
+      "company": "Wolfe & Associates",
+      "category": "4BR/3BA",
+      "address": "891 Fortuna",
+      "price": 15000.0,
+      "is_per_bed": false,
+      "max_occupancy": 8,
+      "occupancy_guessed": true,
+      "beds": 4,
+      "baths": 3.0,
+      "status": "Available",
+      "vacate_date": "2027-06-23",
+      "deposit": 15000.0,
+      "annual_parking": null,
+      "utilities_included": [
+        "Landscaping"
+      ],
+      "lease_term": null,
+      "description": "An Incredible Home, Completely Updated from Top to Bottom!",
+      "sqft": 1853.0,
+      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/48063f14-ac43-4e4e-b270-cf694b5fdbaf",
+      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=48063f14-ac43-4e4e-b270-cf694b5fdbaf&source=Website",
+      "updated_at": "2026-12-24T00:13:03.000Z"
     }
   ]
 }

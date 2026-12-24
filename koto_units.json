@@ -1,7 +1,7 @@
 {
   "company": "Koto Group",
   "source_url": "https://kotogroup.appfolio.com/listings/listings",
-  "scraped_at": "2026-12-23T21:10:04+00:00",
+  "scraped_at": "2026-12-24T21:11:15+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "units": [
@@ -74,7 +74,7 @@
     {
       "company": "Koto Group",
       "category": "1BR/1BA",
-      "address": "6519 Seville - One Bedroom/One Bathroom, Goleta, CA 93117",
+      "address": "6519 Seville - 4, Goleta, CA 93117",
       "price": 2876.0,
       "is_per_bed": false,
       "max_occupancy": 2,
