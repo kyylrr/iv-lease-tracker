@@ -1,7 +1,7 @@
 {
   "company": "Wolfe & Associates",
   "source_url": "https://www.ivrentlist.com/listings",
-  "scraped_at": "2026-12-24T21:11:14+00:00",
+  "scraped_at": "2026-12-26T19:59:14+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "applications_open": true,
@@ -130,31 +130,6 @@
       "sqft": null,
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/40ea7be9-2d56-4368-aac2-c310b2c7fca9",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=40ea7be9-2d56-4368-aac2-c310b2c7fca9&source=Website",
-      "updated_at": "2026-12-16T07:13:19.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "2BR/2BA",
-      "address": "6510 El Greco #3",
-      "price": 4500.0,
-      "is_per_bed": false,
-      "max_occupancy": 5,
-      "occupancy_guessed": false,
-      "beds": 2,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2027-06-23",
-      "deposit": 4500.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Water",
-        "Trash"
-      ],
-      "lease_term": null,
-      "description": "Your Campus-Close Isla Vista Home Awaits!",
-      "sqft": null,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/caf8e650-fa04-4d2c-90f8-67e0fb85112a",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=caf8e650-fa04-4d2c-90f8-67e0fb85112a&source=Website",
       "updated_at": "2026-12-16T07:13:19.000Z"
     },
     {
