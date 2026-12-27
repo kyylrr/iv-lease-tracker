@@ -1,7 +1,7 @@
 {
   "company": "Wolfe & Associates",
   "source_url": "https://www.ivrentlist.com/listings",
-  "scraped_at": "2026-12-26T19:59:14+00:00",
+  "scraped_at": "2026-12-27T20:29:14+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "applications_open": true,
@@ -1987,32 +1987,6 @@
     {
       "company": "Wolfe & Associates",
       "category": "2BR/2BA",
-      "address": "6657 El Colegio #16",
-      "price": 4195.0,
-      "is_per_bed": false,
-      "max_occupancy": 5,
-      "occupancy_guessed": false,
-      "beds": 2,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2026-06-24",
-      "deposit": 4195.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Gas",
-        "Trash",
-        "Common Landscaping"
-      ],
-      "lease_term": null,
-      "description": "MANAGER'S SPECIAL! Updated 2-Bedroom in Isla Vista \u2013 Save $805/Month!",
-      "sqft": 835.0,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/02a7c8a6-0090-4bfd-bf15-389722cbc3a9",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=02a7c8a6-0090-4bfd-bf15-389722cbc3a9&source=Website",
-      "updated_at": "2026-11-23T19:13:04.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "2BR/2BA",
       "address": "6657 El Colegio #17",
       "price": 4980.0,
       "is_per_bed": false,
@@ -2866,32 +2840,6 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/9ef4de7d-b50f-4864-b261-7a68ba115acf",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=9ef4de7d-b50f-4864-b261-7a68ba115acf&source=Website",
       "updated_at": "2026-12-16T08:13:15.000Z"
-    },
-    {
-      "company": "Wolfe & Associates",
-      "category": "2BR/2BA",
-      "address": "6657 El Colegio #48",
-      "price": 4450.0,
-      "is_per_bed": false,
-      "max_occupancy": 5,
-      "occupancy_guessed": false,
-      "beds": 2,
-      "baths": 2.0,
-      "status": "Available",
-      "vacate_date": "2026-12-11",
-      "deposit": 4450.0,
-      "annual_parking": null,
-      "utilities_included": [
-        "Gas",
-        "Trash",
-        "Common Landscaping"
-      ],
-      "lease_term": null,
-      "description": "LAST CHANCE TO LIVE AT WESTWINDS THIS SCHOOL YEAR!",
-      "sqft": 835.0,
-      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/18201575-9c17-43ae-bace-60fe863015ba",
-      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=18201575-9c17-43ae-bace-60fe863015ba&source=Website",
-      "updated_at": "2026-12-11T19:13:06.000Z"
     },
     {
       "company": "Wolfe & Associates",
