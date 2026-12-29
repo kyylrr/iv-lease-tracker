@@ -6,7 +6,7 @@
     "building": "6596 El Greco",
     "unit": "1",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -18,7 +18,7 @@
     "building": "6596 El Greco",
     "unit": "2",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -30,7 +30,7 @@
     "building": "6596 El Greco",
     "unit": "3",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -42,7 +42,7 @@
     "building": "6596 El Greco",
     "unit": "4",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -54,7 +54,7 @@
     "building": "6596 El Greco",
     "unit": "5",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -66,7 +66,7 @@
     "building": "6596 El Greco",
     "unit": "6",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -78,7 +78,7 @@
     "building": "6596 El Greco",
     "unit": "7",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -90,7 +90,7 @@
     "building": "6596 El Greco",
     "unit": "8",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -102,7 +102,7 @@
     "building": "6596 El Greco",
     "unit": "9",
     "notes": null,
-    "price": 2106.0,
+    "price": 2200.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -114,7 +114,7 @@
     "building": "6509 Madrid",
     "unit": "A",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -126,7 +126,7 @@
     "building": "6509 Madrid",
     "unit": "B",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -138,7 +138,7 @@
     "building": "6509 Madrid",
     "unit": "C",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -150,7 +150,7 @@
     "building": "6509 Madrid",
     "unit": "D",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -162,7 +162,7 @@
     "building": "6509 Madrid",
     "unit": "E",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -174,7 +174,7 @@
     "building": "6509 Madrid",
     "unit": "F",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -186,7 +186,7 @@
     "building": "6509 Madrid",
     "unit": "G",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -198,7 +198,7 @@
     "building": "6509 Madrid",
     "unit": "H",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -210,7 +210,7 @@
     "building": "6509 Madrid",
     "unit": "I",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -222,7 +222,7 @@
     "building": "6509 Madrid",
     "unit": "J",
     "notes": null,
-    "price": 2226.0,
+    "price": 2300.0,
     "is_per_bed": false,
     "max_occupancy": 2,
     "status": "Available"
@@ -234,7 +234,7 @@
     "building": "6504 Madrid",
     "unit": "A",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -246,7 +246,7 @@
     "building": "6504 Madrid",
     "unit": "B",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -258,7 +258,7 @@
     "building": "6504 Madrid",
     "unit": "C",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -270,7 +270,7 @@
     "building": "6504 Madrid",
     "unit": "D",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -282,7 +282,7 @@
     "building": "6504 Madrid",
     "unit": "E",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -294,7 +294,7 @@
     "building": "6504 Madrid",
     "unit": "F",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -306,7 +306,7 @@
     "building": "6504 Madrid",
     "unit": "G",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -318,7 +318,7 @@
     "building": "6504 Madrid",
     "unit": "H",
     "notes": null,
-    "price": 3752.0,
+    "price": 3800.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -330,7 +330,7 @@
     "building": "6518 Madrid",
     "unit": "1",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -342,7 +342,7 @@
     "building": "6518 Madrid",
     "unit": "2",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -354,7 +354,7 @@
     "building": "6518 Madrid",
     "unit": "3",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -366,7 +366,7 @@
     "building": "6518 Madrid",
     "unit": "4",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -378,7 +378,7 @@
     "building": "6518 Madrid",
     "unit": "5",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -390,7 +390,7 @@
     "building": "6518 Madrid",
     "unit": "6",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -402,7 +402,7 @@
     "building": "6518 Madrid",
     "unit": "7",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -414,7 +414,7 @@
     "building": "6518 Madrid",
     "unit": "8",
     "notes": null,
-    "price": 3988.0,
+    "price": 4000.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -426,7 +426,7 @@
     "building": "6504 Pardall",
     "unit": "1",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -438,7 +438,7 @@
     "building": "6504 Pardall",
     "unit": "2",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -450,7 +450,7 @@
     "building": "6504 Pardall",
     "unit": "3",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -462,7 +462,7 @@
     "building": "6504 Pardall",
     "unit": "4",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -474,7 +474,7 @@
     "building": "6504 Pardall",
     "unit": "5",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -486,7 +486,7 @@
     "building": "6504 Pardall",
     "unit": "6",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -498,7 +498,7 @@
     "building": "6504 Pardall",
     "unit": "7",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -510,7 +510,7 @@
     "building": "6504 Pardall",
     "unit": "8",
     "notes": null,
-    "price": 4224.0,
+    "price": 4300.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -522,7 +522,7 @@
     "building": "6604 Sabado Tarde",
     "unit": "A",
     "notes": "2 Baths",
-    "price": 4668.0,
+    "price": 4700.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -534,7 +534,7 @@
     "building": "6604 Sabado Tarde",
     "unit": "B",
     "notes": "2 Baths",
-    "price": 4668.0,
+    "price": 4700.0,
     "is_per_bed": false,
     "max_occupancy": 4,
     "status": "Available"
@@ -546,7 +546,7 @@
     "building": "6621 Sueno",
     "unit": "A",
     "notes": "2 Baths",
-    "price": 6678.0,
+    "price": 6700.0,
     "is_per_bed": false,
     "max_occupancy": 6,
     "status": "Available"
@@ -558,7 +558,7 @@
     "building": "6621 Sueno",
     "unit": "B",
     "notes": "2 Baths",
-    "price": 6678.0,
+    "price": 6700.0,
     "is_per_bed": false,
     "max_occupancy": 6,
     "status": "Available"
