@@ -1,10 +1,32 @@
 {
   "company": "Koto Group",
   "source_url": "https://kotogroup.appfolio.com/listings/listings",
-  "scraped_at": "2026-12-24T21:11:15+00:00",
+  "scraped_at": "2026-12-29T22:05:16+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "units": [
+    {
+      "company": "Koto Group",
+      "category": "1BR/1BA",
+      "address": "6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117",
+      "price": 2876.0,
+      "is_per_bed": false,
+      "max_occupancy": 2,
+      "occupancy_guessed": true,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2027-07-01",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [
+        "Internet"
+      ],
+      "lease_term": "2027-28 academic year",
+      "description": "One Bedroom at The Chalet! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having everything Isla Vista has to off...",
+      "sqft": 600,
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7"
+    },
     {
       "company": "Koto Group",
       "category": "1BR/1BA",
@@ -178,28 +200,6 @@
       "description": "Ocean View One Bedrooms - Move In 7/1/27! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious one bedroom, one bathroom apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having ev...",
       "sqft": null,
       "detail_url": "https://kotogroup.appfolio.com/listings/detail/40b935bf-458d-487e-935f-2fdeebb70645"
-    },
-    {
-      "company": "Koto Group",
-      "category": "1BR/1BA",
-      "address": "6591 Seville - One Bedroom at The Chalet, Goleta, CA 93117",
-      "price": 2876.0,
-      "is_per_bed": false,
-      "max_occupancy": 2,
-      "occupancy_guessed": true,
-      "beds": 1,
-      "baths": 1.0,
-      "status": "Available",
-      "vacate_date": "2027-07-01",
-      "deposit": null,
-      "annual_parking": null,
-      "utilities_included": [
-        "Internet"
-      ],
-      "lease_term": "2027-28 academic year",
-      "description": "One Bedroom at The Chalet! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! This spacious apartment offers plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having everything Isla Vista has to off...",
-      "sqft": 600,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/99d8ada2-8d94-4350-a143-c77f5eb6b5f7"
     }
   ]
 }
