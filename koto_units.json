@@ -1,10 +1,32 @@
 {
   "company": "Koto Group",
   "source_url": "https://kotogroup.appfolio.com/listings/listings",
-  "scraped_at": "2026-12-29T22:05:16+00:00",
+  "scraped_at": "2026-12-30T21:55:14+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "units": [
+    {
+      "company": "Koto Group",
+      "category": "1BR/1BA",
+      "address": "6519 Seville, Goleta, CA 93117",
+      "price": 2876.0,
+      "is_per_bed": false,
+      "max_occupancy": 2,
+      "occupancy_guessed": false,
+      "beds": 1,
+      "baths": 1.0,
+      "status": "Available",
+      "vacate_date": "2027-07-01",
+      "deposit": null,
+      "annual_parking": null,
+      "utilities_included": [
+        "Internet"
+      ],
+      "lease_term": "2027-28 term",
+      "description": "One Bedroom Apartment Steps from the Loop and Campus - Spacious one bedroom apartment located just steps from campus and the loop on a quiet street accommodating a maximum of 2 residents. Leases are available now for the 2027-2028 term! Includes High Speed Cox internet, on-site laundry, and great management features such as online rent payment, text message service requests, and more. A Reserved Parking space is available for $165/monthly. Ta...",
+      "sqft": 600,
+      "detail_url": "https://kotogroup.appfolio.com/listings/detail/90507c1b-6c60-4dfd-8e81-f79dfd6f964f"
+    },
     {
       "company": "Koto Group",
       "category": "1BR/1BA",
@@ -92,28 +114,6 @@
       "description": "6532 Sabado Tarde One Bedroom/One Bathroom- Close to Campus!! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! Spacious one bedroom apartments accommodating 2 residents offer plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from UCSB, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love having...",
       "sqft": 650,
       "detail_url": "https://kotogroup.appfolio.com/listings/detail/88c9fa12-c8e0-4f33-8214-ef9417f4c5e0"
-    },
-    {
-      "company": "Koto Group",
-      "category": "1BR/1BA",
-      "address": "6519 Seville - 4, Goleta, CA 93117",
-      "price": 2876.0,
-      "is_per_bed": false,
-      "max_occupancy": 2,
-      "occupancy_guessed": false,
-      "beds": 1,
-      "baths": 1.0,
-      "status": "Available",
-      "vacate_date": "2027-07-01",
-      "deposit": null,
-      "annual_parking": null,
-      "utilities_included": [
-        "Internet"
-      ],
-      "lease_term": "2027-28 academic year",
-      "description": "1 Bedroom Spacious Units Close to Campus! - Get ready for an amazing 2027-28 academic year in the heart of Isla Vista! These spacious one bedroom apartments accommodate 2 persons with plenty of room to live, relax, and enjoy the ultimate UCSB student experience--just minutes from campus, the Loop, and the beach. Whether you're heading to class, hanging out with friends, or enjoying the beautiful Santa Barbara sunshine, you'll love eve...",
-      "sqft": 600,
-      "detail_url": "https://kotogroup.appfolio.com/listings/detail/5beed570-12a2-4226-9082-d75d43d2c91d"
     },
     {
       "company": "Koto Group",
