@@ -1,7 +1,7 @@
 {
   "company": "Wolfe & Associates",
   "source_url": "https://www.ivrentlist.com/listings",
-  "scraped_at": "2026-12-27T20:29:14+00:00",
+  "scraped_at": "2026-12-31T21:46:02+00:00",
   "open_market_date": null,
   "renewal_deadline": null,
   "applications_open": true,
@@ -1987,6 +1987,32 @@
     {
       "company": "Wolfe & Associates",
       "category": "2BR/2BA",
+      "address": "6657 El Colegio #16",
+      "price": 4980.0,
+      "is_per_bed": false,
+      "max_occupancy": 5,
+      "occupancy_guessed": false,
+      "beds": 2,
+      "baths": 2.0,
+      "status": "Available",
+      "vacate_date": "2027-06-23",
+      "deposit": 4980.0,
+      "annual_parking": null,
+      "utilities_included": [
+        "Gas",
+        "Trash",
+        "Common Landscaping"
+      ],
+      "lease_term": null,
+      "description": "Find your place at Westwinds!",
+      "sqft": 835.0,
+      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/02a7c8a6-0090-4bfd-bf15-389722cbc3a9",
+      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=02a7c8a6-0090-4bfd-bf15-389722cbc3a9&source=Website",
+      "updated_at": "2026-12-31T00:13:05.000Z"
+    },
+    {
+      "company": "Wolfe & Associates",
+      "category": "2BR/2BA",
       "address": "6657 El Colegio #17",
       "price": 4980.0,
       "is_per_bed": false,
@@ -2191,6 +2217,32 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/38742bcb-719b-4fb0-863a-f06fa0ba663a",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=38742bcb-719b-4fb0-863a-f06fa0ba663a&source=Website",
       "updated_at": "2026-12-16T08:13:14.000Z"
+    },
+    {
+      "company": "Wolfe & Associates",
+      "category": "2BR/2BA",
+      "address": "6657 El Colegio #24",
+      "price": 4980.0,
+      "is_per_bed": false,
+      "max_occupancy": 5,
+      "occupancy_guessed": false,
+      "beds": 2,
+      "baths": 2.0,
+      "status": "Available",
+      "vacate_date": "2027-06-23",
+      "deposit": 4980.0,
+      "annual_parking": null,
+      "utilities_included": [
+        "Gas",
+        "Trash",
+        "Common Landscaping"
+      ],
+      "lease_term": null,
+      "description": "Westwinds: Your Place for Shared Living & Sunny-Day Perks!",
+      "sqft": 835.0,
+      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/2d1e45b4-96af-414a-83b8-4c71985394cc",
+      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=2d1e45b4-96af-414a-83b8-4c71985394cc&source=Website",
+      "updated_at": "2026-12-31T00:13:05.000Z"
     },
     {
       "company": "Wolfe & Associates",
@@ -2840,6 +2892,58 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/9ef4de7d-b50f-4864-b261-7a68ba115acf",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=9ef4de7d-b50f-4864-b261-7a68ba115acf&source=Website",
       "updated_at": "2026-12-16T08:13:15.000Z"
+    },
+    {
+      "company": "Wolfe & Associates",
+      "category": "2BR/2BA",
+      "address": "6657 El Colegio #48",
+      "price": 4980.0,
+      "is_per_bed": false,
+      "max_occupancy": 5,
+      "occupancy_guessed": false,
+      "beds": 2,
+      "baths": 2.0,
+      "status": "Available",
+      "vacate_date": "2027-06-23",
+      "deposit": 4980.0,
+      "annual_parking": null,
+      "utilities_included": [
+        "Gas",
+        "Trash",
+        "Common Landscaping"
+      ],
+      "lease_term": null,
+      "description": "Westwinds \u2013 Pool, Sun Deck & Updated Interiors!",
+      "sqft": 835.0,
+      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/18201575-9c17-43ae-bace-60fe863015ba",
+      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=18201575-9c17-43ae-bace-60fe863015ba&source=Website",
+      "updated_at": "2026-12-31T00:13:05.000Z"
+    },
+    {
+      "company": "Wolfe & Associates",
+      "category": "2BR/2BA",
+      "address": "6657 El Colegio #49",
+      "price": 5080.0,
+      "is_per_bed": false,
+      "max_occupancy": 5,
+      "occupancy_guessed": false,
+      "beds": 2,
+      "baths": 2.0,
+      "status": "Available",
+      "vacate_date": "2027-06-23",
+      "deposit": 5080.0,
+      "annual_parking": null,
+      "utilities_included": [
+        "Gas",
+        "Trash",
+        "Common Landscaping"
+      ],
+      "lease_term": null,
+      "description": "THREE BALCONY ACCESS POINTS \u2022 ROOMMATE-FRIENDLY LIVING!",
+      "sqft": 835.0,
+      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/0afed3d8-9651-460f-ae83-49f1180dfaf3",
+      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=0afed3d8-9651-460f-ae83-49f1180dfaf3&source=Website",
+      "updated_at": "2026-12-31T00:13:05.000Z"
     },
     {
       "company": "Wolfe & Associates",
@@ -4954,6 +5058,30 @@
       "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/48063f14-ac43-4e4e-b270-cf694b5fdbaf",
       "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=48063f14-ac43-4e4e-b270-cf694b5fdbaf&source=Website",
       "updated_at": "2026-12-24T00:13:03.000Z"
+    },
+    {
+      "company": "Wolfe & Associates",
+      "category": "4BR/3BA",
+      "address": "891 Fortuna - A",
+      "price": 12500.0,
+      "is_per_bed": false,
+      "max_occupancy": 8,
+      "occupancy_guessed": true,
+      "beds": 4,
+      "baths": 3.0,
+      "status": "Available",
+      "vacate_date": "2026-12-30",
+      "deposit": 12500.0,
+      "annual_parking": null,
+      "utilities_included": [
+        "Landscaping"
+      ],
+      "lease_term": null,
+      "description": "Available NOW through June 12, 2027! MOVE-IN SPECIAL \u2013 $12,500/MONTH!",
+      "sqft": 1853.0,
+      "detail_url": "https://wolfeandassociates.appfolio.com/listings/detail/29c1fdc4-56f5-48f4-b944-c587cd260ba9",
+      "apply_url": "https://wolfeandassociates.appfolio.com/listings/rental_applications/new?listable_uid=29c1fdc4-56f5-48f4-b944-c587cd260ba9&source=Website",
+      "updated_at": "2026-12-31T00:13:05.000Z"
     }
   ]
 }

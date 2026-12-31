@@ -1483,6 +1483,11 @@
         "date": "2026-12-17",
         "price": 4195.0,
         "status": "Available"
+      },
+      {
+        "date": "2026-12-31",
+        "price": 4980.0,
+        "status": "Available"
       }
     ],
     "6657 El Colegio #17 | 2BR/2BA": [
@@ -1732,6 +1737,11 @@
       {
         "date": "2026-12-17",
         "price": 4450.0,
+        "status": "Available"
+      },
+      {
+        "date": "2026-12-31",
+        "price": 4980.0,
         "status": "Available"
       }
     ],
@@ -2423,6 +2433,13 @@
       {
         "date": "2026-12-17",
         "price": 2350.0,
+        "status": "Available"
+      }
+    ],
+    "891 Fortuna - A | 4BR/3BA": [
+      {
+        "date": "2026-12-31",
+        "price": 12500.0,
         "status": "Available"
       }
     ],
